@@ -880,50 +880,40 @@ At the finest spatial scales, narrow dark albedo halos beside Ryugu boulders (Fi
 sub-boulder shadows and micro-roughness still leak partially into the scalar albedo $A$, confining reliable photometric
 slope control to multi-pixel scales.
 
-\subsection{Limitations}
+\subsection{Limitations and future work}
 
-We highlight five limitations of the present study. First, the Itokawa SPC and Ryugu SfM-MVS references are themselves
-image-derived -- the former uses lunar-Lambert photoclinometry closely related to Eq.~\eqref{eq:ll}, and the latter
-was built from $5$--$7$~km imagery \citep{ChenH2025} -- and both carry larger uncertainties poleward of $\pm 60^\circ$
-(Fig.~\ref{fig:curves}f). Bennu's OLA v21 laser-altimeter model provides an independent test free of optical bias.
-Second, hyperparameters were tuned primarily on Itokawa and Ryugu ($19^\circ$), with Ryugu ($40^\circ$) guiding the
-$15^\circ$ phase-switch threshold and Bennu motivating the night-side band. Ryugu ($7^\circ$) is the only campaign
-completely held out from tuning and was evaluated on a single split (hence no split-to-split dispersion is reported);
-on this set, \pcgs\ records its highest mean error ($0.75$~m) and trails PGSR slightly in F@1~m ($0.712$ vs.\ $0.730$),
-while still achieving lower mean distance and RMSE than both PGSR ($0.84$~m) and Asteroid-GS ($1.45$~m;
-Table~\ref{tab:phase}).
+Several experimental and operational limitations warrant attention. First, the Itokawa SPC and Ryugu SfM-MVS references
+are themselves image-derived -- the former relies on lunar-Lambert photoclinometry closely related to Eq.~\eqref{eq:ll},
+and the latter was built from $5$--$7$~km imagery \citep{ChenH2025} -- and both carry higher uncertainty poleward of
+$\pm 60^\circ$ (Fig.~\ref{fig:curves}f), whereas Bennu's OLA v21 laser-altimeter model provides an independent test free
+of optical bias. Second, hyperparameters were tuned primarily on Itokawa and Ryugu ($19^\circ$), with Ryugu ($40^\circ$)
+guiding the $15^\circ$ threshold and Bennu motivating the night-side band; Ryugu ($7^\circ$) is the only campaign
+completely held out from tuning and was evaluated on a single split (hence no split-to-split dispersion is reported),
+where \pcgs\ records its largest mean error ($0.75$~m) and trails PGSR slightly in F@1~m ($0.712$ vs.\ $0.730$) while
+retaining lower mean distance and RMSE than both PGSR ($0.84$~m) and Asteroid-GS ($1.45$~m; Table~\ref{tab:phase}).
+Third, without external registration during early operations, nominal SPICE-scale volume errors range from $-3.35\%$ on
+Itokawa to $+1.00\%$ on Ryugu at $40^\circ$ (Table~\ref{tab:volume}), propagating into preliminary bulk-density
+estimates; unviewed polar caps and faired concavities must be flagged as unmeasured (higher-latitude viewing remains
+necessary to map the poles accurately), and relaxing the silhouette loss inside the night-side band permits slight
+outward drift along poorly lit meridians ($1.4\%$ of Bennu vertices with $d > +3$~m; Fig.~\ref{fig:maps}g). Finally,
+the competing baselines were run as released without added silhouette masking or pixel-centre alignment, and classical
+dense MVS \citep{Furukawa2010,Schonberger2016MVS} and multi-hour neural implicit methods were not re-benchmarked on the
+same 50-frame inputs.
 
-Third, when no reference shape model is available during early operations, nominal SPICE-scale volume errors range from
-$-3.35\%$ on Itokawa to $+1.00\%$ on Ryugu at $40^\circ$ (Table~\ref{tab:volume}), propagating directly into
-preliminary bulk-density estimates. Unviewed polar caps and shadowed concavities are closed smoothly by biharmonic
-fairing and must therefore be flagged as unmeasured in operational products. Likewise, relaxing the silhouette loss
-inside the night-side band permits slight outward drift along poorly illuminated meridians, accounting for the
-$1.4\%$ of Bennu vertices with $d > +3$~m (Fig.~\ref{fig:maps}g).
-
-Fourth, Eq.~\eqref{eq:ll} employs a single campaign-wide scalar $L$ without an explicit solar phase function or
-per-frame exposure terms, and TV regularisation slightly damps sharp bright albedo markings such as Muses-C Regio on
-Itokawa. Replacing the heuristic phase switch with a continuous multi-phase photometric law such as Hapke's
-\citep{Hapke2012} could remove the need for a discrete threshold and prevent inter-frame phase darkening from being
-absorbed into $L$ on wide-phase sequences like Bennu. In addition, the fixed metric tolerances ($\tau=0.5$~m,
-$b_0=3$~m, the $1.5$~m depth-consistency tolerance, and the $2$~m fairing threshold; Table~\ref{tab:settings}) span
-$0.2$--$5$~pixels on our targets and should be scaled with ground pixel size when reconstructing substantially larger
-or smaller bodies.
-
-Finally, the competing baselines were evaluated as released without adding silhouette masking or COLMAP pixel-centre
-alignment, and we did not benchmark classical dense MVS pipelines \citep{Furukawa2010,Schonberger2016MVS} or
-multi-hour neural implicit methods on the same 50-frame inputs. Moreover, all five campaigns provide full-rotation
-hovering or survey coverage with SPICE initial poses; partial-rotation flyby arcs and larger initial pointing errors
-remain to be evaluated.
-
-\subsection{Implications for mission operations}
-
-Requiring only early Box-A-class optical framing images, nominal SPICE ephemerides, and COLMAP bundle adjustment,
-\pcgs\ reconstructs closed global shape models in roughly 30~min on a single GPU at solar phase angles up to
-$60^\circ$. Even at nominal SPICE trajectory scale before external registration, linear dimensions agree within about
-1\% and enclosed volumes within 3.4\%, supporting rapid preliminary bulk-density, gravity, and hazard assessments
-provided that unviewed polar and shadowed regions are flagged. At high phase angles typical of early rendezvous
-approaches, terminator protection and cast-shadow modelling are essential to avoid limb carving, whereas dedicated
-higher-latitude viewing geometries remain necessary to map the poles accurately.
+Methodological simplifications point directly to future improvements and operational deployment. Equation~\eqref{eq:ll}
+uses a single campaign scalar $L$ without an explicit solar phase function or per-frame exposure terms, TV
+regularisation slightly damps sharp bright albedo features such as Muses-C Regio on Itokawa, and the fixed metric
+tolerances ($\tau=0.5$~m, $b_0=3$~m, the $1.5$~m depth-consistency tolerance, and the $2$~m fairing threshold;
+Table~\ref{tab:settings}) span $0.2$--$5$~pixels here and should scale with ground pixel size for substantially larger
+or smaller bodies. Future work should therefore replace the heuristic $15^\circ$ phase switch with a continuous
+multi-phase photometric law such as Hapke's \citep{Hapke2012} -- preventing inter-frame phase darkening from being
+absorbed into $L$ on wide-phase sequences like Bennu -- and make all geometric thresholds pixel-scale adaptive. Because
+all five campaigns here provide full-rotation hovering or survey coverage with SPICE initial poses, testing
+partial-rotation flyby arcs and larger initial pointing errors is also required. Even in its current form, requiring
+only early Box-A-class framing images, nominal SPICE ephemerides, and COLMAP bundle adjustment to build closed global
+models in roughly 30~min on a single GPU (within about 1\% in linear size and 3.4\% in nominal-scale volume at phase
+angles up to $60^\circ$), \pcgs\ can support rapid preliminary density, gravity, and hazard assessments during early
+rendezvous on upcoming missions such as ESA's Hera \citep{Michel2022}.
 
 \FloatBarrier
 %--------------------------------------------------------------------

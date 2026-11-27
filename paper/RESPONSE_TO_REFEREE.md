@@ -39,7 +39,7 @@ We thank the referee for a thorough, constructive, and insightful review that si
 
 **Response:** Agreed.
 1. In the Abstract (`Conclusions`) and Sect. 7 (`Conclusions`), we qualified the headline claim to *sub-metre mean accuracy from roughly 50 full-rotation early-rendezvous images* (and in Sect. 7 specified *with SPICE-initialised poses* and reiterated the operational requirement to flag weakly observed polar caps and faired concavities as unmeasured).
-2. In Sect. 6.4 (`Limitations`), we explicitly stated that Ryugu ($7^\circ$) is the only campaign completely held out from hyperparameter selection and was evaluated on a single split, so no split-to-split dispersion is reported for it.
+2. In Sect. 6.4 (`Limitations and future work`), we explicitly stated that Ryugu ($7^\circ$) is the only campaign completely held out from hyperparameter selection and was evaluated on a single split, so no split-to-split dispersion is reported for it.
 
 ---
 
