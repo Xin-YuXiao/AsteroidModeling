@@ -357,10 +357,6 @@ Ryugu   & Hayabusa2 ONC-T   & 2018 Aug 31         & 48 & 21.77--21.89 & 2.35--2.
 Bennu   & OSIRIS-REx MapCam & 2018 Nov 30--Dec 13 & 60 & 9.07--38.31  & 0.62--2.60 & 26.1--59.9 & $3 \times 50/10$ \\
 \bottomrule
 \end{tabular}
-\tablefoot{Pixel scale equals spacecraft--centre range divided by focal length ($10\,066.7$, $9269.2$, and
-$14\,729.4$~pixels for AMICA, ONC-T, and MapCam). Sub-spacecraft latitudes lie within $\pm 5^\circ$ (Itokawa,
-Ryugu) or $[-4^\circ, +13^\circ]$ (Bennu); sub-solar latitudes lie within $[-8^\circ, +3^\circ]$. Evaluated splits
-are drawn from three random splits per dataset.}
 \end{table*}
 
 \begin{figure*}[!tbp]
@@ -378,63 +374,81 @@ angles (d, e) leave extensive unlit terrain beyond the terminator.}
 \subsection{Image sets}
 \label{sec:images}
 
-We evaluated \pcgs\ on five public spacecraft datasets of three near-Earth asteroids (Table~\ref{tab:data};
-Fig.~\ref{fig:campaigns}): Itokawa imaged by Hayabusa AMICA at 7.3--8.0~km \citep{Ishiguro2010,Saito2006}; Ryugu
-observed by Hayabusa2 ONC-T near 20~km (Box-A) at $\alpha\approx 7^\circ$, $19^\circ$, and $40^\circ$
-\citep{Kameda2017,Watanabe2019,ChenH2025}; and Bennu imaged by OSIRIS-REx MapCam at 9.1--38.3~km across
-$\alpha=26^\circ$--$60^\circ$ \citep{Rizk2018}. We selected 60 full-disc frames evenly spaced in sub-spacecraft
-longitude per campaign (all 48 available for Ryugu at $40^\circ$; on Bennu, SPICE-based selection allows minor
-close-range limb cropping). All frames are $1024\times 1024$~pixels: floating-point ONC-T (v-band Level-2c) and MapCam
-(panchromatic Level-2 $I/F$) products were linearly scaled to 8-bit by a single dataset-wide 99.9th-percentile factor
-to preserve relative brightness, whereas AMICA v-band frames were kept as archived 8-bit digital numbers (DN) without
-exposure normalisation. From three random splits of 50 training and 10 test images per dataset (40 and 8 at
-$40^\circ$), we evaluated all three on Itokawa, Ryugu ($19^\circ$), and Bennu, two on Ryugu ($40^\circ$), and one on
-Ryugu ($7^\circ$).
+We evaluated \pcgs\ on five public spacecraft image sets of three near-Earth asteroids (Table~\ref{tab:data};
+Fig.~\ref{fig:campaigns}). Itokawa was imaged by the Asteroid Multi-band Imaging Camera (AMICA) on board Hayabusa from
+ranges of 7.3--8.0~km \citep{Ishiguro2010,Saito2006}. Ryugu was observed by the telescopic Optical Navigation Camera
+(ONC-T) on board Hayabusa2 from near the 20~km Box-A station-keeping altitude during three hovering periods at phase
+angles of $\alpha\approx 7^\circ$, $19^\circ$, and $40^\circ$ \citep{Kameda2017,Watanabe2019,ChenH2025}, providing
+views of the same body under three illumination geometries. Bennu was imaged by MapCam on board OSIRIS-REx during the
+Approach and Preliminary Survey phases from ranges of 9.1--38.3~km and at phase angles of $26^\circ$--$60^\circ$
+\citep{Rizk2018}. Across these campaigns, sub-spacecraft latitudes lie within $\pm 5^\circ$ on Itokawa and Ryugu and
+within $[-4^\circ, +13^\circ]$ on Bennu, while sub-solar latitudes lie within $[-8^\circ, +3^\circ]$.
+
+For Itokawa and Ryugu, we selected 60 full-disc frames evenly spaced in sub-spacecraft longitude (all 48 available
+frames for Ryugu at $40^\circ$). For Bennu, 60 frames were selected from SPICE geometry alone, so a few close-range
+views exhibit minor limb cropping. All images have a size of $1024\times 1024$~pixels. The Hayabusa2 ONC-T (v-band,
+Level-2c) and OSIRIS-REx MapCam (panchromatic, Level-2 $I/F$) archival products are stored in floating-point format; we
+linearly scaled each dataset to 8-bit greyscale using a single scale factor (the 99.9th percentile of positive pixel
+values) so that relative brightness across frames is preserved. The Hayabusa AMICA v-band frames were used directly in
+their archived 8-bit digital-number (DN) format without per-frame exposure normalisation. Each dataset was divided three
+times at random into 50 training and 10 test images (40 and 8 for Ryugu at $40^\circ$). We evaluated all three splits
+on Itokawa, Ryugu ($19^\circ$), and Bennu, two splits on Ryugu ($40^\circ$), and one split on Ryugu ($7^\circ$).
 
 \subsection{Camera poses, masks, and reference models}
 \label{sec:poses}
 \label{sec:reference}
 
-Initial camera poses and solar vectors were computed from SPICE kernels \citep{Acton1996}. Starting from SPICE poses
-avoids narrow-field depth inversions; we matched SIFT features across all pairs and refined poses with fixed intrinsics
-in COLMAP \citep{Schonberger2016}, tightening reprojection thresholds from 40 to 4~pixels. All campaign images entered
-bundle adjustment (as in optical navigation), so tie points include test views, whereas test images never supervised
-surfel optimisation. A seven-parameter similarity transform aligned the refined camera centres to the SPICE trajectory,
-restoring body-fixed metric coordinates and direct SPICE solar vectors. Sunlit foreground masks were thresholded at
-8~DN (AMICA) or 4\% of the dataset 99.9th-percentile intensity (ONC-T and MapCam), keeping the largest filled component
-and trimming its outer 3-pixel border at 50\% of the local limb brightness.
+Initial camera poses and solar vectors were computed from the mission SPICE kernels \citep{Acton1996}. Because the
+narrow fields of view of spacecraft framing cameras can cause unconstrained structure-from-motion (SfM) to fail or
+converge to a depth-inverted solution, we initialised COLMAP \citep{Schonberger2016} with these SPICE poses, matched
+SIFT features across all image pairs, and refined the camera extrinsics with fixed pinhole intrinsics (focal lengths of
+$10\,066.7$, $9269.2$, and $14\,729.4$~pixels for AMICA, ONC-T, and MapCam) while tightening the reprojection threshold
+from 40 to 4~pixels. All frames of a campaign entered the bundle adjustment, reflecting operational optical navigation.
+The resulting sparse tie points therefore include observations from the held-out test views, whereas no test image was
+ever used to optimise the surfels. A seven-parameter similarity transform then aligned the refined camera centres to
+the SPICE spacecraft trajectory, placing the scene in the body-fixed frame at metric scale so that the SPICE solar
+vectors apply directly. Sunlit foreground masks were created by thresholding each image at 8~DN (AMICA) or at 4\% of
+the dataset 99.9th-percentile intensity (ONC-T and MapCam), retaining the largest filled connected component and
+refining its outer 3-pixel border at 50\% of the local limb brightness to locate the half-maximum limb.
 
-Itokawa and Ryugu were evaluated against the 3.1-million-facet SPC \citep{Gaskell2008} and 3.0-million-facet SfM-MVS
-\citep{Watanabe2019} models, and Bennu against the image-independent 3.15-million-facet OLA v21 laser-altimeter model
-\citep[0.88~m edge length;][]{Seabrook2022}. One evaluation-only similarity transform, fitted from SfM tie points to
-each reference via trimmed iterative closest point (ICP; scales 0.997--1.011; Table~\ref{tab:volume}), was applied
-identically to all methods.
+Reconstructions of Itokawa and Ryugu were evaluated against the 3.1-million-facet SPC model \citep{Gaskell2008} and the
+3.0-million-facet SfM-MVS model \citep{Watanabe2019}, respectively. Bennu was evaluated against the image-independent
+3.15-million-facet OLA v21 laser-altimeter model \citep[0.88~m mean edge length;][]{Seabrook2022}. To remove the small
+coordinate-frame and scale offset between the SPICE-anchored camera frame and each reference (scale factors
+0.997--1.011; Table~\ref{tab:volume}), we fitted a single evaluation-only similarity transform from the sparse SfM tie
+points to the reference surface using trimmed iterative closest point (ICP) registration and applied it identically to
+all methods.
 
 \input{tables/protocol}
 
 \subsection{Evaluation metrics and post-processing}
 \label{sec:metrics}
 
-Following \citet{Zhang2025AsteroidGS}, we report the mean and root mean square error (RMSE) of unsigned
-vertex-to-reference distances. Because one-sided distances miss holes, we also sample $N=10^6$ area-uniform points on
-the reconstructed ($\mathcal{X}$) and reference ($\mathcal{Y}$) surfaces for accuracy $P(\epsilon)$ and completeness
-$R(\epsilon)$:
+Following \citet{Zhang2025AsteroidGS}, we report the mean and root mean square error (RMSE) of the unsigned distance
+from each reconstructed vertex to the reference surface. Because one-sided vertex distances depend on mesh tessellation
+and do not penalise holes, we also sample $N=10^6$ points uniformly by area on the reconstructed ($\mathcal{X}$) and
+reference ($\mathcal{Y}$) surfaces and compute the accuracy $P(\epsilon)$ and completeness $R(\epsilon)$:
 \begin{equation}
 P(\epsilon) = \frac{1}{N}\sum_{\vect{x}\in\mathcal{X}}\left[d(\vect{x},\mathcal{Y})<\epsilon\right],\qquad
 R(\epsilon) = \frac{1}{N}\sum_{\vect{y}\in\mathcal{Y}}\left[d(\vect{y},\mathcal{X})<\epsilon\right],
 \label{eq:pr}
 \end{equation}
-where $d$ is unsigned point-to-surface distance and $[\cdot]$ is the Iverson bracket ($1$ if true, $0$ otherwise).
-Their harmonic mean gives F-score $2PR/(P+R)$ at $\epsilon=1$~m; the same samples give completeness distance
-$d(\vect{y},\mathcal{X})$, symmetric Chamfer distance (mean of both directed distances), and normal error (mean acute
-angle between nearest facet normals). For novel view synthesis (NVS) on test views, we report peak signal-to-noise
-ratio (PSNR), structural similarity \citep[SSIM;][]{Wang2004SSIM}, and VGG learned perceptual image patch similarity
-\citep[LPIPS;][]{Zhang2018LPIPS} after a per-image linear gain-and-offset fit over the foreground mask (for per-frame
-appearance codes). Uncertainties are sample standard deviations across evaluated splits.
+where $d(\cdot,\cdot)$ denotes the unsigned point-to-surface distance and $[\cdot]$ is the Iverson bracket ($1$ if
+true, $0$ otherwise). Their harmonic mean yields the F-score $2PR/(P+R)$ at $\epsilon=1$~m. From the same sample sets,
+we also compute the mean completeness distance $d(\vect{y},\mathcal{X})$, the symmetric Chamfer distance (the average
+of the two directed mean distances), and the normal error (the mean acute angle between facet normals at
+$\vect{x}\in\mathcal{X}$ and those of the nearest reference facets). For novel view synthesis (NVS) on held-out test
+images, we report the peak signal-to-noise ratio (PSNR), the structural similarity index \citep[SSIM;][]{Wang2004SSIM},
+and the learned perceptual image patch similarity \citep[LPIPS with a VGG backbone;][]{Zhang2018LPIPS}. Because methods
+with per-frame appearance codes have no fitted code for unseen test views, these metrics are computed after fitting a
+linear gain and offset per image over the foreground mask. Reported uncertainties are sample standard deviations across
+the evaluated splits, measuring sensitivity to view selection over overlapping subsets of each campaign.
 
-Every mesh underwent identical reference-free post-processing: a tie-point translation and scalar normal-offset fit
-(removing frame and depth biases), 20 Taubin smoothing iterations \citep{Taubin1995}, and largest-component selection;
-rankings hold across raw, tie-aligned, smoothed, and per-mesh ICP protocols (Table~\ref{tab:protocol}).
+All reconstructed meshes underwent the same reference-free post-processing: a global translation and scalar normal
+offset fitted to the SfM tie points to remove global frame and depth biases, 20 iterations of volume-preserving Taubin
+smoothing \citep{Taubin1995}, and selection of the largest connected component. As verified in
+Table~\ref{tab:protocol}, method rankings remain unchanged across the raw, tie-aligned, smoothed, and per-mesh ICP
+protocols.
 
 \begin{table}[!htbp]
 \caption{Hyperparameters and configuration of \pcgs, held fixed across all five image sets.}
@@ -466,29 +480,38 @@ Object extent & $1.1\times$ 99th-percentile SfM tie-point radius \\
 \subsection{Implementation details and baselines}
 \label{sec:implementation}
 
-Table~\ref{tab:settings} lists the fixed hyperparameters of \pcgs. Surfels were initialised at the SfM tie points with
-the 2DGS depth-distortion weight disabled ($\lambda_\mathrm{dist}=0$). After a 3000-iteration unshaded warm-up on $A$,
-lunar-Lambert shading (logistic-parametrised $L$) and the active phase-switch branch turned on. From iteration 7000,
-$\mathcal{L}_\mathrm{ncc}$ pairs each view at random with up to four neighbours $2^\circ$--$25^\circ$ apart. The
-$1024^2$-pixel Sun camera uses a $3^\circ$ field of view (FoV), with no gradients through the shadow gate or incidence
-angle $\theta_p$. In Eq.~\eqref{eq:night}, $r$ is the 99th-percentile tie-point radius in pixels; TSDF fusion uses 1~m
-voxels with a 4~m truncation.
+Table~\ref{tab:settings} summarises the hyperparameters of \pcgs, which were held fixed across all five datasets.
+Surfels were initialised at the sparse SfM tie points and optimised with the 2DGS depth-distortion regulariser disabled
+($\lambda_\mathrm{dist}=0$). During the first 3000 iterations, the unshaded scalar albedo $A$ was fitted directly to
+the images to establish coarse geometry; lunar-Lambert shading (with logistic-parametrised $L$) and the active
+phase-switch branch were enabled thereafter. From iteration 7000, $\mathcal{L}_\mathrm{ncc}$ pairs each training view
+at random with up to four neighbouring views separated by $2^\circ$--$25^\circ$. The virtual Sun camera has a
+resolution of $1024\times 1024$~pixels and a $3^\circ$ field of view (FoV), and gradients are not back-propagated
+through the shadow gate or the incidence angle $\theta_p$. In Eq.~\eqref{eq:night}, the apparent radius $r$ is the
+99th-percentile tie-point radius projected into pixels. For mesh extraction, TSDF fusion uses 1~m voxels and a 4~m
+truncation distance.
 
-We compared \pcgs\ with 2DGS \citep{Huang2024}, GOF \citep{Yu2024GOF}, PGSR \citep{Chen2024PGSR}, and Asteroid-GS
-\citep{Zhang2025AsteroidGS} using released code and identical inputs (object-bounded TSDF extraction for 2DGS). Because
-Gaussian splatting scales densification by scene extent while spacecraft ranges (${\sim}20$~km at Ryugu) vastly
-exceed body radius (${\sim}0.5$~km), camera-ring extents under-densify the target; all methods therefore used the
-shared object extent ($1.1\times$ the 99th-percentile tie-point radius), alongside Asteroid-GS with its default
-camera-ring extent (Asteroid-GS$^\dagger$). None uses a training silhouette loss (2DGS and PGSR mask depth only before
-TSDF fusion; GOF and Asteroid-GS run unmasked). GOF exceeded 80~GB GPU memory on Bennu; PGSR and Asteroid-GS also ran
-on Ryugu at $7^\circ$ and $40^\circ$ (Sect.~\ref{sec:phase}), and a TSDF mesh was fused from volumetric Mip-Splatting
-\citep{Yu2024Mip} depths on Itokawa's first split.
+We compared \pcgs\ with four surface-oriented Gaussian splatting baselines -- 2DGS \citep{Huang2024}, GOF
+\citep{Yu2024GOF}, PGSR \citep{Chen2024PGSR}, and Asteroid-GS \citep{Zhang2025AsteroidGS} -- using their released code
+and identical inputs, with the object-bounded TSDF extraction settings for 2DGS. Because Gaussian splatting scales its
+densification thresholds and position learning rates by the scene extent, spacecraft distances (${\sim}20$~km at Ryugu)
+that are much larger than the asteroid radius (${\sim}0.5$~km) make the default camera-ring extent far too coarse for
+the target. All methods therefore used a shared object extent equal to $1.1$ times the 99th-percentile tie-point
+radius; for completeness, we also evaluated Asteroid-GS with its default camera-ring extent (denoted
+Asteroid-GS$^\dagger$). None of the baselines uses a training silhouette loss: 2DGS and PGSR mask rendered depths only
+prior to TSDF fusion, whereas GOF and Asteroid-GS run unmasked. On Bennu, GOF exceeded the 80~GB GPU memory limit
+during tetrahedral meshing and could not be completed. PGSR and Asteroid-GS were additionally evaluated on Ryugu at
+$7^\circ$ and $40^\circ$ (Sect.~\ref{sec:phase}), and a TSDF mesh was fused from volumetric Mip-Splatting
+\citep{Yu2024Mip} depths on the first split of Itokawa as an image-fidelity reference.
 
-Unmodified 2DGS-derived codes mix pixel-centre and principal-point conventions: rasterisation uses $(W-1)/2$ for width
-$W$, COLMAP centres pixel $i$ at $i+1/2$, and depth back-projection uses $W/2$, causing a 1-pixel surface shift.
-Aligning all stages to COLMAP in \pcgs\ cuts depth reprojection residuals to $10^{-3}$~pixels, whereas tie-point
-alignment removes only the global rigid shift for unmodified baselines ($2.15$~m for PGSR and $1.9$~m for Asteroid-GS on
-Ryugu at $19^\circ$, cutting PGSR's mean distance from $1.51$ to $0.73$~m; Table~\ref{tab:protocol}).
+One implementation detail affects the baseline comparison. Unmodified 2DGS-derived codes mix inconsistent pixel-centre
+and principal-point conventions across stages: rasterisation assumes a principal point at $(W-1)/2$ for an image of
+width $W$, COLMAP places the centre of pixel $i$ at $i+1/2$, and depth back-projection assumes $W/2$, shifting the
+reconstructed surface by roughly 1~pixel relative to the bundle-adjusted cameras. Aligning both rasterisation and depth
+back-projection to COLMAP in \pcgs\ reduces depth reprojection residuals to $10^{-3}$~pixels. For the unmodified
+baselines, the tie-point alignment removes the global rigid component of this shift, amounting to $2.15$~m for PGSR and
+$1.9$~m for Asteroid-GS on Ryugu at $19^\circ$, which reduces PGSR's mean distance from $1.51$ to $0.73$~m
+(Table~\ref{tab:protocol}).
 
 \input{tables/main}
 
@@ -504,8 +527,8 @@ without the night-side band (first split).}
 \label{fig:numbers}
 \end{figure*}
 
-On a single NVIDIA A100 (80~GB) GPU, \pcgs\ took 17--47~min to train (median 27~min) plus 4--10~min for mesh
-extraction, comparable to PGSR (29--31~min) and Asteroid-GS (22--52~min) on Itokawa and Ryugu.
+All runs were executed on a single NVIDIA A100 (80~GB) GPU. \pcgs\ required 17--47~min for training (median 27~min)
+plus 4--10~min for mesh extraction, comparable to PGSR (29--31~min) and Asteroid-GS (22--52~min) on Itokawa and Ryugu.
 
 %--------------------------------------------------------------------
 \section{Results}
@@ -608,7 +631,7 @@ and~\ref{fig:maps}a--f). On Itokawa, the completeness of \pcgs\ varies little wi
 in the south and Asteroid-GS has broad regions exceeding 2.5~m. On Ryugu, completeness distances for \pcgs\ and PGSR
 stay within 0.5--0.7~m across low and mid-latitudes (whereas Asteroid-GS exceeds 1.0~m at nearly all latitudes;
 Fig.~\ref{fig:curves}f) before all three methods rise to 2.5--3.7~m poleward of $\pm 60^\circ$. This polar error
-reflects the near-equatorial spacecraft and sub-solar latitudes (Table~\ref{tab:data}), weak meridional shading under
+reflects the near-equatorial spacecraft and sub-solar latitudes (Sect.~\ref{sec:images}), weak meridional shading under
 coplanar solar vectors (Sect.~\ref{sec:render}), and higher polar uncertainty in the Ryugu reference model itself
 \citep{ChenH2025}.
 
