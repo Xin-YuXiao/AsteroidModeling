@@ -88,49 +88,51 @@ models with sub-metre accuracy from about 50 images in roughly 30~min on one GPU
 \section{Introduction}
 \label{sec:intro}
 
-A global three-dimensional shape model is one of the first products needed when a spacecraft arrives at a small
-body. Combined with radio-science mass estimates, its enclosed volume gives the bulk density and macroporosity,
-which established (25143) Itokawa \citep{Fujiwara2006} and (162173) Ryugu \citep{Watanabe2019} as rubble piles.
-Global topography is also needed for gravity-field and slope calculations, thermal modelling, optical navigation,
-and sampling-site hazard assessment \citep{Lauretta2019}. Early mission planning therefore requires a closed global
-model within days of arrival from a few dozen near-equatorial images, as in ESA's Hera mission \citep{Michel2022}.
+A global three-dimensional shape model is among the first products needed when a spacecraft arrives at a small body.
+Combined with radio-science mass estimates, its enclosed volume gives the bulk density and macroporosity that
+identified (25143) Itokawa \citep{Fujiwara2006} and (162173) Ryugu \citep{Watanabe2019} as rubble piles. Global
+topography also supports gravity-field, slope, and thermal modelling, optical navigation, and sampling-site hazard
+assessment \citep{Lauretta2019}. During early arrival on missions such as ESA's Hera \citep{Michel2022}, teams
+therefore need a closed global model rapidly from only a few dozen images.
 
-Mission shape models have traditionally been built by stereo\-photo\-gram\-metry (SPG;
-\citealt{Preusker2015,Watanabe2019}) or stereo\-photo\-clino\-metry (SPC; \citealt{Gaskell2008,Palmer2022}). Both
-methods achieve high accuracy from hundreds to thousands of overlapping images, but they require dense orbital
-coverage and, for SPC, months of iterative landmark work and multi-azimuth photoclinometry on local terrain tiles.
-Before arrival, lightcurve inversion \citep{Kaasalainen2001} and delay-Doppler radar \citep{Ostro2002} constrain
-spin states and coarse shapes, but their resolution is too low for proximity operations.
+Before arrival, ground-based lightcurve inversion \citep{Kaasalainen2001} and delay-Doppler radar \citep{Ostro2002}
+constrain spin states and coarse shapes, but lack the resolution required for proximity operations. Once in situ
+images are acquired, mission models are traditionally built by stereo\-photo\-gram\-metry (SPG;
+\citealt{Preusker2015,Watanabe2019}) or stereo\-photo\-clino\-metry (SPC; \citealt{Gaskell2008,Palmer2022}). SPG
+triangulates features across images with similar lighting, whereas SPC combines stereo control with
+multi-illumination photoclinometry to infer surface slopes from brightness. Both achieve high accuracy, but require
+hundreds to thousands of images -- and, for SPC, months of analyst effort -- precluding rapid early-arrival
+modelling.
 
-Neural implicit surface methods reach metre-scale accuracy from a few dozen spacecraft images
-\citep{ChenS2024,ChenH2024,ChenH2025}, but they take hours to days to train. Three-dimensional Gaussian splatting
-\citep{Kerbl2023} renders explicit primitives in real time, and surface-oriented variants extract meshes in tens of
-minutes \citep{Huang2024,Yu2024GOF,Chen2024PGSR}. Asteroid-GS \citep{Zhang2025AsteroidGS} adapted Gaussian splatting
-to asteroids; like general-purpose pipelines, however, it models surface brightness with unconstrained
-view-dependent colours or per-frame appearance codes, passing the solar direction only as an auxiliary input rather
-than enforcing a reflectance law.
+Recent sparse-view approaches therefore turn to neural rendering. Neural implicit surface methods reach metre-scale
+accuracy from tens of images on Itokawa, Bennu, and Ryugu \citep{ChenS2024,ChenH2024,ChenH2025}, but require hours
+to days of training. Three-dimensional Gaussian splatting \citep{Kerbl2023} and surface-oriented variants
+\citep{Huang2024,Yu2024GOF,Chen2024PGSR} cut training to tens of minutes, and Asteroid-GS
+\citep{Zhang2025AsteroidGS} adapted this framework to asteroids. Unlike SPC, however, none of these methods enforces
+a physical reflectance law: general pipelines use unconstrained view-dependent spherical harmonics, while
+Asteroid-GS uses illumination-conditioned colour networks and per-image codes. On airless regolith, such flexible
+appearance models can absorb topographic shading into colour rather than constraining surface normals.
 
-On an airless regolith surface, observed brightness depends on the known solar direction, the local surface normal,
-and a nearly uniform albedo. An unconstrained appearance model can absorb brightness gradients caused by topography
-into its colour parameters instead of adjusting the surface normals to match the shading. Using solar illumination
-to constrain a global Gaussian splatting model poses two phase-dependent difficulties. Near opposition (solar phase
-angle $\alpha\lesssim 10^\circ$), weak shading contrast makes albedo and surface slope difficult to separate. At
-higher phase angles ($\alpha\gtrsim 30^\circ$), unlit terrain beyond the terminator is missing from brightness-based
-foreground masks and is carved away by a standard silhouette loss.
+Using planetary photometry as a global constraint in Gaussian splatting introduces three phase-dependent challenges.
+First, near opposition (solar phase angle $\alpha\lesssim 10^\circ$), weak shading contrast makes local albedo and
+surface slope difficult to separate. Second, at moderate to high phase angles ($\alpha\gtrsim 15^\circ$), boulders
+and craters cast shadows that a local reflectance law cannot reproduce. Third, at high phase angles
+($\alpha\gtrsim 30^\circ$), unlit terrain beyond the terminator is missing from brightness-based foreground masks
+and is carved away by a standard silhouette loss.
 
-In this paper, we present photometrically constrained Gaussian splatting (\pcgs), which builds planetary reflectance
-physics into two-dimensional Gaussian splatting (2DGS; \citealt{Huang2024}). Each planar surfel carries a
-view-independent scalar albedo shaded by the lunar-Lambert law under the SPICE solar vector, so image residuals
-constrain the surfel normals directly. A night-side band beyond the terminator prevents carving of the dark limb,
-and a phase switch selects either a total-variation albedo prior at low phase angles ($\alpha<15^\circ$) or
-differentiable Sun-view cast shadows at higher phase angles ($\alpha\geq 15^\circ$) before depth-consensus meshing.
-We compare \pcgs\ with four baselines across five image sets of Itokawa, Ryugu, and (101955) Bennu
-($\alpha=7^\circ$--$60^\circ$), including Bennu's image-independent laser-altimeter reference.
+Here we present photometrically constrained Gaussian splatting (\pcgs), which integrates planetary reflectance into
+two-dimensional Gaussian splatting (2DGS; \citealt{Huang2024}). Each planar surfel carries a view-independent scalar
+albedo shaded by the lunar-Lambert law under the known solar direction of each image, directly constraining surface
+normals. To address all three phase regimes, \pcgs\ excludes a scaled night-side band beyond the terminator from the
+silhouette loss and switches between an albedo total-variation regulariser ($\alpha<15^\circ$) and differentiable
+Sun-view cast shadows ($\alpha\geq 15^\circ$) before depth-consensus meshing. We benchmark \pcgs\ against four
+baselines across five datasets of Itokawa, Ryugu, and (101955) Bennu ($\alpha=7^\circ$--$60^\circ$), including
+Bennu's laser-altimeter reference.
 
-The remainder of the paper is organised as follows. Section~\ref{sec:related} reviews related work,
-Sect.~\ref{sec:method} describes \pcgs, Sect.~\ref{sec:setup} introduces the datasets and evaluation protocol,
-Sect.~\ref{sec:results} presents the benchmark results and ablations, Sect.~\ref{sec:discussion} discusses accuracy
-and limitations, and Sect.~\ref{sec:conclusions} summarises our conclusions.
+Section~\ref{sec:related} reviews related work, Sect.~\ref{sec:method} formulates \pcgs, Sect.~\ref{sec:setup}
+describes the datasets and evaluation protocol, Sect.~\ref{sec:results} presents the benchmarks and ablations,
+Sect.~\ref{sec:discussion} discusses accuracy and limitations, and Sect.~\ref{sec:conclusions} summarises our
+conclusions.
 
 %--------------------------------------------------------------------
 \section{Related work}
