@@ -197,15 +197,13 @@ lunar-Lambert shading $\Phi$, normals $\vect{n}$, and residual $\hat I - I$ (raw
 \label{fig:overview}
 \end{figure*}
 
-\subsection{Overview}
-
 Figure~\ref{fig:overview} gives an overview of \pcgs. Built on 2DGS \citep{Huang2024}, it keeps the differentiable
 surfel rasteriser, adaptive densification, and normal--depth regularisation while replacing unconstrained
 view-dependent colour with planetary photometry. The inputs are calibrated or raw spacecraft images, body-fixed
 camera poses refined by COLMAP bundle adjustment, intensity-based foreground masks covering only the sunlit disc,
 and unit solar vectors from SPICE kernels \citep{Acton1996}. The surface is represented by planar surfels
 (Sect.~\ref{sec:2dgs}) rendered under the solar geometry of each image (Sect.~\ref{sec:render}).
-Section~\ref{sec:priors} describes the night-side band and phase switch, Sect.~\ref{sec:losses} gives the full
+Section~\ref{sec:priors} describes the night-side band and phase switch, Sect.~\ref{sec:losses} presents the full
 training loss, and Sect.~\ref{sec:extraction} explains how a watertight mesh is extracted by depth consensus.
 
 \subsection{Two-dimensional Gaussian splatting}
@@ -218,9 +216,9 @@ camera ray, surfels are sorted by depth and alpha-composited with weights
 w_k = o_k \prod_{j<k}\left(1-o_j\right),
 \label{eq:weights}
 \end{equation}
-where $o_k$ is the Gaussian-weighted opacity of surfel $k$ at the ray intersection. The same weights composite the
-surface normal $\vect{n}$ and give the accumulated opacity $O=\sum_k w_k$. We take the median termination depth
-where $O=0.5$, rather than the expected ray depth, because expected depth blends foreground limb surfels with
+where $o_k$ is the Gaussian-weighted opacity of surfel $k$ at the ray intersection. The same weights yield the
+composited surface normal $\vect{n}$ and the accumulated opacity $O=\sum_k w_k$. We take the median termination
+depth where $O=0.5$, rather than the expected ray depth, because expected depth blends foreground limb surfels with
 background primitives along grazing silhouettes against dark sky and biases the limb geometry.
 
 \subsection{Photometric rendering}
@@ -238,13 +236,13 @@ using the lunar-Lambert law \citep{McEwen1991}:
 \label{eq:ll}
 \end{equation}
 Here $\vect{s}$ is the SPICE body-fixed unit solar vector \citep{Acton1996}, $\vect{v}$ is the surface-to-camera
-unit ray, $\mzero=\max(\vect{n}\cdot\vect{s},0)$ and $\mu=\max(\vect{n}\cdot\vect{v},10^{-3})$ use the unit-length
-normal $\vect{n}$, and $V\in[0,1]$ is the solar visibility. Equation~\eqref{eq:ll} interpolates between Lambertian
-($L=0$) and Lommel--Seeliger ($L=1$) scattering ($\Phi=1$ at $\mzero=\mu=1$), with $L\in(0,1)$ learned jointly as a
-single global scalar per campaign. As the asteroid rotates, each surface element is lit from several solar azimuths,
-much as in rotational photometric stereo, which directly constrains its local normal. Under near-equatorial
-station-keeping geometries, however, the solar vectors are nearly coplanar, so shading constrains longitudinal
-slopes well but polar meridional slopes only weakly.
+unit ray, the incidence and emission cosines are $\mzero=\max(\vect{n}\cdot\vect{s},0)$ and
+$\mu=\max(\vect{n}\cdot\vect{v},10^{-3})$ using the unit normal $\vect{n}$, and $V\in[0,1]$ is the solar visibility. Equation~\eqref{eq:ll} interpolates between Lambertian ($L=0$) and Lommel--Seeliger ($L=1$)
+scattering ($\Phi=1$ at $\mzero=\mu=1$), with $L\in(0,1)$ learned jointly as a single global scalar per campaign. As
+the asteroid rotates, each surface element is lit from several solar azimuths, much as in rotational photometric
+stereo, which directly constrains its local normal. Under near-equatorial station-keeping geometries, however, the
+body-fixed solar directions are nearly coplanar, so shading constrains longitudinal slopes well but polar meridional
+slopes only weakly.
 
 For images with $\alpha\geq 15^\circ$, cast shadows from boulders, crater rims, and concavities enter $V$ through
 differentiable shadow mapping \citep{Williams1978}. At each step, the surfels are rendered along $\vect{s}$ from a
@@ -262,11 +260,11 @@ b_p = b_0 + \min\!\left(\Delta_\odot \tan \theta_p,\ 10\,\Delta_\odot\right),
 \end{equation}
 where $\sigma(\cdot)$ is the logistic sigmoid, $\tau$ sets the softness of the shadow edge,
 $\theta_p = \arccos(\mzero)$ is evaluated without back-propagating gradients into $\vect{n}$, and $\Delta_\odot$ is
-the pixel scale of the Sun camera. The bias prevents surfaces from shadowing themselves (shadow acne), while
-gradients through $D_\odot$ and $z_\odot$ link the geometry of occluders and shadowed terrain. To prevent depth
-noise from creating false shadows, $V_p$ is applied only where the observed brightness is below a fraction $\gamma$
-of the stop-gradient unshadowed prediction $A\,\Phi$, and is set to unity elsewhere. Because this gate requires the
-observed image, test views use $V_p=1$.
+the pixel scale of the Sun camera. The bias prevents grazing surfaces from shadowing themselves, while gradients
+through $D_\odot$ and $z_\odot$ couple the geometry of occluders and shadowed terrain. To prevent depth noise from
+creating spurious shadows, $V_p$ is applied only where the observed brightness falls below a fraction $\gamma$ of
+the unshadowed prediction $A\,\Phi$ (without back-propagation), and is set to unity elsewhere. Because
+this gate requires the observed image, test views use $V_p=1$.
 
 \subsection{Night-side band and phase switch}
 \label{sec:priors}
@@ -281,7 +279,7 @@ w_\mathrm{night} = 1.5\,r\,(1-\cos\alpha) + 5~\mathrm{pixels},
 \end{equation}
 equal to 1.5 times the unlit crescent width of a sphere of apparent radius $r$ plus a 5-pixel margin. Shifting $M$
 anti-sunward by $1$ to $\lceil w_\mathrm{night}\rceil$ pixels sweeps out this unlit crescent, disabling the
-silhouette loss on the dark side while keeping sunlit limbs supervised. The crescent term is 2\% of $r$ at
+silhouette loss on the dark side while keeping the sunlit limb supervised. The first term is 2\% of $r$ at
 $\alpha=10^\circ$ and 35\% at $40^\circ$. The photometric losses ($\mathcal{L}_1$ and
 $\mathcal{L}_\mathrm{D\text{-}SSIM}$) stay active inside the band, and terrain that is dark in one image remains
 constrained by other views in which it is sunlit.
@@ -295,9 +293,9 @@ albedo $\tilde A = A/O$ with an isotropic total-variation (TV) penalty:
 \label{eq:tv}
 \end{equation}
 over foreground pixels $\Omega$ with $O>0.5$, where $\vect{e}_x$ and $\vect{e}_y$ are unit pixel steps. Favouring a
-piecewise-smooth albedo attributes gradual brightness changes to surface orientation rather than albedo texture. We
-call this choice between the albedo TV prior ($\alpha<15^\circ$) and cast shadows ($\alpha\geq 15^\circ$) the phase
-switch; the $15^\circ$ threshold is heuristic (Sect.~\ref{sec:rule}).
+piecewise-smooth albedo attributes gradual brightness changes to surface orientation rather than albedo variations.
+We call this choice between the albedo TV prior ($\alpha<15^\circ$) and cast shadows ($\alpha\geq 15^\circ$) the
+phase switch; the $15^\circ$ threshold is heuristic (Sect.~\ref{sec:rule}).
 
 \subsection{Loss function}
 \label{sec:losses}
@@ -310,12 +308,12 @@ through the plane-induced homography
 \label{eq:homography}
 \end{equation}
 where $\vect{K}_r$ and $\vect{K}_n$ are the camera intrinsics, $(\vect{R}_{rn},\vect{t}_{rn})$ is the relative pose,
-and $\vect{n}$ and $\delta$ are the rendered normal and plane offset in view $r$. Patches that face away from view
-$n$, fall outside the image, or fail a 2~m depth-occlusion check are discarded. The loss $\mathcal{L}_\mathrm{ncc}$
-is $1$ minus the zero-mean normalised cross-correlation (NCC), which is invariant to linear exposure changes.
-Multi-view NCC thus constrains depth across textured boulders and crater rims, whereas shading constrains smooth
-regolith slopes between tie points, much like stereo and photoclinometry in SPC \citep{Gaskell2008,Palmer2022}. The
-total loss is
+and $\vect{n}$ and $\delta$ are the rendered surface normal and plane distance in view $r$. Patches that face away
+from view $n$, fall outside the image, or fail a 2~m depth-occlusion check are discarded. The loss
+$\mathcal{L}_\mathrm{ncc}$ is $1$ minus the zero-mean normalised cross-correlation (NCC), which is invariant to
+linear exposure changes. Multi-view NCC thus constrains depth across textured boulders and crater rims, whereas
+shading constrains smooth regolith slopes between tie points, much like stereo and photoclinometry in SPC
+\citep{Gaskell2008,Palmer2022}. The total loss is
 \begin{equation}
 \mathcal{L} = (1-\lambda_\mathrm{s})\,\mathcal{L}_1 + \lambda_\mathrm{s}\,\mathcal{L}_\mathrm{D\text{-}SSIM}
  + \lambda_n\mathcal{L}_n + \lambda_m\mathcal{L}_m + \lambda_v\mathcal{L}_\mathrm{ncc} + \lambda_\mathrm{tv}\mathcal{L}_\mathrm{tv},
@@ -335,7 +333,7 @@ connected component. Because Poisson surfaces tend to bow inwards across poorly 
 Itokawa's neck, we also fuse the same depth maps into a truncated signed-distance field \citep[TSDF;][]{Curless1996}
 and replace vertices more than 2~m from the TSDF surface (with a two-ring transition band) using discrete biharmonic
 fairing \citep{Botsch2004} with fixed boundaries, which keeps the mesh watertight. Finally, because rendered median
-depths sit $0.1$--$0.2$~pixels in front of the SfM tie points (Sect.~\ref{sec:poses}), we translate the mesh along
+depths lie $0.1$--$0.2$~pixels in front of the SfM tie points (Sect.~\ref{sec:poses}), we translate the mesh along
 its area-weighted normals by the median signed distance of tie points with reprojection residuals $\leq 1$~pixel.
 None of these extraction steps uses a reference model.
 
@@ -846,10 +844,10 @@ regolith. Switching to spherical harmonics degrades accuracy much more on Itokaw
 boulder-covered Ryugu ($+6\%$; Sect.~\ref{sec:abl_photo}), though differences in pixel scale and reference models
 prevent attributing this solely to roughness. At Bennu's high phase angles ($26^\circ$--$60^\circ$), where cast
 shadows and dark crescents shrink stereo overlap, free view-dependent colour fails to recover the global shape
-($4.72$~m mean distance). Because full-system benchmarks mix photometric and pipeline differences
-(Sect.~\ref{sec:implementation}), only the ablations separate each factor. At the finest scales, narrow dark albedo
-halos beside Ryugu boulders (Fig.~\ref{fig:overview}c) show that sub-boulder shadows and micro-roughness partly
-leak into $A$, limiting photometric control to multi-pixel scales.
+($4.72$~m mean distance). Because full-system benchmarks mix photometric and pipeline effects
+(Sect.~\ref{sec:implementation}), only ablations separate them. At the finest scales, narrow dark albedo halos
+beside Ryugu boulders (Fig.~\ref{fig:overview}c) show that sub-boulder shadows and micro-roughness partly leak into
+$A$, limiting photometric control to multi-pixel scales.
 
 \subsection{Limitations}
 
@@ -858,35 +856,33 @@ lunar-Lambert photoclinometry like Eq.~\eqref{eq:ll}, and the latter was built f
 \citealt{ChenH2025}) and carry higher uncertainty poleward of $\pm 60^\circ$ (Fig.~\ref{fig:curves}f); Bennu's OLA
 v21 model avoids this optical bias. Second, hyperparameters were tuned mainly on
 Itokawa and Ryugu ($19^\circ$), with Ryugu ($40^\circ$) guiding the $15^\circ$ threshold and Bennu motivating the
-night-side band. On the held-out Ryugu ($7^\circ$) dataset, which was not used during tuning, \pcgs\ has its
-largest mean error ($0.75$~m) and trails PGSR slightly in F@1~m ($0.712$ vs.\ $0.730$), while staying lower in mean
-distance and RMSE than PGSR ($0.84$~m) and Asteroid-GS ($1.45$~m; Table~\ref{tab:phase}).
+night-side band. On the held-out Ryugu ($7^\circ$) set, unused during tuning, \pcgs\ has its largest mean error
+($0.75$~m) and trails PGSR slightly in F@1~m ($0.712$ vs.\ $0.730$), while staying lower in mean distance and RMSE
+than PGSR ($0.84$~m) and Asteroid-GS ($1.45$~m; Table~\ref{tab:phase}).
 
-Third, without a ground-truth reference during early operations, volume errors at nominal SPICE trajectory scale
-range from $-3.35\%$ on Itokawa to $+1.00\%$ on Ryugu at $40^\circ$ (Table~\ref{tab:volume}), propagating directly
-into bulk density. Unviewed polar caps and concavities are closed smoothly by biharmonic fairing and must be flagged
-as unmeasured, while relaxing the silhouette loss inside the night-side band allows slight outward drift along
-poorly lit meridians (accounting for the $1.4\%$ of Bennu vertices with $d > +3$~m; Fig.~\ref{fig:maps}g). Fourth,
-Eq.~\eqref{eq:ll} uses a single campaign scalar $L$ without a solar phase function or exposure terms, and TV
-smoothing slightly damps bright albedo features such as Muses-C on Itokawa. A unified phase law such as the Hapke
-model \citep{Hapke2012} could replace the discrete phase switch and avoid absorbing phase darkening into $L$ on
-Bennu. Several tolerances are fixed in metres ($\tau=0.5$~m, $b_0=3$~m, 1.5~m agreement, and 2~m fairing;
-Table~\ref{tab:settings}), spanning $0.2$--$5$~pixels here, and should be scaled with pixel size for much larger or
-smaller bodies.
+Third, without a reference during early operations, nominal SPICE-scale volume errors range from $-3.35\%$ on
+Itokawa to $+1.00\%$ on Ryugu at $40^\circ$ (Table~\ref{tab:volume}), propagating into bulk density. Unviewed polar
+caps and concavities are closed smoothly by biharmonic fairing and must be flagged as unmeasured, while relaxing the
+silhouette loss inside the night-side band allows slight outward drift along poorly lit meridians (accounting for
+the $1.4\%$ of Bennu vertices with $d > +3$~m; Fig.~\ref{fig:maps}g). Fourth, Eq.~\eqref{eq:ll} uses a single
+campaign scalar $L$ without a solar phase function or exposure terms, and TV smoothing slightly damps bright albedo
+features such as Muses-C on Itokawa. A unified phase law such as Hapke's \citep{Hapke2012} could replace the phase
+switch and avoid absorbing phase darkening into $L$ on Bennu. Fixed metric tolerances ($\tau=0.5$~m, $b_0=3$~m,
+1.5~m agreement, 2~m fairing; Table~\ref{tab:settings}) span $0.2$--$5$~pixels here and should scale with pixel size
+for much larger or smaller bodies.
 
-Finally, the baselines were run in their released form without extra silhouette masking or pixel-centre alignment,
-and we did not test classical dense MVS \citep{Furukawa2010,Schonberger2016MVS} or slow neural implicit pipelines on
-the same 50-frame inputs. All datasets here are full-rotation hovering or survey sequences with SPICE initial poses;
-partial-rotation flybys and larger pointing errors remain to be tested.
+Finally, baselines were run as released without added silhouette masking or pixel-centre alignment, and we did not
+test dense MVS \citep{Furukawa2010,Schonberger2016MVS} or slow neural implicit pipelines on the same 50-frame
+inputs. All datasets here are full-rotation hovering or survey sequences with SPICE initial poses; partial-rotation
+flybys and larger pointing errors remain to be tested.
 
 \subsection{Implications for mission operations}
 
-Because \pcgs\ needs only optical images from early Box-A-class station-keeping sequences, nominal SPICE ephemerides,
-and COLMAP bundle adjustment, it can build closed global models in roughly 30~min on a single GPU at phase angles up
-to $60^\circ$. At nominal SPICE scale, linear sizes agree within about 1\% and volumes within 3.4\%, which is
-useful for preliminary density and hazard assessment provided unviewed polar and dark regions are flagged.
-High-phase arrivals need terminator masking and cast shadows to prevent limb carving, while higher-latitude orbits
-are still required to map the poles.
+Needing only early Box-A-class optical images, nominal SPICE ephemerides, and COLMAP bundle adjustment, \pcgs\
+builds closed global models in roughly 30~min on a single GPU at phase angles up to $60^\circ$. At nominal SPICE
+scale, linear sizes agree within about 1\% and volumes within 3.4\%, which is useful for preliminary density and
+hazard assessment provided unviewed polar and dark regions are flagged. High-phase arrivals need terminator masking
+and cast shadows to prevent limb carving, while higher-latitude orbits are still required to map the poles.
 
 \FloatBarrier
 %--------------------------------------------------------------------
