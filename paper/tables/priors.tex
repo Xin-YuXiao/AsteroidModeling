@@ -7,6 +7,7 @@
 \begin{tabular}{@{}lcrrrrr@{}}
 \toprule
 Variant & Switch & Mean & RMSE & F@1~m & Normal & PSNR \\
+ & & (m) & (m) & & ($^\circ$) & (dB) \\
 \midrule
 \multicolumn{7}{@{}l}{\textit{Itokawa, 10$^\circ$}} \\
 Shading only &  & 0.66 & 1.46 & 0.827 & \underline{14.6} & \textbf{38.1} \\
@@ -37,5 +38,5 @@ Shading only &  & 14.75 & 27.49 & 0.271 & 38.6 & \underline{20.3} \\
 PCGS (final model) &  & \textbf{0.59} & \textbf{1.21} & \textbf{0.811} & \textbf{32.9} & \textbf{22.7} \\
 \bottomrule
 \end{tabular}
-\tablefoot{All rows except PCGS (final model) are trained without the night-side band to isolate photometric regularisation; \checkmark\ marks the branch selected by the phase switch ($\alpha < 15^\circ$ vs.\ $\alpha \geq 15^\circ$). Units follow Table~\ref{tab:ablation}.}
+\tablefoot{All rows except PCGS (final model) omit the night-side band; \checkmark\ marks the branch selected by the phase switch.}
 \end{table}

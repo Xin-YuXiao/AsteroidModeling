@@ -3,10 +3,10 @@
 \caption{Leave-one-out ablation study on the first split.}
 \label{tab:ablation}
 \scriptsize
-\setlength{\tabcolsep}{8.95pt}
+\setlength{\tabcolsep}{3.8pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Variant & Mean & RMSE & F@1~m & Normal & PSNR \\
+Variant & Mean (m) & RMSE (m) & F@1~m & Normal ($^\circ$) & PSNR (dB) \\
 \midrule
 \multicolumn{6}{@{}l}{\textit{Itokawa, 10$^\circ$}} \\
 \textbf{PCGS (full model)} & 0.60 & 1.07 & 0.849 & 14.8 & 37.2 \\
@@ -44,5 +44,4 @@ No phase switch & 2.44 & 7.63 & 0.606 & 36.6 & 22.8 \\
 No night-side band & 4.18 & 10.28 & 0.444 & 34.8 & 19.8 \\
 \bottomrule
 \end{tabular}
-\tablefoot{Each row removes or replaces a single component of the full PCGS model (Sect.~\ref{sec:ablation}). Mean distance and RMSE are in metres, normal error is in degrees, and test PSNR is in decibels.}
 \end{table}
