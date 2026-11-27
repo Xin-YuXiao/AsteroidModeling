@@ -140,44 +140,45 @@ conclusions.
 
 \subsection{Shape modelling of small bodies}
 
-Classical small-body reconstruction relies on stereo geometry and photoclinometry. SPG triangulates matched features
-across stereo pairs and has produced mission models of (4) Vesta \citep{Jaumann2012}, comet
-67P/Churyumov--Gerasimenko \citep{Preusker2015,Preusker2017}, and Ryugu \citep{Watanabe2019}. SPC combines stereo
-tie points with photoclinometry \citep{Horn1990} on local terrain tiles and has been used to model Itokawa
-\citep{Gaskell2008}, comet 67P \citep{Jorda2016}, (1) Ceres \citep{Park2019}, and Bennu \citep{Palmer2022}.
-Shape-from-shading has likewise been combined with stereo or altimetry \citep{Kirk2003,Grumpe2014,Alexandrov2018},
-alongside automated multi-view stereo (MVS) pipelines \citep{Furukawa2010,Schonberger2016MVS}. When a laser
-altimeter is carried, active ranging provides an image-independent reference: the OSIRIS-REx Laser Altimeter
-\citep[OLA;][]{Daly2017,Barnouin2019,AlAsad2021} produced a standalone global model of Bennu \citep{Seabrook2022}.
-Because all of these approaches require dense orbital coverage or dedicated ranging instruments, rapid
-reconstruction from a small initial image set remains difficult.
+In mission practice, stereo geometry and structure-from-motion multi-view stereo (SfM-MVS) pipelines
+\citep{Furukawa2010,Schonberger2016MVS} underlie SPG and SfM-MVS shape models of (4) Vesta \citep{Jaumann2012}, comet 67P/Churyumov--Gerasimenko
+\citep{Preusker2015,Preusker2017}, and Ryugu \citep{Watanabe2019}. Where multi-illumination coverage is available,
+SPC builds on photoclinometry \citep{Horn1990} to derive global models such as those of Itokawa
+\citep{Gaskell2008}, comet 67P \citep{Jorda2016}, (1) Ceres \citep{Park2019}, and Bennu \citep{Palmer2022}, while
+multi-view shape-from-shading is similarly combined with stereo or altimetry to refine local planetary terrain
+models \citep{Kirk2003,Grumpe2014,Alexandrov2018}. When a laser altimeter is carried, active ranging yields an
+image-independent benchmark: the OSIRIS-REx Laser Altimeter \citep[OLA;][]{Daly2017,Barnouin2019,AlAsad2021}
+produced a standalone global model of Bennu \citep{Seabrook2022}. All of these mission products, however, rely on
+dense orbital coverage or dedicated ranging payloads.
 
 \subsection{Surface reconstruction by neural rendering}
 
-Neural radiance fields \citep{Mildenhall2020} and neural signed distance functions
-\citep{Wang2021NeuS,Li2023Neuralangelo} have been used to reconstruct continuous surfaces of small bodies, including
-Itokawa, Bennu, and Ryugu, from a few dozen spacecraft images \citep{ChenS2024,ChenH2024,ChenH2025}, but training
-takes hours to days. Three-dimensional Gaussian splatting \citep{Kerbl2023} and Mip-Splatting \citep{Yu2024Mip}
-render explicit primitives in real time, and surface-oriented extensions regularise geometry by binding Gaussians to
-meshes \citep{Guedon2024}, flattening them into surfels \citep{Huang2024,Dai2024Surfels}, or extracting surfaces
-with Gaussian Opacity Fields \citep[GOF;][]{Yu2024GOF}, rasterised depths \citep{Zhang2024RaDe}, and Planar-based
-Gaussian Splatting Reconstruction \citep[PGSR;][]{Chen2024PGSR}. Asteroid-GS \citep{Zhang2025AsteroidGS} adds
-dilated-mask pruning, illumination-conditioned multilayer perceptrons (MLPs), and geometric regularisers, but its
-shadow branch approximates solar incidence from the centroid radial direction rather than the local surface normal.
-Moreover, all of these methods retain view-dependent spherical harmonics or per-frame appearance codes
-\citep{MartinBrualla2021} decoupled from physical reflectance.
+Building on neural radiance fields \citep{Mildenhall2020} and neural signed distance functions
+\citep{Wang2021NeuS,Li2023Neuralangelo}, planetary adaptations have reconstructed Itokawa, Bennu, and Ryugu from
+tens of images \citep{ChenS2024,ChenH2024,ChenH2025}, albeit with multi-hour optimisation or auxiliary SfM-MVS
+supervision. By contrast, volumetric Gaussian splatting \citep{Kerbl2023} and anti-aliased Mip-Splatting \citep{Yu2024Mip} focus
+on view synthesis rather than accurate geometry. Surface-oriented variants enforce geometric structure by binding
+primitives to meshes \citep{Guedon2024}, flattening Gaussians into planar surfels \citep{Huang2024,Dai2024Surfels},
+extracting surfaces from Gaussian Opacity Fields \citep[GOF;][]{Yu2024GOF} or rasterised depths
+\citep{Zhang2024RaDe}, or adding multi-view patch consistency in Planar-based Gaussian Splatting Reconstruction
+\citep[PGSR;][]{Chen2024PGSR}. Asteroid-GS \citep{Zhang2025AsteroidGS} introduces dilated-mask pruning,
+illumination-conditioned multilayer perceptrons (MLPs), and geometric regularisers, yet its shadow term approximates
+solar incidence from the body-centroid radial direction rather than the local normal. Across all of these pipelines,
+appearance remains parametrised by spherical harmonics or per-frame codes \citep{MartinBrualla2021} rather than a
+physical reflectance law.
 
 \subsection{Illumination in neural scene representations}
 
-In Earth observation, neural radiance fields \citep{Derksen2021,Mari2022,Mari2023} and Earth Observation Gaussian
-Splatting \citep[EOGS;][]{SavantAira2025} use known solar angles and shadow mapping. Terrestrial inverse rendering
-\citep{Zhang2021NeRFactor,Liang2024GSIR,Jiang2024GaussianShader,Gao2024Relightable} estimates unknown environment
-lighting together with surface properties rather than exploiting a known, collimated solar source. Closest to our
-approach, \citet{Nolan2026} replaced spherical harmonics with planetary reflectance laws on local tiles of Vesta and
-Ceres, obtaining the most accurate surface normals with Lommel--Seeliger shading. Analytical reflectance laws, such
-as the lunar-Lambert \citep{McEwen1991} and Hapke \citep{Hapke2012} models \citep[reviewed by][]{Li2015}, have not
-previously been combined with terminator-safe silhouette masking and shadow mapping for closed global asteroid
-reconstruction.
+In Earth observation, satellite neural radiance fields \citep{Derksen2021,Mari2022,Mari2023} and Earth Observation
+Gaussian Splatting \citep[EOGS;][]{SavantAira2025} use known solar angles and shadow mapping, but model open local
+terrain patches without a closed 3D limb. Terrestrial inverse rendering
+\citep{Zhang2021NeRFactor,Liang2024GSIR,Jiang2024GaussianShader,Gao2024Relightable} instead solves jointly for
+unknown environment lighting and material properties rather than exploiting a collimated solar source. Closest to
+our work, \citet{Nolan2026} replaced spherical harmonics with analytical reflectance laws on local terrain tiles of
+Vesta and Ceres, obtaining the best surface normals with Lommel--Seeliger shading. Although planetary reflectance
+laws such as lunar-Lambert \citep{McEwen1991} and Hapke \citep{Hapke2012} are well established \citep[reviewed
+by][]{Li2015}, extending them from local tiles to closed global asteroid reconstruction requires handling cast
+shadows and preventing silhouette carving of the unlit night-side limb.
 
 %--------------------------------------------------------------------
 \section{Method}
