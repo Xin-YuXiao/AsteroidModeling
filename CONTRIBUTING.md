@@ -1,8 +1,13 @@
 # Contributing
 
-Use GitHub Issues to report bugs and suggest changes. Include the campaign, split, command, environment and relevant logs.
+For bug reports, feature requests and new datasets, use [GitHub Issues](https://github.com/Xin-YuXiao/AsteroidModeling/issues). Include a clear description, exact commands and relevant environment details.
 
-- Follow the CPU checks in [checks.yml](.github/workflows/checks.yml).
-- For documentation changes, run `python docs/check_docs.py`.
-- Preserve upstream notices and license terms as described in [NOTICE.md](NOTICE.md).
-- Record changes to experimental settings and evaluation protocols.
+Before submitting changes:
+
+```bash
+ruff check pcgs extraction evaluation data scripts tests benchmark
+python -m pytest -q
+python docs/check_docs.py
+```
+
+Follow the existing code structure. Preserve upstream notices and licensing as described in [NOTICE.md](NOTICE.md).

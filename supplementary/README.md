@@ -1,5 +1,7 @@
 # Supplementary materials
 
+[Project page](https://xin-yuxiao.github.io/AsteroidModeling/) · [Repository](../README.md)
+
 ## Movies
 
 | Movie | Content |

@@ -1,5 +1,0 @@
-blank_issues_enabled: false
-contact_links:
-  - name: Reproducibility guide
-    url: https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/docs/REPRODUCIBILITY.md
-    about: Installation, data preparation, experiments and troubleshooting.

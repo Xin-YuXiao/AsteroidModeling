@@ -1,8 +1,7 @@
 """Paper figures for the image track in Nature style (SciencePlots ["science", "nature",
 "no-latex"] + Liberation Sans, metric-compatible with Arial: 5-7 pt text, bold 8 pt lowercase
 panel letters, 183 mm double-column width, editable PDF text). CPU only
-(benchmark/figures/raycast.py, Open3D/Embree), so they run on any node. The paper set and its
-numbering are in benchmark/figures/make_figures.sh and docs/image/FIGURES.md.
+(benchmark/figures/raycast.py, Open3D/Embree), so they run on any node. See benchmark/README.md for the current figure entry points.
 
 Paper set (layouts of Chen et al. 2025, A&A 696, A212, Figs. 5-7, plus the error maps):
   sixzoom    global shape: PCGS (a) and the reference (b) from six directions, two regions
