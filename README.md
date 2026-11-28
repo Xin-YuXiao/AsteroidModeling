@@ -1,31 +1,24 @@
 <div align="center">
 
-<h1>PCGS</h1>
-<h3>Photometrically Constrained Gaussian Splatting<br>for Sparse-View Asteroid Shape Reconstruction</h3>
+<a href="https://xin-yuxiao.github.io/AsteroidModeling/"><img src="docs/static/images/cover.svg" width="100%" alt="PCGS: Photometrically constrained Gaussian splatting for sparse-view asteroid shape reconstruction. Actual PCGS reconstructions of Itokawa, Ryugu and Bennu."></a>
 
-**Xin-Yu Xiao<sup>1,2</sup> · Fei He<sup>1,2,*</sup> · Wei Lin<sup>1,2</sup>**
+**Xin-Yu Xiao<sup>1,2</sup> · [Fei He](mailto:hefei@mail.iggcas.ac.cn)<sup>1,2,*</sup> · Wei Lin<sup>1,2</sup>**
 
-<sup>1</sup> Institute of Geology and Geophysics, Chinese Academy of Sciences<br>
+<sub><sup>1</sup> Institute of Geology and Geophysics, Chinese Academy of Sciences<br>
 <sup>2</sup> College of Earth and Planetary Sciences, University of Chinese Academy of Sciences<br>
-<sup>*</sup> [Corresponding author](mailto:hefei@mail.iggcas.ac.cn)
+<sup>*</sup> Corresponding author</sub>
 
-<a href="https://xin-yuxiao.github.io/AsteroidModeling/"><img src="https://img.shields.io/badge/Project-Website-245d89?style=flat" alt="Project website"></a>
-<a href="paper/manuscript.tex"><img src="https://img.shields.io/badge/Manuscript-LaTeX-475569?style=flat" alt="Manuscript source"></a>
-<a href="benchmark/README.md"><img src="https://img.shields.io/badge/Benchmark-Results-245d89?style=flat" alt="Benchmark"></a>
-<a href="supplementary/README.md"><img src="https://img.shields.io/badge/Supplementary-Materials-475569?style=flat" alt="Supplementary materials"></a>
-<a href="https://github.com/Xin-YuXiao/AsteroidModeling/actions/workflows/checks.yml"><img src="https://github.com/Xin-YuXiao/AsteroidModeling/actions/workflows/checks.yml/badge.svg?branch=main" alt="CPU checks"></a>
-
-<a href="https://xin-yuxiao.github.io/AsteroidModeling/"><img src="docs/static/images/teaser.jpg" width="100%" alt="Held-out spacecraft images, mission reference shapes and reconstructions of Itokawa, Ryugu and Bennu"></a>
-
-<sub>Spacecraft observations, mission reference shapes and reconstructed surfaces rendered from matched viewpoints.</sub>
-
-[Installation](#installation) · [Quick start](#quick-start) · [Results](#results) · [Citation](#citation)
+[**Project page**](https://xin-yuxiao.github.io/AsteroidModeling/) &nbsp;·&nbsp; [**Manuscript**](paper/manuscript.tex) &nbsp;·&nbsp; [**Reproduction**](docs/REPRODUCIBILITY.md) &nbsp;·&nbsp; [**Supplementary**](supplementary/README.md)
 
 </div>
 
-PCGS reconstructs asteroid shapes from sparse spacecraft images under known solar illumination. It integrates lunar-Lambert shading, phase-dependent regularization and multi-view depth fusion into 2D Gaussian Splatting.
+PCGS (Photometrically Constrained Gaussian Splatting) reconstructs asteroid shapes from sparse spacecraft images under known solar illumination. It integrates lunar-Lambert shading, phase-dependent regularization and multi-view depth fusion into 2D Gaussian Splatting.
 
 ## Results
+
+<img src="docs/static/images/teaser.jpg" width="100%" alt="Comparison of held-out observations, mission reference shapes, PCGS, PGSR and Asteroid-GS on Itokawa, Ryugu and Bennu.">
+
+<sub>Reconstructed surfaces and mission reference shapes rendered from matched viewpoints.</sub>
 
 | Itokawa · 10° | Ryugu · 19° | Bennu · 26–60° |
 |:---:|:---:|:---:|
