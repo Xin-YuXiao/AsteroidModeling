@@ -422,15 +422,14 @@ narrow fields of view of spacecraft framing cameras can cause unconstrained stru
 converge to a depth-inverted solution, we initialised COLMAP \citep{Schonberger2016} with these SPICE poses, matched
 SIFT features across all image pairs, and refined the camera extrinsics with fixed pinhole intrinsics (focal lengths of
 $10\,066.7$, $9269.2$, and $14\,729.4$~pixels for AMICA, ONC-T, and MapCam) while tightening the reprojection threshold
-from 40 to 4~pixels. All frames of a campaign entered the bundle adjustment, reflecting operational optical navigation; the identical
-refined poses, sparse tie points, post-processing alignment, and evaluation registration were then shared across \pcgs\
-and every competing baseline. Because no test image was used to optimise the surfels and the global scalar normal
-offset is aggregated over thousands of tie points, test-frame influence on post-processing is minimal, although
-retaining held-out frames in bundle adjustment remains a minor evaluation caveat. A seven-parameter similarity transform then aligned the refined camera centres to
-the SPICE spacecraft trajectory, placing the scene in the body-fixed frame at metric scale so that the SPICE solar
-vectors apply directly. Sunlit foreground masks were created by thresholding each image at 8~DN (AMICA) or at 4\% of
-the dataset 99.9th-percentile intensity (ONC-T and MapCam), retaining the largest filled connected component and
-refining its outer 3-pixel border at 50\% of the local limb brightness to locate the half-maximum limb.
+from 40 to 4~pixels. All campaign frames entered the bundle adjustment, reflecting operational optical navigation, and the identical refined
+poses, tie points, post-processing alignment, and evaluation registration were shared across all methods. Because no
+test frame optimised the surfels and the scalar normal offset aggregates thousands of tie points, test-frame influence
+is minimal, though retaining held-out frames in bundle adjustment remains a minor caveat. A seven-parameter similarity
+transform aligned the refined camera centres to the SPICE trajectory in the metric body-fixed frame so that SPICE solar
+vectors apply directly. Sunlit foreground masks threshold each image at 8~DN (AMICA) or 4\% of the dataset
+99.9th-percentile intensity (ONC-T and MapCam), keeping the largest filled component and refining its outer 3-pixel
+border at 50\% local limb brightness.
 
 Reconstructions of Itokawa and Ryugu were evaluated against the 3.1-million-facet SPC model \citep{Gaskell2008} and the
 3.0-million-facet SfM-MVS model \citep{Watanabe2019}, respectively. Bennu was evaluated against the image-independent
