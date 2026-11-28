@@ -481,9 +481,9 @@ AsteroidModeling/
   scripts/                       prepare_data.sh, run_campaign.sh, reproduce_paper.sh, summarize.py
   benchmark/                     6-baseline wrappers, GPU job queue, paper_tables.py, figure scripts
   tests/                         CPU unit tests (test_cpu.py)
-  paper/                         A&A LaTeX manuscript source (manuscript.tex, tables/, figs/)
+  paper/                         A&A LaTeX manuscript source (manuscript.tex, refs.bib, tables/, aa.cls, aa.bst)
   supplementary/                 A&A online movies (Movies S1–S5), CSV tables (Tables S1–S3), README & MANIFEST.json
-  docs/                          GitHub Pages project site & REPRODUCIBILITY.md
+  docs/                          GitHub Pages project site (index.html, static/) & REPRODUCIBILITY.md
 ```
 
 ---
