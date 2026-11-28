@@ -20,7 +20,10 @@ DOCUMENTS = (
     ROOT / "docs/index.html",
     ROOT / "benchmark/README.md",
     ROOT / "supplementary/README.md",
-    ROOT / "CONTRIBUTING.md",
+    ROOT / ".github/CONTRIBUTING.md",
+    ROOT / ".github/SECURITY.md",
+    ROOT / ".github/PULL_REQUEST_TEMPLATE.md",
+    ROOT / "licenses/NOTICE.md",
 )
 
 

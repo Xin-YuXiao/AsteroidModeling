@@ -5,7 +5,7 @@ PCGS is built on **2D Gaussian Splatting** (2DGS; Huang et al., SIGGRAPH 2024,
 **3D Gaussian Splatting** (Kerbl et al., SIGGRAPH 2023, <https://github.com/graphdeco-inria/gaussian-splatting>).
 
 - The PCGS code (`pcgs/`, `extraction/`, `evaluation/`, `data/`, `configs/`, `scripts/`, `benchmark/`,
-  `tests/`, `docs/`, `supplementary/`) is released under the MIT License ([`LICENSE`](LICENSE)).
+  `tests/`, `docs/`, `supplementary/`) is released under the MIT License ([`LICENSE`](../LICENSE)).
 - The files taken from 2DGS, modified or not (listed below), and the two submodules remain under the
   Gaussian-Splatting License ([`LICENSE.md`](LICENSE.md), reproduced
   without modification): research and evaluation use only, no commercial use without the consent of the

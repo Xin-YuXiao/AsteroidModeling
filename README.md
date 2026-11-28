@@ -1,6 +1,7 @@
 <div align="center">
 
-# PCGS: Photometrically Constrained Gaussian Splatting<br>for Sparse-View Asteroid Shape Reconstruction
+<h1>PCGS</h1>
+<h3>Photometrically Constrained Gaussian Splatting<br>for Sparse-View Asteroid Shape Reconstruction</h3>
 
 **Xin-Yu Xiao<sup>1,2</sup> · Fei He<sup>1,2,*</sup> · Wei Lin<sup>1,2</sup>**
 
@@ -8,41 +9,59 @@
 <sup>2</sup> College of Earth and Planetary Sciences, University of Chinese Academy of Sciences<br>
 <sup>*</sup> [Corresponding author](mailto:hefei@mail.iggcas.ac.cn)
 
-[**Project page**](https://xin-yuxiao.github.io/AsteroidModeling/) &nbsp;·&nbsp; [Manuscript](paper/manuscript.tex) &nbsp;·&nbsp; [Supplementary](supplementary/README.md)
+<a href="https://xin-yuxiao.github.io/AsteroidModeling/"><img src="https://img.shields.io/badge/Project-Website-245d89?style=flat" alt="Project website"></a>
+<a href="paper/manuscript.tex"><img src="https://img.shields.io/badge/Manuscript-LaTeX-475569?style=flat" alt="Manuscript source"></a>
+<a href="benchmark/README.md"><img src="https://img.shields.io/badge/Benchmark-Results-245d89?style=flat" alt="Benchmark"></a>
+<a href="supplementary/README.md"><img src="https://img.shields.io/badge/Supplementary-Materials-475569?style=flat" alt="Supplementary materials"></a>
+<a href="https://github.com/Xin-YuXiao/AsteroidModeling/actions/workflows/checks.yml"><img src="https://github.com/Xin-YuXiao/AsteroidModeling/actions/workflows/checks.yml/badge.svg?branch=main" alt="CPU checks"></a>
 
-[![CPU checks](https://github.com/Xin-YuXiao/AsteroidModeling/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Xin-YuXiao/AsteroidModeling/actions/workflows/checks.yml)
-[![Documentation](https://github.com/Xin-YuXiao/AsteroidModeling/actions/workflows/documentation.yml/badge.svg?branch=main)](https://github.com/Xin-YuXiao/AsteroidModeling/actions/workflows/documentation.yml)
+<a href="https://xin-yuxiao.github.io/AsteroidModeling/"><img src="docs/static/images/teaser.jpg" width="100%" alt="Held-out spacecraft images, mission reference shapes and reconstructions of Itokawa, Ryugu and Bennu"></a>
 
-<img src="docs/static/images/teaser.jpg" width="100%" alt="Held-out spacecraft images, mission reference shapes and PCGS, PGSR and Asteroid-GS reconstructions of Itokawa, Ryugu and Bennu.">
+<sub>Spacecraft observations, mission reference shapes and reconstructed surfaces rendered from matched viewpoints.</sub>
 
-<sub>Spacecraft observations and reconstructed surfaces under matched viewing geometry.</sub>
+[Installation](#installation) · [Quick start](#quick-start) · [Results](#results) · [Citation](#citation)
 
 </div>
 
-PCGS reconstructs asteroid shapes from sparse spacecraft images using known solar illumination. It integrates lunar-Lambert shading, phase-dependent regularization and multi-view depth fusion into 2D Gaussian Splatting.
+PCGS reconstructs asteroid shapes from sparse spacecraft images under known solar illumination. It integrates lunar-Lambert shading, phase-dependent regularization and multi-view depth fusion into 2D Gaussian Splatting.
 
-[Installation](#installation) · [Quick start](#quick-start) · [Results](#results) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Benchmark](benchmark/README.md)
+## Results
+
+| Itokawa · 10° | Ryugu · 19° | Bennu · 26–60° |
+|:---:|:---:|:---:|
+| **0.59 ± 0.02 m** | **0.62 ± 0.00 m** | **0.50 ± 0.01 m** |
+
+Mean vertex-to-reference distance, mean ± sample standard deviation over three splits.
+
+[Main comparison](paper/tables/main.tex) · [Numerical results](supplementary/tables/table_S1_per_split_benchmark.csv) · [Reconstruction videos](https://xin-yuxiao.github.io/AsteroidModeling/#reconstructions)
+
+<details>
+<summary>Method overview</summary>
+
+<img src="docs/static/images/overview.jpg" width="100%" alt="Photometric surfel reconstruction pipeline and intrinsic decomposition of a held-out image">
+
+</details>
 
 ## Installation
 
-Tested with Linux, Python 3.10, PyTorch 2.1.2 and CUDA 11.8.
+Linux, Python 3.10, PyTorch 2.1.2 and CUDA 11.8.
 
 ```bash
 git clone --recursive https://github.com/Xin-YuXiao/AsteroidModeling.git
 cd AsteroidModeling
 
-conda env create -f environment.yml
+conda env create -f configs/environment.yml
 conda activate pcgs
 export CUDA_HOME=/usr/local/cuda-11.8
 pip install --no-build-isolation submodules/diff-surfel-rasterization submodules/simple-knn
 ```
 
-Create a separate environment for data preparation:
+Data preparation uses a separate CPU environment:
 
 ```bash
 conda create -n pcgs-data python=3.11
 conda activate pcgs-data
-pip install -r data/requirements.txt
+pip install -r configs/data-requirements.txt
 ```
 
 ## Quick start
@@ -56,13 +75,11 @@ bash scripts/run_campaign.sh itokawa 0 0
 python scripts/summarize.py itokawa
 ```
 
-The arguments to `run_campaign.sh` specify the campaign, split and GPU index. The script trains PCGS, renders held-out views, extracts the mesh and evaluates the reconstruction.
-
-The reconstructed shape is saved to `output/itokawa/pcgs_s0/mesh_mvpoisson_fairoff.ply`.
+The runner takes the campaign, split and GPU index, and performs training, held-out rendering, mesh extraction and evaluation. The reconstructed shape is saved to `output/itokawa/pcgs_s0/mesh_mvpoisson_fairoff.ply`.
 
 ### Datasets
 
-| Campaign | Instrument | Training / test |
+| Campaign | Instrument | Train / test |
 |---|---|---:|
 | `itokawa` | Hayabusa AMICA | 50 / 10 |
 | `ryugu_7deg` | Hayabusa2 ONC-T | 50 / 10 |
@@ -70,45 +87,18 @@ The reconstructed shape is saved to `output/itokawa/pcgs_s0/mesh_mvpoisson_fairo
 | `ryugu_40deg` | Hayabusa2 ONC-T | 40 / 8 |
 | `bennu` | OSIRIS-REx MapCam | 50 / 10 |
 
-See [data preparation](docs/REPRODUCIBILITY.md#data-preparation) for mission archives, exact splits and the Bennu reference model.
+For archive links, exact image splits and the Bennu reference download, see [data preparation](docs/REPRODUCIBILITY.md#data-preparation).
 
-### Reproduce the experiments
+### Full reproduction
 
-After preparing all five campaigns, run:
+After preparing all five campaigns:
 
 ```bash
 conda activate pcgs
 bash scripts/reproduce_paper.sh 0
 ```
 
-[Training settings](configs/) · [Reproduction guide](docs/REPRODUCIBILITY.md) · [Baseline experiments](benchmark/README.md)
-
-## Results
-
-| Itokawa (10°) | Ryugu (19°) | Bennu (26–60°) |
-|:---:|:---:|:---:|
-| **0.59 ± 0.02 m** | **0.62 ± 0.00 m** | **0.50 ± 0.01 m** |
-
-Mean vertex-to-reference distance, mean ± sample standard deviation over three splits.
-
-[Main comparison table](paper/tables/main.tex) · [Per-split metrics](supplementary/tables/table_S1_per_split_benchmark.csv) · [Reconstruction videos](https://xin-yuxiao.github.io/AsteroidModeling/#reconstructions)
-
-<details>
-<summary>Method overview</summary>
-
-<img src="docs/static/images/overview.jpg" alt="Photometric reconstruction pipeline and intrinsic decomposition of a held-out view" width="100%">
-
-</details>
-
-## Code structure
-
-| Directory | Purpose |
-|---|---|
-| [`pcgs/`](pcgs/) | Photometric rendering and optimization |
-| [`data/`](data/) · [`configs/`](configs/) | Mission data, splits and training configurations |
-| [`extraction/`](extraction/) · [`evaluation/`](evaluation/) | Shape extraction and evaluation |
-| [`scripts/`](scripts/) · [`benchmark/`](benchmark/) | Experiments and benchmark reproduction |
-| [`supplementary/`](supplementary/) | Movies and numerical results |
+[Reproduction guide](docs/REPRODUCIBILITY.md) · [Configurations](configs/) · [Benchmark](benchmark/README.md)
 
 ## Citation
 
@@ -127,4 +117,4 @@ PCGS builds on [2DGS](https://github.com/hbb1/2d-gaussian-splatting) and [3DGS](
 
 ## License
 
-Original PCGS components are under the [MIT License](LICENSE). Upstream Gaussian-Splatting components retain their [research and evaluation license](LICENSE.md). See [NOTICE.md](NOTICE.md).
+Original PCGS components are under the [MIT License](LICENSE). Upstream components retain the [Gaussian-Splatting License](licenses/LICENSE.md). See [license scope and attribution](licenses/NOTICE.md).

@@ -1,6 +1,6 @@
 # Reproducing PCGS
 
-Run commands from the repository root after completing [installation](../README.md#installation). The reported runs use one NVIDIA A100. Dependencies are specified in [environment.yml](../environment.yml) and [data/requirements.txt](../data/requirements.txt).
+Run commands from the repository root after completing [installation](../README.md#installation). The reported runs use one NVIDIA A100. Dependencies are specified in [configs/environment.yml](../configs/environment.yml) and [configs/data-requirements.txt](../configs/data-requirements.txt).
 
 ## Dependencies
 | Submodule path | Upstream repository | Pinned commit |
@@ -183,8 +183,8 @@ Training took 17–47 min on one A100 in the reported experiments, excluding mes
 
 ## Troubleshooting
 
-- **`undefined symbol: iJIT_NotifyEvent` on `import torch`:** PyTorch 2.1 builds from the `pytorch` channel break with `mkl >= 2024.1`. Keep `mkl=2023.1.0` as pinned in [`environment.yml`](../environment.yml).
-- **`No module named pkg_resources` when compiling CUDA extensions:** Keep `setuptools<70` (pinned in [`environment.yml`](../environment.yml)) because PyTorch 2.1 `cpp_extension` imports `pkg_resources`.
+- **`undefined symbol: iJIT_NotifyEvent` on `import torch`:** PyTorch 2.1 builds from the `pytorch` channel break with `mkl >= 2024.1`. Keep `mkl=2023.1.0` as pinned in [`configs/environment.yml`](../configs/environment.yml).
+- **`No module named pkg_resources` when compiling CUDA extensions:** Keep `setuptools<70` (pinned in [`configs/environment.yml`](../configs/environment.yml)) because PyTorch 2.1 `cpp_extension` imports `pkg_resources`.
 - **Submodule compilation fails or targets the wrong CUDA version:** Export `CUDA_HOME=/usr/local/cuda-11.8` and install with `pip install --no-build-isolation`.
 - **`GLIBCXX_... not found` from OpenCV or Open3D:** Prepend the Conda environment's library directory: `export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH` (`scripts/run_campaign.sh` does this automatically).
 - **`Address already in use` when launching parallel runs:** `train.py` opens a GUI viewer port; pass a unique `--port` (`scripts/run_campaign.sh` assigns a random port automatically).

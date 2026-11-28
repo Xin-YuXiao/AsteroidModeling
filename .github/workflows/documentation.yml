@@ -3,7 +3,9 @@ on:
   push:
     paths:
       - README.md
-      - CONTRIBUTING.md
+      - .github/*.md
+      - licenses/**
+      - configs/**
       - CITATION.cff
       - docs/**
       - supplementary/**
@@ -11,7 +13,9 @@ on:
   pull_request:
     paths:
       - README.md
-      - CONTRIBUTING.md
+      - .github/*.md
+      - licenses/**
+      - configs/**
       - CITATION.cff
       - docs/**
       - supplementary/**

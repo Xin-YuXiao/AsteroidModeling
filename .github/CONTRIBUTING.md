@@ -10,4 +10,4 @@ python -m pytest -q
 python docs/check_docs.py
 ```
 
-Follow the existing code structure. Preserve upstream notices and licensing as described in [NOTICE.md](NOTICE.md).
+Follow the existing code structure. Preserve upstream notices and licensing as described in [NOTICE.md](../licenses/NOTICE.md).

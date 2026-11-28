@@ -1,9 +1,9 @@
 # Training, extraction and evaluation environment (the one used for the paper: Python 3.10,
 # PyTorch 2.1.2 + CUDA 11.8, NVIDIA A100). After creating it, build the two CUDA extensions:
-#   conda env create -f environment.yml && conda activate pcgs
+#   conda env create -f configs/environment.yml && conda activate pcgs
 #   pip install --no-build-isolation submodules/diff-surfel-rasterization submodules/simple-knn
 # (needs the CUDA 11.8 toolkit: export CUDA_HOME=/usr/local/cuda-11.8). Data preparation uses a
-# separate environment, data/requirements.txt.
+# separate environment, configs/data-requirements.txt.
 name: pcgs
 channels:
   - pytorch

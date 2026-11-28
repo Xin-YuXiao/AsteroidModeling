@@ -2,7 +2,7 @@
 # PCGS: photometrically constrained Gaussian splatting. Copyright (c) 2026 Xin-Yu Xiao and Fei He.
 # SPDX-License-Identifier: MIT
 # Download the public inputs of one campaign and build its scene (run in the data-preparation
-# environment, data/requirements.txt):
+# environment, configs/data-requirements.txt):
 #   SPICE geometry -> 60 frames, 8-bit PNG images and body masks -> SIFT features (COLMAP) ->
 #   SPICE-initialised triangulation + bundle adjustment -> Sim(3) to the SPICE camera centres ->
 #   three random 50/10 splits -> evaluation-only frame transform to the reference shape model.
