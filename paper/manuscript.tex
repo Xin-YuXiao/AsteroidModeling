@@ -842,7 +842,7 @@ model (Fig.~\ref{fig:recon}j), explaining why every optical reconstruction of Be
 sub-metre positional accuracy. On Itokawa, $0.59$~m matches the $0.60$~m mean facet spacing of the \citet{Gaskell2008}
 SPC reference.
 
-\subsection{Comparison with published models}
+\subsection{Comparison with state-of-the-art neural models}
 \label{sec:published}
 
 From 50/10 splits of the same Itokawa and Ryugu ($19^\circ$) campaigns, \citet{Zhang2025AsteroidGS} reported
@@ -869,32 +869,26 @@ into scalar albedo $A$, confining reliable photometric slope control to multi-pi
 
 \subsection{Limitations and future work}
 
-Four experimental limitations warrant note. First, the Itokawa SPC (lunar-Lambert photoclinometry) and Ryugu SfM-MVS
-($5$--$7$~km imagery; \citealt{ChenH2025}) references are image-derived with higher uncertainty poleward of
-$\pm 60^\circ$ (Fig.~\ref{fig:curves}f), whereas Bennu's OLA v21 model provides an optically independent test. Second,
-hyperparameters were tuned mainly on Itokawa and Ryugu ($19^\circ$), with Ryugu ($40^\circ$) guiding the $15^\circ$
-switch and Bennu motivating the night-side band; held-out Ryugu ($7^\circ$, single split, no dispersion) yields \pcgs's
-largest mean error ($0.75$~m, trailing PGSR slightly in F@1~m, $0.712$ vs.\ $0.730$, while beating PGSR at $0.84$~m and
-Asteroid-GS at $1.45$~m in mean and RMSE; Table~\ref{tab:phase}). Third, without external registration, nominal
-SPICE-scale volume errors ($-3.35\%$ to $+1.10\%$; Table~\ref{tab:volume}) propagate into preliminary bulk densities;
-unviewed polar caps (requiring higher-latitude views) and faired concavities must be flagged as unmeasured, and
-relaxing the night-side silhouette loss still demands complementary rotational coverage even though detached Sun-view
-depth and sunlit-consistent consensus suppress Bennu spikes. Fourth, competing GS baselines ran as released without
-added silhouette masking or pixel alignment, COLMAP dense MVS omitted Ryugu ($7^\circ$) -- and despite matching Bennu
-mean error, trails by 31\%--45\% on Itokawa and Ryugu, smooths Bennu boulder area more heavily ($-16.4\%$ vs.\
-$-12.3\%$), lacks guaranteed closure, and offers no appearance model -- and multi-hour neural SDFs
-\citep{ChenH2024,ChenS2024,ChenH2025} were not re-benchmarked on the same 50 frames.
+Two primary limitations merit note. First, the photometric and geometric formulation retains simplifying assumptions:
+Eq.~\eqref{eq:ll} uses a single global parameter $L$ without an explicit phase function or per-frame exposure terms,
+relies on the heuristic $15^\circ$ phase switch (leaving held-out Ryugu at $7^\circ$ at $0.75$~m, \pcgs's largest mean
+error; Table~\ref{tab:phase}), slightly damps bright albedo features (such as Itokawa's Muses-C Regio) via TV
+regularisation, and uses fixed metric tolerances (Table~\ref{tab:settings}, spanning $0.2$--$5$~pixels here) that
+should scale with pixel size for much larger or smaller bodies. Second, operational viewing, scale, and benchmarking
+constraints bound current evaluation: without external registration, nominal SPICE-scale volume errors ($-3.35\%$ to
+$+1.10\%$; Table~\ref{tab:volume}) propagate into early bulk-density estimates; unviewed polar caps (needing
+higher-latitude views) and faired concavities must be flagged as unmeasured, while the optical Itokawa and Ryugu
+references carry higher polar uncertainty than Bennu's laser-altimeter OLA model \citep{ChenH2025}; and all five test
+sets provide full-rotation SPICE-initialised coverage rather than partial-rotation flybys, with competing neural
+baselines run as released and multi-hour neural SDFs \citep{ChenH2024,ChenS2024,ChenH2025} not re-benchmarked on
+identical splits.
 
-Methodological simplifications point to concrete upgrades. Equation~\eqref{eq:ll} uses one campaign scalar $L$ without
-an explicit phase function or per-frame exposure terms, albedo TV slightly damps bright features such as Itokawa's
-Muses-C Regio, and fixed metric tolerances ($\tau=0.5$~m, $b_0=3$~m, $1.5$~m consensus, $2$~m fairing; $0.2$--$5$~pixels
-here; Table~\ref{tab:settings}) should scale with ground pixel size on much larger or smaller bodies. Future work
-should replace the heuristic $15^\circ$ switch with a continuous multi-phase law such as Hapke's \citep{Hapke2012} --
-avoiding phase-darkening leakage into $L$ on wide-phase sequences like Bennu -- adopt pixel-adaptive thresholds, and
-test partial-rotation flyby arcs and larger initial pointing errors. Even as formulated, needing only Box-A-class
-images, nominal SPICE ephemerides, and COLMAP poses to build closed global models in ${\sim}30$~min on one GPU
-(${\sim}1\%$ linear accuracy, $3.4\%$ nominal-scale volume up to $60^\circ$), \pcgs\ can support rapid density,
-gravity, and hazard assessments during early rendezvous on missions such as ESA's Hera \citep{Michel2022}.
+Future work should replace the heuristic $15^\circ$ switch with a continuous multi-phase law such as Hapke's
+\citep{Hapke2012} -- avoiding phase-darkening leakage into $L$ on wide-phase sequences like Bennu -- make geometric
+tolerances pixel-scale adaptive, and test partial-rotation flyby arcs and larger initial pointing errors. Even as
+formulated, from Box-A-class imagery, SPICE ephemerides, and COLMAP poses alone, \pcgs\ builds closed global models in
+${\sim}30$~min on one GPU, supporting early density, gravity, and hazard assessments on missions such as ESA's Hera
+\citep{Michel2022}.
 
 \FloatBarrier
 %--------------------------------------------------------------------

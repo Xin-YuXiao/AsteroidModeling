@@ -1,17 +1,19 @@
 /* PCGS project page, on Bulma 0.9.4; layout after the Nerfies template */
 body {
   font-family: 'Noto Sans', sans-serif;
+  color: #24292f;
 }
 
 .publication-title,
 .publication-authors,
-.teaser {
+.teaser,
+.metrics-ribbon {
   font-family: 'Google Sans', sans-serif;
 }
 
 .publication-title {
   margin-top: 0.5rem;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.85rem;
   line-height: 1.25;
   font-size: 2.15rem !important;
 }
@@ -24,7 +26,23 @@ body {
 }
 
 .publication-authors {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
+}
+
+.publication-affiliations {
+  font-size: 1.02rem;
+  color: #4a4a4a;
+  margin-bottom: 0.3rem;
+}
+
+.publication-corresponding {
+  font-size: 0.92rem;
+  color: #5a626d;
+  margin-bottom: 0.5rem;
+}
+
+.publication-corresponding a {
+  color: #1d5fb4;
 }
 
 .author-block {
@@ -45,26 +63,87 @@ body {
 }
 
 .publication-venue-line {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   color: #363636;
+  margin-top: 0.25rem;
 }
 
 .teaser .hero-body {
   padding-top: 0.5rem;
-  padding-bottom: 1.5rem;
+  padding-bottom: 1.75rem;
+}
+
+.teaser-img {
+  border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
 .teaser-text {
-  margin-top: 1rem;
+  margin-top: 1.1rem;
+  font-size: 1.08rem;
+  line-height: 1.62;
+  color: #2c3035;
+}
+
+/* Key metrics ribbon under the teaser */
+.metrics-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+}
+
+.metric-card {
+  background: #fdfaf7;
+  border: 1px solid #eadfd6;
+  border-top: 3px solid #c2410c;
+  border-radius: 8px;
+  padding: 0.95rem 0.9rem 0.85rem;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(16, 24, 40, 0.04);
+}
+
+.metric-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #a93226;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.metric-label {
+  margin-top: 0.35rem;
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: #4a525d;
+}
+
+@media (max-width: 768px) {
+  .metrics-ribbon {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+  .metric-value {
+    font-size: 1.32rem;
+  }
+}
+
+.section {
+  padding: 2.6rem 1.5rem;
 }
 
 .section .title.is-3,
 .hero .title.is-3 {
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.35rem;
 }
 
 .content img {
   margin-bottom: 0.8rem;
+}
+
+.figure-img {
+  border-radius: 4px;
 }
 
 .video-note {
@@ -75,42 +154,121 @@ body {
 .video-grid video {
   border-radius: 6px;
   background: #000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
 .video-label {
   font-size: 0.9rem;
   color: #444;
-  margin-top: 0.3rem;
+  margin-top: 0.35rem;
 }
 
+/* Results and dataset tables */
 .results-table th,
 .results-table td,
 .data-table th,
 .data-table td {
   text-align: center !important;
   vertical-align: middle;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .results-table td:first-child,
 .results-table th:first-child,
-.data-table td:first-child {
+.data-table td:first-child,
+.data-table th:first-child {
   text-align: left !important;
+}
+
+.results-table tr.group-header td {
+  text-align: left !important;
+  font-style: italic;
+  font-weight: 600;
+  color: #2f363d;
+  background: #f6f7f9;
+  border-top: 2px solid #dbdbdb;
+  padding-top: 0.5rem;
+  padding-bottom: 0.45rem;
 }
 
 .results-table tr.ours {
   background: #fdf2ec;
 }
 
+.results-table tr.ours td:first-child {
+  color: #a93226;
+}
+
+.results-table .pm {
+  color: #6b7280;
+  font-size: 0.82em;
+  font-weight: 400;
+}
+
 .table-note {
   font-size: 0.85rem;
   color: #555;
+  line-height: 1.55;
 }
 
+.detail-figure-block {
+  margin-top: 1.5rem;
+}
+
+.detail-figure-block:first-child {
+  margin-top: 0;
+}
+
+/* Code blocks and BibTeX copy button */
 .code-snippet {
   font-size: 0.85rem;
   text-align: left;
+  border-radius: 6px;
+}
+
+.bibtex-wrap {
+  position: relative;
+}
+
+.bibtex-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.bibtex-header .title {
+  margin-bottom: 0 !important;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #363636;
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.copy-btn:hover {
+  border-color: #c2410c;
+  color: #c2410c;
+  background: #fdfaf7;
+}
+
+.copy-btn.done {
+  border-color: #1a7f37;
+  color: #1a7f37;
+  background: #f0fdf4;
 }
 
 .footer {

@@ -29,13 +29,15 @@ Not included from 2DGS: the DTU / Tanks-and-Temples / Mip-NeRF 360 evaluation sc
 
 ## What is new in PCGS
 
-Copyright (C) 2026 Xin-Yu Xiao and Fei He (Institute of Geology and Geophysics, Chinese Academy of
+Copyright (C) 2026 Xin-Yu Xiao, Fei He, and Wei Lin (Institute of Geology and Geophysics, Chinese Academy of
 Sciences; University of Chinese Academy of Sciences), released under the MIT License:
 
 - `pcgs/`: photometric rendering under the SPICE Sun direction (lunar-Lambert), cast shadows by
-  shadow mapping with the darkness gate, albedo total variation, the phase rule, the limb and night-side
+  Sun-view shadow mapping with detached Sun-view occluder depth (`stop-gradient`), slope-scaled bias,
+  and the darkness gate, albedo total variation, the phase switch, the limb and night-side
   silhouette terms, multi-view NCC, the COLMAP pixel convention (`--pixfix`), multi-view-consistent
-  depth fusion; held-out-view rendering and the albedo/shading decomposition
+  depth fusion (including sunlit-consistent wide-phase filtering); held-out-view rendering and the
+  albedo/shading decomposition
 - `extraction/`: mesh extraction (fusion + screened Poisson, hole fairing, SfM offset)
 - `evaluation/`: SfM alignment, Taubin smoothing, shape and image metrics
 - `data/`: download of the public mission data and construction of the scenes (SPICE geometry,

@@ -1,0 +1,90 @@
+name: Bug report
+description: Report a crash, incorrect metric/mesh output, or reproducibility issue in PCGS.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Before filing, please check the [Troubleshooting section](https://github.com/Xin-YuXiao/AsteroidModeling#troubleshooting) for known CUDA, MKL, Open3D, and `OBJECT_EXTENT` issues.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Clear description of what went wrong and what you expected to happen.
+      placeholder: Briefly describe the bug and its impact...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which part of the repository does this issue affect?
+      options:
+        - Training / PCGS photometry
+        - Mesh extraction
+        - Data preparation / SPICE / COLMAP
+        - Evaluation / metrics
+        - Benchmark / baselines
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Fill in your hardware and software versions.
+      value: |
+        - OS:
+        - GPU & VRAM:
+        - CUDA (nvcc --version):
+        - PyTorch:
+        - Python:
+        - Conda env (`pcgs` / `pcgs-data`):
+    validations:
+      required: true
+
+  - type: dropdown
+    id: object_extent
+    attributes:
+      label: Was `OBJECT_EXTENT` set?
+      description: Required when running `train.py` or `pcgs/` / `extraction/` directly with PCGS options (automatically set by `scripts/run_campaign.sh`).
+      options:
+        - "Yes — exported OBJECT_EXTENT (or used scripts/run_campaign.sh)"
+        - "No — OBJECT_EXTENT was not set"
+        - "Not applicable (data preparation / evaluation / docs)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact command & flags
+      description: Paste the exact command, dataset/split, environment variables (`OBJECT_EXTENT`, `PCGS_DATA`, `PCGS_OUTPUT`, `DROP_FLAGS`, `EXTRA_FLAGS`), and CLI flags used.
+      placeholder: |
+        export OBJECT_EXTENT=...
+        bash scripts/run_campaign.sh itokawa 0 0
+      render: bash
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Full traceback / logs
+      description: Paste the complete error message, stack trace, or relevant log output.
+      placeholder: Paste full traceback or console output here...
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Optional — commit SHA (`git rev-parse --short HEAD`), whether `python -m pytest -q` passes, or screenshots.
+    validations:
+      required: false

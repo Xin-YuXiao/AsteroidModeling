@@ -252,15 +252,17 @@ def cast_shadow_map(render_pkg, cam, gaussians, pipe, background, render_fn, aux
                     res=1024, bias=0.003, tau=0.0005, slope=0.0):
     """Soft Sun visibility (1,H,W) of every rendered pixel of `cam`: the pixel's surface
     point is lit unless the surface rendered from the Sun direction lies more than `bias`
-    in front of it (km; `tau` is the sigmoid width). Gradients reach the shadowed point
-    through cam's depth and the occluder through the Sun-view depth, so shadow edges
-    constrain geometry (shape-from-shadow).
+    in front of it (km; `tau` is the sigmoid width). Gradients reach the shadowed receiver
+    through `cam`'s depth while the Sun-view occluder depth D_sun (`spkg`) is detached
+    (`torch.no_grad()`), preventing grazing-shadow occluder-extrusion artefacts while
+    retaining forward cast-shadow modulation (Sect. 3.2).
     `slope` > 0 adds the slope-scaled bias of shadow mapping, slope * (Sun-view pixel size) *
     tan(incidence) (capped at 10 pixels): at grazing Sun the Sun-view depth of a lit surface
     varies by tan(i) per pixel of lateral offset, which otherwise reads as self-shadowing."""
     sun = aux.sun[cam.image_name]
     scam = sun_camera(sun, torch.zeros(3, device="cuda"), radius, res)
-    spkg = render_fn(scam, gaussians, pipe, background)
+    with torch.no_grad():
+        spkg = render_fn(scam, gaussians, pipe, background)
     h, w = cam.image_height, cam.image_width
     X = depths_to_points(cam, render_pkg["surf_depth"]).reshape(-1, 3)
     uv, z = _project(scam, X)
