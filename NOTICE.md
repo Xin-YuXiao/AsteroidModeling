@@ -5,7 +5,7 @@ PCGS is built on **2D Gaussian Splatting** (2DGS; Huang et al., SIGGRAPH 2024,
 **3D Gaussian Splatting** (Kerbl et al., SIGGRAPH 2023, <https://github.com/graphdeco-inria/gaussian-splatting>).
 
 - The PCGS code (`pcgs/`, `extraction/`, `evaluation/`, `data/`, `configs/`, `scripts/`, `benchmark/`,
-  `tests/`, `docs/`) is released under the MIT License ([`LICENSE`](LICENSE)).
+  `tests/`, `docs/`, `supplementary/`) is released under the MIT License ([`LICENSE`](LICENSE)).
 - The files taken from 2DGS, modified or not (listed below), and the two submodules remain under the
   Gaussian-Splatting License ([`LICENSE.md`](LICENSE.md), reproduced
   without modification): research and evaluation use only, no commercial use without the consent of the
@@ -42,7 +42,7 @@ Sciences; University of Chinese Academy of Sciences), released under the MIT Lic
 - `evaluation/`: SfM alignment, Taubin smoothing, shape and image metrics
 - `data/`: download of the public mission data and construction of the scenes (SPICE geometry,
   COLMAP bundle adjustment, masks, splits)
-- `configs/`, `scripts/`, `tests/`, `docs/`
+- `configs/`, `scripts/`, `tests/`, `docs/`, `supplementary/`
 - `benchmark/`: orchestration of the comparison with the baselines, the patches that make the baselines read
   the fixed splits, the COLMAP model and the object extent (their training and meshing code is not changed;
   the baselines themselves are cloned into `repos/` and keep their own licences), the tables and figures

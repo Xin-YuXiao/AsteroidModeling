@@ -125,11 +125,11 @@ Two upstream components are inherently non-deterministic at the floating-point b
 Consequently, newly rebuilt scenes and retrained PCGS checkpoints will not produce bit-identical meshes, but
 reconstructed geometric metrics and enclosed volumes are expected to match the published values within the
 **split-to-split sample standard deviations (`ddof=1`) reported in Table 4 (`paper/tables/main.tex`)**:
-- **Itokawa (10°)**: Mean `0.59 ± 0.02 m`, RMSE `1.02 ± 0.15 m`, Chamfer `0.59 ± 0.01 m`, F@1 m `0.853 ± 0.005`
-- **Ryugu (19°)**: Mean `0.62 ± 0.00 m`, RMSE `0.89 ± 0.01 m`, Chamfer `0.73 ± 0.00 m`, F@1 m `0.798 ± 0.000`
-- **Bennu (26–60°)**: Mean `0.50 ± 0.01 m`, RMSE `0.78 ± 0.02 m`, Chamfer `0.76 ± 0.01 m`, F@1 m `0.794 ± 0.010`
-- **Registered enclosed volume error**: within `0.38%` across all five campaigns (`−3.4%` to `+1.1%` at nominal SPICE
-  trajectory scale).
+- **Itokawa (10°)**: Mean `0.59 ± 0.02 m`, RMSE `1.02 ± 0.15 m`, Chamfer `0.59 ± 0.01 m`, F@1 m `0.853 ± 0.005`, Normal `14.7 ± 0.2°`, PSNR `36.5 ± 0.5 dB`
+- **Ryugu (19°)**: Mean `0.62 ± 0.00 m`, RMSE `0.89 ± 0.01 m`, Chamfer `0.73 ± 0.00 m`, F@1 m `0.798 ± 0.000`, Normal `12.1 ± 0.0°`, PSNR `31.3 ± 0.1 dB`
+- **Bennu (26–60°)**: Mean `0.50 ± 0.01 m`, RMSE `0.78 ± 0.02 m`, Chamfer `0.76 ± 0.01 m`, F@1 m `0.794 ± 0.010`, Normal `31.6 ± 0.3°`, PSNR `22.7 ± 0.6 dB`, surface-area deficit `−12.3 ± 0.3%` (vs. `−16.4 ± 0.3%` for COLMAP MVS)
+- **Across all five campaigns (7°–60°)**: mean error `0.50–0.75 m` (including Ryugu 7° `0.75 m` and Ryugu 40° `0.66 m`; `0.50–0.62 m` across the three main 3-split benchmarks)
+- **Enclosed volume error**: within `0.38%` registered across all five campaigns (Bennu `+0.37, +0.38, +0.37%`), and `−3.35%` to `+1.10%` at nominal SPICE trajectory scale (within `−3.4%` on Itokawa and `+1.1%` on Ryugu and Bennu; Bennu `+1.09, +1.10, +1.08%`).
 
 ---
 
@@ -182,4 +182,5 @@ Upon publication in *Astronomy & Astrophysics*, a permanent FAIR archive will be
    post-processed evaluation meshes (`*_sfm_t20.ply`) for every evaluated split across all five campaigns.
 4. **`metrics/`**: Complete per-split evaluation JSONs (`table_*.json`, `nvs_table.json`) and aggregated
    `all_metrics.json` used by `benchmark/paper_tables.py` to generate every LaTeX table in the paper.
-5. **`code/`**: Tagged release tarball of `Xin-YuXiao/AsteroidModeling` corresponding to the published manuscript.
+5. **`supplementary/`**: Publication-ready *A&A* online turntable movies (`Movies S1–S5`), machine-readable CSV tables (`Tables S1–S3`), and SHA-256 verification manifest ([`../supplementary/README.md`](../supplementary/README.md)).
+6. **`code/`**: Tagged release tarball of `Xin-YuXiao/AsteroidModeling` corresponding to the published manuscript.

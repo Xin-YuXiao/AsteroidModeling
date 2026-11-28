@@ -3,41 +3,41 @@
 \caption{Shape reconstruction and novel-view synthesis accuracy on Itokawa, Ryugu, and Bennu (mean $\pm$ standard deviation over three splits of 50 training and 10 test images).}
 \label{tab:main}
 \footnotesize
-\setlength{\tabcolsep}{13.2pt}
-\begin{tabular}{@{}lr@{\,$\pm$\,}lr@{\,$\pm$\,}lr@{\,$\pm$\,}lr@{\,$\pm$\,}lr@{\,$\pm$\,}lr@{\,$\pm$\,}l@{}}
+\setlength{\tabcolsep}{11.30pt}
+\begin{tabular}{lcccccc}
 \toprule
- & \multicolumn{10}{c}{Shape accuracy relative to reference model} & \multicolumn{2}{c}{Novel views} \\
-\cmidrule(lr){2-11}\cmidrule(lr){12-13}
-Method & \multicolumn{2}{c}{Mean (m)} & \multicolumn{2}{c}{RMSE (m)} & \multicolumn{2}{c}{Chamfer (m)} & \multicolumn{2}{c}{F@1~m} & \multicolumn{2}{c}{Normal ($^\circ$)} & \multicolumn{2}{c}{PSNR (dB)} \\
+ & \multicolumn{5}{c}{Shape accuracy relative to reference model} & Novel views \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-7}
+Method & Mean (m) & RMSE (m) & Chamfer (m) & F@1~m & Normal ($^\circ$) & PSNR (dB) \\
 \midrule
-\multicolumn{13}{@{}l}{\textit{Itokawa (AMICA, phase angle 10$^\circ$; SPC reference)}} \\
-COLMAP MVS & 0.85 & 0.01 & 1.49 & 0.04 & 0.71 & 0.01 & 0.808 & 0.003 & 15.1 & 0.1 & \multicolumn{2}{c}{--} \\
-2DGS & 6.55 & 3.41 & 17.96 & 11.62 & 4.63 & 1.92 & 0.546 & 0.035 & 24.1 & 2.4 & 33.6 & 1.0 \\
-GOF & 2.40 & 0.12 & 4.66 & 0.45 & 3.01 & 0.24 & 0.362 & 0.004 & 41.5 & 0.4 & 38.0 & 0.6 \\
-RaDe-GS & \underline{0.62} & 0.01 & \textbf{0.94} & 0.03 & \underline{0.66} & 0.00 & \underline{0.828} & 0.003 & \underline{13.6} & 0.2 & \textbf{40.0} & 0.9 \\
-PGSR & 0.99 & 0.07 & 2.83 & 0.46 & 0.76 & 0.03 & 0.812 & 0.001 & 14.3 & 0.1 & \underline{39.3} & 0.8 \\
-Asteroid-GS & 1.01 & 0.10 & 2.10 & 0.41 & 1.76 & 0.55 & 0.649 & 0.031 & 13.9 & 1.1 & 29.6 & 0.9 \\
-Asteroid-GS$^{\dagger}$ & 0.94 & 0.03 & 1.82 & 0.17 & 1.54 & 0.16 & 0.658 & 0.008 & \textbf{12.7} & 0.2 & 29.5 & 0.5 \\
-\textbf{PCGS (this work)} & \textbf{0.59} & 0.02 & \underline{1.02} & 0.15 & \textbf{0.59} & 0.01 & \textbf{0.853} & 0.005 & 14.7 & 0.2 & 36.5 & 0.5 \\
+\multicolumn{7}{l}{\textit{Itokawa (AMICA, phase angle 10$^\circ$; SPC reference)}} \\
+COLMAP MVS & 0.85\,$\pm$\,0.01 & 1.49\,$\pm$\,0.04 & 0.71\,$\pm$\,0.01 & 0.808\,$\pm$\,0.003 & 15.1\,$\pm$\,0.1 & -- \\
+2DGS & 6.55\,$\pm$\,3.41 & 17.96\,$\pm$\,11.62 & 4.63\,$\pm$\,1.92 & 0.546\,$\pm$\,0.035 & 24.1\,$\pm$\,2.4 & 33.6\,$\pm$\,1.0 \\
+GOF & 2.40\,$\pm$\,0.12 & 4.66\,$\pm$\,0.45 & 3.01\,$\pm$\,0.24 & 0.362\,$\pm$\,0.004 & 41.5\,$\pm$\,0.4 & 38.0\,$\pm$\,0.6 \\
+RaDe-GS & \underline{0.62}\,$\pm$\,0.01 & \textbf{0.94}\,$\pm$\,0.03 & \underline{0.66}\,$\pm$\,0.00 & \underline{0.828}\,$\pm$\,0.003 & \underline{13.6}\,$\pm$\,0.2 & \textbf{40.0}\,$\pm$\,0.9 \\
+PGSR & 0.99\,$\pm$\,0.07 & 2.83\,$\pm$\,0.46 & 0.76\,$\pm$\,0.03 & 0.812\,$\pm$\,0.001 & 14.3\,$\pm$\,0.1 & \underline{39.3}\,$\pm$\,0.8 \\
+Asteroid-GS & 1.01\,$\pm$\,0.10 & 2.10\,$\pm$\,0.41 & 1.76\,$\pm$\,0.55 & 0.649\,$\pm$\,0.031 & 13.9\,$\pm$\,1.1 & 29.6\,$\pm$\,0.9 \\
+Asteroid-GS$^{\dagger}$ & 0.94\,$\pm$\,0.03 & 1.82\,$\pm$\,0.17 & 1.54\,$\pm$\,0.16 & 0.658\,$\pm$\,0.008 & \textbf{12.7}\,$\pm$\,0.2 & 29.5\,$\pm$\,0.5 \\
+\rowcolor{pcgsrow} \textbf{PCGS (this work)} & \textbf{0.59}\,$\pm$\,0.02 & \underline{1.02}\,$\pm$\,0.15 & \textbf{0.59}\,$\pm$\,0.01 & \textbf{0.853}\,$\pm$\,0.005 & 14.7\,$\pm$\,0.2 & 36.5\,$\pm$\,0.5 \\
 \addlinespace[2pt]
-\multicolumn{13}{@{}l}{\textit{Ryugu (ONC-T, phase angle 19$^\circ$; SfM-MVS reference)}} \\
-COLMAP MVS & 1.13 & 0.01 & 1.76 & 0.04 & 0.87 & 0.01 & 0.718 & 0.003 & 11.9 & 0.1 & \multicolumn{2}{c}{--} \\
-2DGS & 2.50 & 0.08 & 3.80 & 0.17 & 1.96 & 0.07 & 0.416 & 0.010 & 28.0 & 0.4 & 34.9 & 1.8 \\
-GOF & 4.20 & 0.08 & 5.98 & 0.15 & 4.50 & 0.11 & 0.162 & 0.003 & 42.4 & 0.3 & 33.5 & 0.0 \\
-RaDe-GS & 3.12 & 0.85 & 4.19 & 1.23 & 3.43 & 0.86 & 0.249 & 0.050 & 32.6 & 7.7 & \textbf{35.8} & 0.9 \\
-PGSR & \underline{0.73} & 0.01 & \underline{1.18} & 0.04 & \underline{0.76} & 0.01 & \underline{0.787} & 0.005 & 14.5 & 0.1 & \underline{35.2} & 0.2 \\
-Asteroid-GS & 1.27 & 0.02 & 1.88 & 0.03 & 1.42 & 0.03 & 0.525 & 0.005 & \underline{11.4} & 0.0 & 22.7 & 0.2 \\
-Asteroid-GS$^{\dagger}$ & 1.29 & 0.01 & 1.98 & 0.02 & 1.52 & 0.02 & 0.530 & 0.004 & \textbf{11.3} & 0.0 & 22.7 & 0.0 \\
-\textbf{PCGS (this work)} & \textbf{0.62} & 0.00 & \textbf{0.89} & 0.01 & \textbf{0.73} & 0.00 & \textbf{0.798} & 0.000 & 12.1 & 0.0 & 31.3 & 0.1 \\
+\multicolumn{7}{l}{\textit{Ryugu (ONC-T, phase angle 19$^\circ$; SfM-MVS reference)}} \\
+COLMAP MVS & 1.13\,$\pm$\,0.01 & 1.76\,$\pm$\,0.04 & 0.87\,$\pm$\,0.01 & 0.718\,$\pm$\,0.003 & 11.9\,$\pm$\,0.1 & -- \\
+2DGS & 2.50\,$\pm$\,0.08 & 3.80\,$\pm$\,0.17 & 1.96\,$\pm$\,0.07 & 0.416\,$\pm$\,0.010 & 28.0\,$\pm$\,0.4 & 34.9\,$\pm$\,1.8 \\
+GOF & 4.20\,$\pm$\,0.08 & 5.98\,$\pm$\,0.15 & 4.50\,$\pm$\,0.11 & 0.162\,$\pm$\,0.003 & 42.4\,$\pm$\,0.3 & 33.5\,$\pm$\,0.0 \\
+RaDe-GS & 3.12\,$\pm$\,0.85 & 4.19\,$\pm$\,1.23 & 3.43\,$\pm$\,0.86 & 0.249\,$\pm$\,0.050 & 32.6\,$\pm$\,7.7 & \textbf{35.8}\,$\pm$\,0.9 \\
+PGSR & \underline{0.73}\,$\pm$\,0.01 & \underline{1.18}\,$\pm$\,0.04 & \underline{0.76}\,$\pm$\,0.01 & \underline{0.787}\,$\pm$\,0.005 & 14.5\,$\pm$\,0.1 & \underline{35.2}\,$\pm$\,0.2 \\
+Asteroid-GS & 1.27\,$\pm$\,0.02 & 1.88\,$\pm$\,0.03 & 1.42\,$\pm$\,0.03 & 0.525\,$\pm$\,0.005 & \underline{11.4}\,$\pm$\,0.0 & 22.7\,$\pm$\,0.2 \\
+Asteroid-GS$^{\dagger}$ & 1.29\,$\pm$\,0.01 & 1.98\,$\pm$\,0.02 & 1.52\,$\pm$\,0.02 & 0.530\,$\pm$\,0.004 & \textbf{11.3}\,$\pm$\,0.0 & 22.7\,$\pm$\,0.0 \\
+\rowcolor{pcgsrow} \textbf{PCGS (this work)} & \textbf{0.62}\,$\pm$\,0.00 & \textbf{0.89}\,$\pm$\,0.01 & \textbf{0.73}\,$\pm$\,0.00 & \textbf{0.798}\,$\pm$\,0.000 & 12.1\,$\pm$\,0.0 & 31.3\,$\pm$\,0.1 \\
 \addlinespace[2pt]
-\multicolumn{13}{@{}l}{\textit{Bennu (MapCam, phase angle 26--60$^\circ$; OLA laser-altimeter reference)}} \\
-COLMAP MVS & \underline{0.53} & 0.01 & \textbf{0.71} & 0.05 & \textbf{0.67} & 0.07 & \textbf{0.818} & 0.021 & \textbf{29.1} & 0.3 & \multicolumn{2}{c}{--} \\
-2DGS & 26.77 & 1.59 & 41.64 & 2.69 & 26.85 & 0.33 & 0.138 & 0.023 & 53.3 & 0.8 & 20.1 & 0.6 \\
-RaDe-GS & 1.21 & 0.33 & 4.76 & 1.72 & 3.72 & 1.58 & 0.760 & 0.038 & 32.3 & 0.6 & \underline{20.7} & 0.3 \\
-PGSR & 3.78 & 0.85 & 11.26 & 3.39 & 3.84 & 0.81 & 0.689 & 0.049 & 38.0 & 1.3 & 20.3 & 0.3 \\
-Asteroid-GS$^{\dagger}$ & 3.78 & 1.75 & 8.69 & 5.00 & 5.94 & 3.47 & 0.368 & 0.035 & 33.1 & 1.3 & 17.6 & 1.0 \\
-\textbf{PCGS (this work)} & \textbf{0.50} & 0.01 & \underline{0.78} & 0.02 & \underline{0.76} & 0.01 & \underline{0.794} & 0.010 & \underline{31.6} & 0.3 & \textbf{22.7} & 0.6 \\
+\multicolumn{7}{l}{\textit{Bennu (MapCam, phase angle 26--60$^\circ$; OLA laser-altimeter reference)}} \\
+COLMAP MVS & \underline{0.53}\,$\pm$\,0.01 & \textbf{0.71}\,$\pm$\,0.05 & \textbf{0.67}\,$\pm$\,0.07 & \textbf{0.818}\,$\pm$\,0.021 & \textbf{29.1}\,$\pm$\,0.3 & -- \\
+2DGS & 26.77\,$\pm$\,1.59 & 41.64\,$\pm$\,2.69 & 26.85\,$\pm$\,0.33 & 0.138\,$\pm$\,0.023 & 53.3\,$\pm$\,0.8 & 20.1\,$\pm$\,0.6 \\
+RaDe-GS & 1.21\,$\pm$\,0.33 & 4.76\,$\pm$\,1.72 & 3.72\,$\pm$\,1.58 & 0.760\,$\pm$\,0.038 & 32.3\,$\pm$\,0.6 & \underline{20.7}\,$\pm$\,0.3 \\
+PGSR & 3.78\,$\pm$\,0.85 & 11.26\,$\pm$\,3.39 & 3.84\,$\pm$\,0.81 & 0.689\,$\pm$\,0.049 & 38.0\,$\pm$\,1.3 & 20.3\,$\pm$\,0.3 \\
+Asteroid-GS$^{\dagger}$ & 3.78\,$\pm$\,1.75 & 8.69\,$\pm$\,5.00 & 5.94\,$\pm$\,3.47 & 0.368\,$\pm$\,0.035 & 33.1\,$\pm$\,1.3 & 17.6\,$\pm$\,1.0 \\
+\rowcolor{pcgsrow} \textbf{PCGS (this work)} & \textbf{0.50}\,$\pm$\,0.01 & \underline{0.78}\,$\pm$\,0.02 & \underline{0.76}\,$\pm$\,0.01 & \underline{0.794}\,$\pm$\,0.010 & \underline{31.6}\,$\pm$\,0.3 & \textbf{22.7}\,$\pm$\,0.6 \\
 \bottomrule
 \end{tabular}
-\tablefoot{Bold and underlined values mark the best and second-best means, respectively; PSNR is gain- and offset-matched. COLMAP MVS (PatchMatch stereo with depth-10 screened Poisson meshing) does not synthesise novel views (marked --). RaDe-GS uses its released expected-depth TSDF extraction. $^{\dagger}$Asteroid-GS with its default camera-ring scene extent (all other Gaussian-splatting rows use the shared object extent). GOF failed on Bennu owing to GPU memory exhaustion.}
+\tablefoot{Bold and underlined values mark the best and second-best means, respectively; PSNR is gain- and offset-matched. COLMAP MVS (PatchMatch stereo with depth-10 screened Poisson meshing) does not synthesise novel views (marked --). RaDe-GS uses its released expected-depth TSDF extraction. $^{\dagger}$Asteroid-GS with its default camera-ring scene extent (all other Gaussian-splatting rows use the shared object extent).}
 \end{table*}

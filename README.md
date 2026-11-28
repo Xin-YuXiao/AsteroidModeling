@@ -12,6 +12,7 @@
 
 [🌐 Project Page](https://xin-yuxiao.github.io/AsteroidModeling/) &nbsp;|&nbsp;
 [📄 Paper (A&amp;A)](paper/manuscript.tex) &nbsp;|&nbsp;
+[🎬 Supplementary](supplementary/README.md) &nbsp;|&nbsp;
 📝 arXiv (coming soon) &nbsp;|&nbsp;
 📦 Zenodo Archive (upon publication) &nbsp;|&nbsp;
 [🔬 Reproducibility Guide](docs/REPRODUCIBILITY.md)
@@ -35,6 +36,7 @@
 
 - **[2026-11]** Added detached (`stop-gradient`) Sun-view occluder depth in cast-shadow mapping and wide-phase sunlit-consistent depth consensus, cutting Bennu OLA mean error to **0.50 &plusmn; 0.01 m** (watertight across all splits).
 - **[2026-11]** Expanded the benchmark to **6 competing baselines** with full 3-split evaluations of **RaDe-GS** and **COLMAP Dense MVS** alongside 2DGS, GOF, PGSR, and Asteroid-GS, plus boulder-scale Appendix B comparisons on Ryugu.
+- **[2026-11]** Added the *A&amp;A* supplementary package ([`supplementary/README.md`](supplementary/README.md)) with five 360&deg; turntable movies (Movies S1&ndash;S5) and three machine-readable CSV tables (Tables S1&ndash;S3).
 - **[2026-11]** Released the full open-source PCGS training, reference-free mesh extraction, evaluation, data-preparation, and CPU CI verification suite.
 
 ---
@@ -58,7 +60,7 @@ flowchart LR
 - **Photometric rendering under the known Sun.** Each planar surfel carries a view-independent relative scalar albedo (`--sh_degree 0`) shaded by the learned McEwen lunar-Lambert law under each frame's SPICE Sun vector, and for $\alpha \ge 15^\circ$ multiplied by soft cast shadows from a virtual Sun-view depth map with detached occluder depth (`stop-gradient`), slope-scaled bias, and a darkness gate: $\hat{I} = A \cdot \Phi(\mu_0, \mu; L) \cdot V$.
 - **Phase-adaptive priors &amp; night-side terminator protection.** A heuristic $15^\circ$ phase switch enables an albedo total-variation prior below $15^\circ$ (separating albedo from weak opposition shading) and detached Sun-view cast shadows at $\alpha \ge 15^\circ$. A directional night-side band of width $w_{\mathrm{night}} = 1.5\,r(1 - \cos\alpha) + 5\text{ px}$ beyond the terminator is excluded from the silhouette loss so unlit hemispheres are never carved away (cutting split-0 Bennu error eightfold from `4.18 m` to `0.51 m`).
 - **Reference-free watertight extraction.** Median depths confirmed by at least 3 of 6 neighbouring views within `1.5 m` (restricted to sunlit pixels $\mu_0 > 0$ on wide-phase campaigns such as Bennu) are meshed by depth-11 screened Poisson reconstruction, unsupported regions (`> 2 m` from the TSDF) are smoothly continued via discrete biharmonic fairing, and a scalar normal offset aligns the mesh to SfM tie points. No step uses a reference model.
-- **Sub-metre accuracy &amp; volume fidelity across 6 baselines.** Three-split mean vertex errors reach **`0.59 ± 0.02 m`** on Itokawa (10&deg;), **`0.62 ± 0.00 m`** on Ryugu (19&deg;), and **`0.50 ± 0.01 m`** on Bennu (26&ndash;60&deg;, independent OLA laser-altimeter reference) against 6 baselines including **RaDe-GS** and **COLMAP Dense MVS**. Enclosed volumes agree with mission references within **`≤ 0.38%`** after shared SfM registration and **`-3.35%` to `+1.10%`** at nominal SPICE trajectory scale (`≤ 1.10%` on Ryugu and Bennu).
+- **Sub-metre accuracy &amp; volume fidelity across 6 baselines.** Three-split mean vertex errors reach **`0.59 ± 0.02 m`** on Itokawa (10&deg;), **`0.62 ± 0.00 m`** on Ryugu (19&deg;), and **`0.50 ± 0.01 m`** on Bennu (26&ndash;60&deg;, independent OLA laser-altimeter reference) &mdash; and **`0.50–0.75 m`** across all five campaigns (7&deg;&ndash;60&deg;) &mdash; against 6 baselines including **RaDe-GS** and **COLMAP Dense MVS**. Enclosed volumes agree with mission references within **`0.38%`** after shared SfM registration (Bennu `+0.37, +0.38, +0.37%`) and **`-3.35%` to `+1.10%`** at nominal SPICE trajectory scale (within `+1.1%` on Ryugu and Bennu; Bennu `+1.09, +1.10, +1.08%`).
 - **Early-rendezvous speed on one GPU.** **`17–47 min`** of training (median `27 min`) plus **`4–10 min`** of mesh extraction per run on a single NVIDIA A100 GPU.
 
 ---
@@ -183,7 +185,7 @@ Mean &plusmn; sample standard deviation (`ddof=1`) over three random 50/10 split
   </tbody>
 </table>
 
-<sub><sup>&dagger;</sup>Asteroid-GS with its default camera-ring scene extent (all other Gaussian-splatting rows use the shared object extent). **Chamfer &amp; PSNR highlights:** PCGS attains the lowest Chamfer distance on Itokawa (**0.59 &plusmn; 0.01 m**) and Ryugu (**0.73 &plusmn; 0.00 m**) and ranks second on Bennu (<u>0.76</u> &plusmn; 0.01 m vs. 0.67 m for COLMAP MVS, while better preserving Bennu boulder surface area: `-12.3%` vs. `-16.4%` deficit, guaranteeing watertight closure on every split, and synthesising novel views at a top Bennu test PSNR of **22.7 &plusmn; 0.6 dB**). On Itokawa and Ryugu, novel-view PSNR decouples from 3D geometry: RaDe-GS leads test PSNR (`40.0` / `35.8 dB`) yet leaves open meshes on Itokawa and collapses to `3.12 m` mean / `3.43 m` Chamfer on Ryugu. COLMAP MVS produces geometry only (no NVS).</sub>
+<sub><sup>&dagger;</sup>Asteroid-GS with its default camera-ring scene extent (all other Gaussian-splatting rows use the shared object extent). **Chamfer &amp; PSNR highlights:** PCGS attains the lowest Chamfer distance on Itokawa (**0.59 &plusmn; 0.01 m**) and Ryugu (**0.73 &plusmn; 0.00 m**) and ranks second on Bennu (<u>0.76</u> &plusmn; 0.01 m vs. 0.67 m for COLMAP MVS, while better preserving Bennu boulder surface area: `-12.3 ± 0.3%` vs. `-16.4 ± 0.3%` deficit, guaranteeing closed meshes on every split, and synthesising novel views at a top Bennu test PSNR of **22.7 &plusmn; 0.6 dB**). On Itokawa and Ryugu, novel-view PSNR decouples from 3D geometry: RaDe-GS leads test PSNR (`40.0` / `35.8 dB`) yet leaves open meshes on Itokawa and collapses to `3.12 m` mean / `3.43 m` Chamfer on Ryugu. COLMAP MVS produces geometry only (no NVS).</sub>
 
 <details>
 <summary>📊 View full metric &amp; split-level breakdown figure (Fig. 3) and complete Table 4 &amp; Table 6 numbers</summary>
@@ -232,6 +234,8 @@ Mean &plusmn; sample standard deviation (`ddof=1`) over three random 50/10 split
 | PCGS w/o phase switch | **0.74** / <u>0.720</u> | 0.68 / 0.841 | <u>0.64</u> / 0.779 | <u>0.68</u> / <u>0.743</u> | 2.44 / 0.606 |
 | PCGS w/o night-side band | 0.76 / 0.708 | **0.58** / <u>0.846</u> | **0.62** / <u>0.791</u> | 0.71 / 0.709 | 4.18 / 0.444 |
 | **PCGS (this work)** | <u>0.75</u> / 0.712 | <u>0.60</u> / **0.849** | **0.62** / **0.798** | **0.66** / **0.757** | **0.51** / <u>0.788</u> |
+
+<sub>Asteroid-GS uses the shared object extent except on Bennu, where its default camera-ring extent (<sup>&dagger;</sup>) is used. COLMAP MVS was not evaluated on Ryugu at 7&deg; (&mdash;). Across all five campaigns (7&deg;&ndash;60&deg;), PCGS keeps mean errors within `0.50–0.75 m` (first split `0.51–0.75 m`).</sub>
 
 </details>
 
@@ -457,6 +461,7 @@ python scripts/summarize.py
 
 - **Full step-by-step reproduction guide:** See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for environment pinning, expected runtimes, hardware budgets, and verification checklists.
 - **Six-baseline benchmark, tables &amp; figures:** See [`benchmark/README.md`](benchmark/README.md) for reproducing COLMAP Dense MVS, 2DGS, GOF, RaDe-GS, PGSR, Asteroid-GS, and Mip-Splatting, running the shared GPU queue (`benchmark/gpu_queue.sh`), and regenerating manuscript tables (`benchmark/paper_tables.py`) and figures (`benchmark/figures/`).
+- **Supplementary movies &amp; machine-readable tables:** See [`supplementary/README.md`](supplementary/README.md) for the five *A&amp;A* 360&deg; turntable movies (Movies S1&ndash;S5) and three machine-readable CSV tables (Tables S1&ndash;S3: per-split benchmark metrics, enclosed volumes, and phase-sweep/ablation results) with SHA-256 verification (`supplementary/MANIFEST.json`).
 
 ---
 
@@ -477,6 +482,7 @@ AsteroidModeling/
   benchmark/                     6-baseline wrappers, GPU job queue, paper_tables.py, figure scripts
   tests/                         CPU unit tests (test_cpu.py)
   paper/                         A&A LaTeX manuscript source (manuscript.tex, tables/, figs/)
+  supplementary/                 A&A online movies (Movies S1–S5), CSV tables (Tables S1–S3), README & MANIFEST.json
   docs/                          GitHub Pages project site & REPRODUCIBILITY.md
 ```
 
@@ -546,7 +552,7 @@ This repository uses a clear dual-license layout (see [`NOTICE.md`](NOTICE.md) f
 
 | Scope | Paths | License |
 |---|---|---|
-| **Original PCGS code, extraction, evaluation, data prep &amp; benchmark** | `pcgs/`, `extraction/`, `evaluation/`, `data/`, `configs/`, `scripts/`, `benchmark/`, `tests/`, `docs/` | [**MIT License**](LICENSE) |
+| **Original PCGS code, extraction, evaluation, data prep &amp; benchmark** | `pcgs/`, `extraction/`, `evaluation/`, `data/`, `configs/`, `scripts/`, `benchmark/`, `tests/`, `docs/`, `supplementary/` | [**MIT License**](LICENSE) |
 | **Upstream 2DGS / 3DGS files &amp; CUDA submodules** | `train.py`, `render.py`, `arguments/`, `gaussian_renderer/`, `scene/`, `utils/`, `submodules/` | [**Gaussian-Splatting License**](LICENSE.md) *(non-commercial research &amp; evaluation)* |
 
 Because training invokes `train.py` and the 2DGS CUDA submodules, the end-to-end training pipeline is subject to the terms of [`LICENSE.md`](LICENSE.md). See [`CONTRIBUTING.md`](CONTRIBUTING.md) for contribution guidelines and [`SECURITY.md`](SECURITY.md) for security reporting.

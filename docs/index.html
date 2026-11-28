@@ -74,6 +74,12 @@
                 </a>
               </span>
               <span class="link-block">
+                <a href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/supplementary/README.md" target="_blank" rel="noopener noreferrer"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-film"></i></span><span>Supplementary</span>
+                </a>
+              </span>
+              <span class="link-block">
                 <a href="#BibTeX" class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="fas fa-quote-left"></i></span><span>BibTeX</span>
                 </a>
@@ -98,15 +104,16 @@
         scalar albedo shaded by a lunar-Lambert law under the SPICE solar direction of each spacecraft image, with
         detached Sun-view occluder depth for cast shadows, a scaled night-side band beyond the terminator, and
         sunlit-consistent depth-consensus meshing. From roughly 50 images, PCGS reconstructs watertight global shape
-        models of Itokawa, Ryugu, and Bennu with mean errors of <strong>0.50&ndash;0.62&nbsp;m</strong> in about half
-        an hour on a single GPU&mdash;outperforming every competing Gaussian-splatting baseline and matching or
-        surpassing classical COLMAP dense MVS.
+        models with three-split mean errors of <strong>0.50&ndash;0.62&nbsp;m</strong> on Itokawa, Ryugu (19&deg;), and
+        Bennu (and <strong>0.50&ndash;0.75&nbsp;m</strong> across all five campaigns spanning 7&deg;&ndash;60&deg;
+        phase) in about half an hour on a single GPU&mdash;outperforming every competing Gaussian-splatting baseline and
+        matching or surpassing classical COLMAP dense MVS.
       </p>
 
       <div class="metrics-ribbon" aria-label="Key benchmark highlights">
         <div class="metric-card">
-          <div class="metric-value">0.50&ndash;0.62&nbsp;m</div>
-          <div class="metric-label">Mean surface error across Itokawa, Ryugu (19&deg;), and Bennu (sub-pixel on all 5 campaigns)</div>
+          <div class="metric-value">0.50&ndash;0.75&nbsp;m</div>
+          <div class="metric-label">Sub-pixel mean error across all 5 campaigns, 7&deg;&ndash;60&deg; (0.50&ndash;0.62&nbsp;m on the 3 main benchmarks)</div>
         </div>
         <div class="metric-card">
           <div class="metric-value">&le;&nbsp;0.38%</div>
@@ -151,13 +158,16 @@
             On Itokawa and Ryugu (19&deg;), PCGS reaches mean distances of <b>0.59&nbsp;m</b> and <b>0.62&nbsp;m</b>
             (Chamfer 0.59 and 0.73&nbsp;m), outperforming RaDe-GS (0.62 and 3.12&nbsp;m), PGSR (0.99 and 0.73&nbsp;m),
             and COLMAP dense MVS (0.85 and 1.13&nbsp;m). Against Bennu's laser-altimeter model, PCGS reaches
-            <b>0.50&nbsp;m</b>, matching COLMAP dense MVS (0.53&nbsp;m) while better preserving boulder surface area and
+            <b>0.50&nbsp;m</b>, matching COLMAP dense MVS (0.53&nbsp;m) while better preserving boulder surface area
+            (&minus;12.3&nbsp;&plusmn;&nbsp;0.3% vs. &minus;16.4&nbsp;&plusmn;&nbsp;0.3% area deficit) and
             jointly synthesising novel views, whereas all competing Gaussian-splatting baselines exceed 1.2&nbsp;m mean
-            and 3.7&nbsp;m Chamfer. In ablations, view-dependent colour raises mean error by 30% on Itokawa, 6% on Ryugu
-            (19&deg;), and to 4.7&nbsp;m on Bennu; omitting the night-side band raises it to 4.2&nbsp;m. Enclosed volumes
-            match within <b>0.38%</b> registered (within 0.4%) and <b>&minus;3.4% to +1.1%</b> at nominal trajectory
-            scale. Lunar-Lambert shading, terminator protection, and multi-view depth fusion yield watertight sub-metre
-            global shape models from roughly 50 images in about 30&nbsp;min on a single GPU.
+            and 3.7&nbsp;m Chamfer. Across all five campaigns (&alpha;&nbsp;=&nbsp;7&deg;&ndash;60&deg;), PCGS holds
+            mean distances within <b>0.50&ndash;0.75&nbsp;m</b>. In ablations, view-dependent colour raises mean error
+            by 30% on Itokawa, 6% on Ryugu (19&deg;), and to 4.7&nbsp;m on Bennu; omitting the night-side band raises it
+            to 4.2&nbsp;m. Enclosed volumes match within <b>0.38%</b> registered (Bennu +0.37% to +0.38%) and
+            <b>&minus;3.4% to +1.1%</b> at nominal trajectory scale (+1.1% on Ryugu and Bennu). Lunar-Lambert shading,
+            terminator protection, and multi-view depth fusion yield watertight sub-metre global shape models from
+            roughly 50 images in about 30&nbsp;min on a single GPU.
           </p>
         </div>
       </div>
@@ -276,15 +286,6 @@
                   <td>38.0 <span class="pm">&plusmn; 0.6</span></td>
                 </tr>
                 <tr>
-                  <td>PGSR</td>
-                  <td>0.99 <span class="pm">&plusmn; 0.07</span></td>
-                  <td>2.83 <span class="pm">&plusmn; 0.46</span></td>
-                  <td>0.76 <span class="pm">&plusmn; 0.03</span></td>
-                  <td>0.812 <span class="pm">&plusmn; 0.001</span></td>
-                  <td>14.3 <span class="pm">&plusmn; 0.1</span></td>
-                  <td><u>39.3</u> <span class="pm">&plusmn; 0.8</span></td>
-                </tr>
-                <tr>
                   <td>RaDe-GS</td>
                   <td><u>0.62</u> <span class="pm">&plusmn; 0.01</span></td>
                   <td><b>0.94</b> <span class="pm">&plusmn; 0.03</span></td>
@@ -292,6 +293,15 @@
                   <td><u>0.828</u> <span class="pm">&plusmn; 0.003</span></td>
                   <td><u>13.6</u> <span class="pm">&plusmn; 0.2</span></td>
                   <td><b>40.0</b> <span class="pm">&plusmn; 0.9</span></td>
+                </tr>
+                <tr>
+                  <td>PGSR</td>
+                  <td>0.99 <span class="pm">&plusmn; 0.07</span></td>
+                  <td>2.83 <span class="pm">&plusmn; 0.46</span></td>
+                  <td>0.76 <span class="pm">&plusmn; 0.03</span></td>
+                  <td>0.812 <span class="pm">&plusmn; 0.001</span></td>
+                  <td>14.3 <span class="pm">&plusmn; 0.1</span></td>
+                  <td><u>39.3</u> <span class="pm">&plusmn; 0.8</span></td>
                 </tr>
                 <tr>
                   <td>Asteroid-GS</td>
@@ -350,15 +360,6 @@
                   <td>33.5 <span class="pm">&plusmn; 0.0</span></td>
                 </tr>
                 <tr>
-                  <td>PGSR</td>
-                  <td><u>0.73</u> <span class="pm">&plusmn; 0.01</span></td>
-                  <td><u>1.18</u> <span class="pm">&plusmn; 0.04</span></td>
-                  <td><u>0.76</u> <span class="pm">&plusmn; 0.01</span></td>
-                  <td><u>0.787</u> <span class="pm">&plusmn; 0.005</span></td>
-                  <td>14.5 <span class="pm">&plusmn; 0.1</span></td>
-                  <td><u>35.2</u> <span class="pm">&plusmn; 0.2</span></td>
-                </tr>
-                <tr>
                   <td>RaDe-GS</td>
                   <td>3.12 <span class="pm">&plusmn; 0.85</span></td>
                   <td>4.19 <span class="pm">&plusmn; 1.23</span></td>
@@ -366,6 +367,15 @@
                   <td>0.249 <span class="pm">&plusmn; 0.050</span></td>
                   <td>32.6 <span class="pm">&plusmn; 7.7</span></td>
                   <td><b>35.8</b> <span class="pm">&plusmn; 0.9</span></td>
+                </tr>
+                <tr>
+                  <td>PGSR</td>
+                  <td><u>0.73</u> <span class="pm">&plusmn; 0.01</span></td>
+                  <td><u>1.18</u> <span class="pm">&plusmn; 0.04</span></td>
+                  <td><u>0.76</u> <span class="pm">&plusmn; 0.01</span></td>
+                  <td><u>0.787</u> <span class="pm">&plusmn; 0.005</span></td>
+                  <td>14.5 <span class="pm">&plusmn; 0.1</span></td>
+                  <td><u>35.2</u> <span class="pm">&plusmn; 0.2</span></td>
                 </tr>
                 <tr>
                   <td>Asteroid-GS</td>
@@ -415,15 +425,6 @@
                   <td>20.1 <span class="pm">&plusmn; 0.6</span></td>
                 </tr>
                 <tr>
-                  <td>PGSR</td>
-                  <td>3.78 <span class="pm">&plusmn; 0.85</span></td>
-                  <td>11.26 <span class="pm">&plusmn; 3.39</span></td>
-                  <td>3.84 <span class="pm">&plusmn; 0.81</span></td>
-                  <td>0.689 <span class="pm">&plusmn; 0.049</span></td>
-                  <td>38.0 <span class="pm">&plusmn; 1.3</span></td>
-                  <td>20.3 <span class="pm">&plusmn; 0.3</span></td>
-                </tr>
-                <tr>
                   <td>RaDe-GS</td>
                   <td>1.21 <span class="pm">&plusmn; 0.33</span></td>
                   <td>4.76 <span class="pm">&plusmn; 1.72</span></td>
@@ -431,6 +432,15 @@
                   <td>0.760 <span class="pm">&plusmn; 0.038</span></td>
                   <td>32.3 <span class="pm">&plusmn; 0.6</span></td>
                   <td><u>20.7</u> <span class="pm">&plusmn; 0.3</span></td>
+                </tr>
+                <tr>
+                  <td>PGSR</td>
+                  <td>3.78 <span class="pm">&plusmn; 0.85</span></td>
+                  <td>11.26 <span class="pm">&plusmn; 3.39</span></td>
+                  <td>3.84 <span class="pm">&plusmn; 0.81</span></td>
+                  <td>0.689 <span class="pm">&plusmn; 0.049</span></td>
+                  <td>38.0 <span class="pm">&plusmn; 1.3</span></td>
+                  <td>20.3 <span class="pm">&plusmn; 0.3</span></td>
                 </tr>
                 <tr>
                   <td>Asteroid-GS<sup>&dagger;</sup></td>
@@ -462,7 +472,10 @@
             omits neural novel-view synthesis (&lsquo;&ndash;&rsquo;). RaDe-GS meshes are extracted via expected-depth
             TSDF fusion (non-watertight across all splits). <sup>&dagger;</sup>Asteroid-GS with its default camera-ring
             scene extent (all other Gaussian-splatting rows use the shared object extent; only <sup>&dagger;</sup> was
-            evaluated on Bennu). GOF exceeded the 80&nbsp;GB GPU memory limit during tetrahedral meshing on Bennu.
+            evaluated on Bennu). GOF exceeded the 80&nbsp;GB GPU memory limit during tetrahedral meshing on Bennu. On
+            Bennu, PCGS preserves boulder surface area better than COLMAP MVS (&minus;12.3&nbsp;&plusmn;&nbsp;0.3% vs.
+            &minus;16.4&nbsp;&plusmn;&nbsp;0.3% deficit) and matches OLA enclosed volume within +0.37, +0.38, and
+            +0.37% registered (+1.09, +1.10, and +1.08% at nominal SPICE scale).
           </p>
           <center><img class="figure-img" src="static/images/numbers.jpg" alt="Horizontal broken-axis bar charts comparing mean distance, RMSE, F-score at 1 m, normal error, and held-out test PSNR for all eight methods across Itokawa, Ryugu, and Bennu." width="100%"></center>
           <p>
@@ -576,7 +589,8 @@
             Ryugu was imaged at 7&deg;, 19&deg;, and 40&deg; phase, showing the same body under three illumination
             geometries; Itokawa (10&deg;) and Bennu (26&ndash;60&deg;) extend the range. An albedo total-variation prior
             helps where shading is weak (Itokawa), cast shadows help where shadows are prominent (Ryugu 19&deg;, Bennu),
-            and PCGS holds first-split mean distances between <b>0.51 and 0.75&nbsp;m</b> across all five campaigns,
+            and PCGS holds first-split mean distances between <b>0.51 and 0.75&nbsp;m</b> across all five campaigns
+            (<b>0.50&ndash;0.75&nbsp;m</b> across all three-split and single-split benchmarks),
             outperforming PGSR (0.72&ndash;4.06&nbsp;m), Asteroid-GS (1.10&ndash;2.85&nbsp;m), and COLMAP dense MVS
             (0.55&ndash;1.16&nbsp;m) in every illumination regime.
           </p>
@@ -638,7 +652,10 @@
             train/test splits), and verifies frame lists against the paper; no raw mission data are redistributed. See
             our <a href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/docs/REPRODUCIBILITY.md" target="_blank" rel="noopener noreferrer">FAIR Reproducibility Guide</a>
             for pinned submodule and baseline commits, hardware/disk budgets, the manual Bennu OLA v21 reference step,
-            and the Zenodo archival manifest.
+            and the Zenodo archival manifest, and our
+            <a href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/supplementary/README.md" target="_blank" rel="noopener noreferrer">Supplementary Materials</a>
+            package for the five <i>A&amp;A</i> 360&deg; turntable movies (Movies&nbsp;S1&ndash;S5) and machine-readable
+            CSV tables (Tables&nbsp;S1&ndash;S3).
           </p>
           <div class="table-container">
             <table class="table is-narrow is-fullwidth data-table">
@@ -674,7 +691,7 @@ bash scripts/run_campaign.sh ryugu_19deg 0 0   # train, extract watertight mesh,
   author  = {Xiao, Xin-Yu and He, Fei and Lin, Wei},
   journal = {Astronomy \&amp; Astrophysics},
   year    = {2026},
-  note    = {submitted}
+  note    = {Submitted}
 }</code></pre>
     </div>
   </div>
@@ -706,7 +723,7 @@ bash scripts/run_campaign.sh ryugu_19deg 0 0   # train, extract watertight mesh,
           <p>
             Website layout adapted from the <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a> project
             page template, licensed under
-            <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+            <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
           </p>
         </div>
       </div>

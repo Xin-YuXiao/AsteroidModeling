@@ -4,39 +4,39 @@
 \label{tab:priors}
 \scriptsize
 \renewcommand{\arraystretch}{1.04}
-\setlength{\tabcolsep}{4.72pt}
-\begin{tabular}{@{}lcrrrrr@{}}
+\setlength{\tabcolsep}{4.04pt}
+\begin{tabular}{lcrrrrr}
 \toprule
 Variant & Switch & Mean & RMSE & F@1~m & Normal & PSNR \\
  & & (m) & (m) & & ($^\circ$) & (dB) \\
 \midrule
-\multicolumn{7}{@{}l}{\textit{Itokawa, 10$^\circ$}} \\
+\multicolumn{7}{l}{\textit{Itokawa, 10$^\circ$}} \\
 Shading only &  & 0.66 & 1.46 & 0.827 & \underline{14.6} & \textbf{38.1} \\
 + albedo prior & \checkmark & \textbf{0.58} & \textbf{0.92} & \underline{0.846} & \textbf{14.4} & 36.8 \\
-PCGS (final model) &  & \underline{0.60} & \underline{1.07} & \textbf{0.849} & 14.8 & \underline{37.2} \\
+\rowcolor{pcgsrow} \textbf{PCGS (final model)} &  & \underline{0.60} & \underline{1.07} & \textbf{0.849} & 14.8 & \underline{37.2} \\
 \addlinespace[3pt]
-\multicolumn{7}{@{}l}{\textit{Ryugu, 7$^\circ$}} \\
+\multicolumn{7}{l}{\textit{Ryugu, 7$^\circ$}} \\
 Shading only &  & \textbf{0.74} & \textbf{1.04} & \textbf{0.719} & \textbf{12.6} & \textbf{34.8} \\
 + albedo prior & \checkmark & 0.76 & \textbf{1.04} & 0.708 & \underline{12.7} & \underline{33.7} \\
-PCGS (final model) &  & \underline{0.75} & \underline{1.05} & \underline{0.712} & 13.0 & 33.5 \\
+\rowcolor{pcgsrow} \textbf{PCGS (final model)} &  & \underline{0.75} & \underline{1.05} & \underline{0.712} & 13.0 & 33.5 \\
 \addlinespace[3pt]
-\multicolumn{7}{@{}l}{\textit{Ryugu, 19$^\circ$}} \\
+\multicolumn{7}{l}{\textit{Ryugu, 19$^\circ$}} \\
 Shading only &  & 0.65 & 0.95 & 0.770 & 12.4 & \textbf{32.5} \\
 + albedo prior &  & 0.66 & 0.96 & 0.767 & 13.1 & 31.0 \\
 + cast shadows & \checkmark & \textbf{0.62} & \underline{0.90} & \underline{0.791} & \textbf{11.9} & 30.0 \\
 + albedo prior + cast shadows &  & \underline{0.63} & 0.93 & 0.785 & 12.4 & 28.6 \\
-PCGS (final model) &  & \textbf{0.62} & \textbf{0.89} & \textbf{0.798} & \underline{12.1} & \underline{31.4} \\
+\rowcolor{pcgsrow} \textbf{PCGS (final model)} &  & \textbf{0.62} & \textbf{0.89} & \textbf{0.798} & \underline{12.1} & \underline{31.4} \\
 \addlinespace[3pt]
-\multicolumn{7}{@{}l}{\textit{Ryugu, 40$^\circ$}} \\
+\multicolumn{7}{l}{\textit{Ryugu, 40$^\circ$}} \\
 Shading only &  & \underline{0.71} & \underline{1.06} & \underline{0.719} & 13.2 & \textbf{33.9} \\
 + cast shadows & \checkmark & \underline{0.71} & 1.07 & 0.709 & \textbf{12.5} & 28.1 \\
 + albedo prior + cast shadows &  & 0.77 & 1.24 & 0.676 & 13.0 & 26.6 \\
-PCGS (final model) &  & \textbf{0.66} & \textbf{0.95} & \textbf{0.757} & \underline{12.8} & \underline{33.0} \\
+\rowcolor{pcgsrow} \textbf{PCGS (final model)} &  & \textbf{0.66} & \textbf{0.95} & \textbf{0.757} & \underline{12.8} & \underline{33.0} \\
 \addlinespace[3pt]
-\multicolumn{7}{@{}l}{\textit{Bennu, 26--60$^\circ$}} \\
+\multicolumn{7}{l}{\textit{Bennu, 26--60$^\circ$}} \\
 Shading only &  & 14.75 & 27.49 & 0.271 & 38.6 & \underline{20.3} \\
 + cast shadows & \checkmark & \underline{4.18} & \underline{10.28} & \underline{0.444} & \underline{34.8} & 19.8 \\
-PCGS (final model) &  & \textbf{0.51} & \textbf{0.81} & \textbf{0.788} & \textbf{31.9} & \textbf{23.4} \\
+\rowcolor{pcgsrow} \textbf{PCGS (final model)} &  & \textbf{0.51} & \textbf{0.81} & \textbf{0.788} & \textbf{31.9} & \textbf{23.4} \\
 \bottomrule
 \end{tabular}
 \tablefoot{All rows except PCGS (final model) omit the night-side band; \checkmark\ marks the branch selected by the phase switch.}

@@ -1,0 +1,13 @@
+body,phase_deg,reference,split,sfm_to_ref_scale,ref_volume_km3,registered_pct,trajectory_scale_pct,closed,watertight,boundary_edges,nonmanifold_edges
+ryugu_7deg,7,SfM-MVS (Watanabe et al. 2019),s0,0.999273,0.377427,0.11,0.32,true,,0,
+itokawa,10,SPC (Gaskell et al. 2008),s0,1.010473,0.017734,-0.19,-3.27,true,,0,
+itokawa,10,SPC (Gaskell et al. 2008),s1,1.010473,0.017734,-0.27,-3.35,true,,0,
+itokawa,10,SPC (Gaskell et al. 2008),s2,1.010473,0.017734,-0.25,-3.33,true,,0,
+ryugu_19deg,19,SfM-MVS (Watanabe et al. 2019),s0,0.998506,0.377427,0.01,0.46,true,,0,
+ryugu_19deg,19,SfM-MVS (Watanabe et al. 2019),s1,0.998506,0.377427,0.01,0.46,true,,0,
+ryugu_19deg,19,SfM-MVS (Watanabe et al. 2019),s2,0.998506,0.377427,0.00,0.45,true,,0,
+ryugu_40deg,40,SfM-MVS (Watanabe et al. 2019),s0,0.996891,0.377427,0.06,1.00,true,,0,
+ryugu_40deg,40,SfM-MVS (Watanabe et al. 2019),s1,0.996891,0.377427,0.05,0.99,true,,0,
+bennu,26-60,OLA v21 (Seabrook et al. 2022),s0,0.997638,0.061316,0.3714,1.0861,true,true,0,0
+bennu,26-60,OLA v21 (Seabrook et al. 2022),s1,0.997638,0.061316,0.3813,1.0960,true,false,0,3
+bennu,26-60,OLA v21 (Seabrook et al. 2022),s2,0.997638,0.061316,0.3682,1.0827,true,false,0,2

@@ -9,10 +9,16 @@
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{placeins}
+\usepackage{needspace}
+\usepackage[table]{xcolor}
+\definecolor{pcgsrow}{HTML}{FBECE0}
 \usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
 \Urlmuskip=0mu\relax
 \expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\/\do-\do\_}
 \emergencystretch=1.2em
+\clubpenalty=4000
+\widowpenalty=4000
+\displaywidowpenalty=4000
 \hyphenation{stereo-photo-gram-metry stereo-photo-clino-metry photo-clino-metry photo-clino-metric macro-porosity}
 % let figures and tables sit near their text: more floats per page, larger float areas
 \renewcommand{\topfraction}{0.92}
@@ -462,8 +468,7 @@ $\vect{x}\in\mathcal{X}$ and those of the nearest reference facets). For novel-v
 images, we report the peak signal-to-noise ratio (PSNR), the structural similarity index \citep[SSIM;][]{Wang2004SSIM},
 and the learned perceptual image patch similarity \citep[LPIPS with a VGG backbone;][]{Zhang2018LPIPS}. Because methods
 with per-frame appearance codes have no fitted code for unseen test views, these metrics are computed after fitting a
-linear gain and offset per image over the foreground mask. Reported uncertainties are sample standard deviations across
-the evaluated splits, measuring sensitivity to view selection over overlapping subsets of each campaign.
+linear gain and offset per image over the foreground mask.
 
 \input{tables/protocol}
 
@@ -541,7 +546,9 @@ $W/2$, shifting the reconstructed surface by roughly 1~pixel relative to the bun
 rasterisation and depth back-projection to COLMAP in \pcgs\ reduces depth reprojection residuals to $10^{-3}$~pixels.
 For the unmodified baselines, the tie-point alignment removes the global rigid component of this shift, amounting to
 $2.15$~m for PGSR and $1.9$~m for Asteroid-GS on Ryugu at $19^\circ$, which reduces PGSR's mean distance from $1.51$ to
-$0.73$~m (Table~\ref{tab:protocol}).
+$0.73$~m (Table~\ref{tab:protocol}). All runs were executed on a single NVIDIA A100 (80~GB) GPU. \pcgs\ required
+17--47~min for training (median 27~min) plus 4--10~min for mesh extraction, comparable to PGSR (29--31~min) and
+Asteroid-GS (22--52~min) on Itokawa and Ryugu.
 
 \input{tables/main}
 
@@ -556,9 +563,6 @@ their exact values, and bold numerals mark the best mean per column. COLMAP dens
 omits novel-view PSNR (no NVS). $^{\dagger}$Asteroid-GS with camera-ring scene extent.}
 \label{fig:numbers}
 \end{figure*}
-
-All runs were executed on a single NVIDIA A100 (80~GB) GPU. \pcgs\ required 17--47~min for training (median 27~min)
-plus 4--10~min for mesh extraction, comparable to PGSR (29--31~min) and Asteroid-GS (22--52~min) on Itokawa and Ryugu.
 
 %--------------------------------------------------------------------
 \section{Results}
@@ -643,7 +647,7 @@ patches (17.3\% $>3$~m outside) and Asteroid-GS$^\dagger$ recedes inwards (11.3\
 via detached Sun-view depth and sunlit-consistent consensus -- avoids grazing-shadow spikes and stays zero-centred
 ($0.51$~m mean, $0.81$~m RMSE, $0.7\%$ $|d|>3$~m). The ${\sim}29^\circ$--$32^\circ$ normal error shared by COLMAP MVS
 and \pcgs\ reflects steep metre-scale facets in the $0.88$~m OLA model varying below the 2--3-pixel lateral limit of
-$0.62$--$2.60$~m per pixel imagery (Fig.~\ref{fig:recon}j; Sect.~\ref{sec:discussion}).
+$0.62$--$2.60$~m per pixel imagery (Fig.~\ref{fig:recon}j).
 
 \begin{figure*}[!t]
 \centering
@@ -664,7 +668,7 @@ nearly everywhere) before all three rise to 2.5--3.7~m poleward of $\pm 60^\circ
 and lighting (weak meridional shading; Sects.~\ref{sec:render} and~\ref{sec:images}) plus higher polar uncertainty in
 the Ryugu reference \citep{ChenH2025}.
 
-\begin{table}[!htbp]
+\begin{table}[!t]
 \caption{Enclosed volume errors of \pcgs\ meshes relative to the mission reference shape models.}
 \label{tab:volume}
 \centering
@@ -682,10 +686,6 @@ Ryugu, 40$^\circ$     & 0.9969 & $+0.06$, $+0.05$ & $+1.00$, $+0.99$ \\
 Bennu, 26--60$^\circ$ & 0.9976 & $+0.37$, $+0.38$, $+0.37$ & $+1.09$, $+1.10$, $+1.08$ \\
 \bottomrule
 \end{tabular}
-\tablefoot{One value per evaluated split; volume error is $(V_\mathrm{rec}-V_\mathrm{ref})/V_\mathrm{ref}$ (positive
-values indicate a larger reconstructed volume). Scale is the shared SfM-to-reference similarity factor
-(Sect.~\ref{sec:reference}); reference volumes are $0.017734$~km$^3$ (Itokawa), $0.37743$~km$^3$ (Ryugu), and
-$0.061316$~km$^3$ (Bennu).}
 \end{table}
 
 Every \pcgs\ mesh is closed (zero boundary edges; $\leq 5$ non-manifold edges among ${\sim}10^7$), enabling exact
@@ -827,6 +827,7 @@ alignment, but degrades Ryugu normals ($12.1^\circ\to 15.0^\circ$). Stepping thr
 cuts Itokawa RMSE from $1.71$ to $1.29$~m across concavities, and the tie-point normal offset removes the $0.1$--$0.2$-pixel camera-ward shift ($0.76\to 0.66$~m on Ryugu).
 
 %--------------------------------------------------------------------
+\Needspace{8\baselineskip}
 \section{Discussion}
 \label{sec:discussion}
 
@@ -884,40 +885,30 @@ baselines run as released and multi-hour neural SDFs \citep{ChenH2024,ChenS2024,
 identical splits.
 
 Future work should replace the heuristic $15^\circ$ switch with a continuous multi-phase law such as Hapke's
-\citep{Hapke2012} -- avoiding phase-darkening leakage into $L$ on wide-phase sequences like Bennu -- make geometric
-tolerances pixel-scale adaptive, and test partial-rotation flyby arcs and larger initial pointing errors. Even as
-formulated, from Box-A-class imagery, SPICE ephemerides, and COLMAP poses alone, \pcgs\ builds closed global models in
-${\sim}30$~min on one GPU, supporting early density, gravity, and hazard assessments on missions such as ESA's Hera
-\citep{Michel2022}.
+\citep{Hapke2012} -- preventing phase-darkening bias in $L$ -- make geometric tolerances pixel-scale adaptive, and test
+partial-rotation flyby arcs and larger initial pointing errors. From Box-A imagery, SPICE ephemerides, and COLMAP poses
+alone, \pcgs\ already builds closed global models in ${\sim}30$~min on one GPU, aiding early density, gravity, and
+hazard assessments for ESA's Hera \citep{Michel2022}.
 
 \FloatBarrier
 %--------------------------------------------------------------------
+\Needspace{10\baselineskip}
 \section{Conclusions}
 \label{sec:conclusions}
 
-We have presented \pcgs, a photometrically constrained 2DGS method that builds watertight global asteroid shape models
-from 40--50 full-rotation early-rendezvous images by replacing spherical harmonics with view-independent relative
-scalar albedo shaded by a lunar-Lambert law under SPICE solar vectors, a scaled night-side terminator band, a phase
-switch ($\alpha<15^\circ$ albedo TV vs.\ $\alpha\geq 15^\circ$ detached Sun-view cast shadows), and depth-consensus
-meshing. Across five campaigns of Itokawa, Ryugu, and Bennu ($\alpha=7^\circ$--$60^\circ$), \pcgs\ reaches sub-metre
-mean accuracy ($0.59\pm 0.02$~m on Itokawa, $0.62\pm 0.00$~m on Ryugu at $19^\circ$, and $0.50\pm 0.01$~m against
-Bennu's OLA laser-altimeter reference), outperforming all six baselines on Itokawa and Ryugu (15\% below PGSR, 45\%
-below COLMAP dense MVS, fivefold below RaDe-GS) and matching COLMAP dense MVS ($0.53$~m) on Bennu while better
-preserving boulder surface area ($-12.3\%$ vs.\ $-16.4\%$), guaranteeing watertight closure, and synthesising novel
-views, whereas every competing Gaussian-splatting baseline exceeds $1.2$~m mean and $3.7$~m Chamfer distance.
-
-Enclosed volumes agree within $0.38\%$ after registration and $3.4\%$ at nominal SPICE scale ($+1.1\%$ on Ryugu and
-Bennu), with multi-epoch Ryugu models ($7^\circ$--$40^\circ$) agreeing within $0.10\%$ and recovering monotonic
-limb-darkening variation ($L: 0.78\to 0.37$). Leave-one-out ablations confirm that reverting to spherical harmonics
-degrades first-split accuracy by 30\% on Itokawa, 6\% on Ryugu ($19^\circ$), and from $0.51$ to $4.72$~m on Bennu while
-inflating test PSNR by $>4$~dB (mirroring RaDe-GS's $35.8$~dB / $3.12$~m collapse on Ryugu); omitting the night-side
-band ($4.18$~m) or cast shadows ($2.44$~m) severely degrades Bennu, and the phase switch improves four of five
-campaigns.
-
-Running in roughly 30--35~min on a single GPU, \pcgs\ provides a rapid early-rendezvous complement to late-mission SPG,
-SPC, and laser altimetry once weakly observed polar caps and faired concavities are flagged as unmeasured. Extending
-the framework to a continuous multi-phase reflectance law, partial-rotation flyby arcs, larger initial pose errors, and
-early arrival imagery from missions such as ESA's Hera \citep{Michel2022} remains for future work.
+We have presented \pcgs, a photometrically constrained two-dimensional Gaussian splatting method that builds closed
+global asteroid shape models from 40--50 full-rotation early-rendezvous images in roughly 30~min on a single GPU by
+combining lunar-Lambert shading of view-independent relative scalar albedos under SPICE solar vectors, terminator
+night-side protection, a $15^\circ$ albedo-TV/detached cast-shadow phase switch, and depth-consensus meshing. Across
+five campaigns of Itokawa, Ryugu, and Bennu ($\alpha=7^\circ$--$60^\circ$), \pcgs\ attains sub-metre mean errors
+($0.50$--$0.75$~m) and enclosed volumes within $0.38\%$ registered ($3.4\%$ at nominal SPICE scale), outperforming all
+five Gaussian-splatting baselines and improving on classical COLMAP dense MVS in Itokawa/Ryugu accuracy (31\%--45\%),
+Bennu boulder surface-area retention ($-12.3\%$ vs.\ $-16.4\%$), watertight closure, and joint novel-view synthesis.
+Controlled ablations confirm that free view-dependent colour overfits brightness at the expense of geometry whereas
+terminator protection prevents high-phase collapse; with unviewed polar caps and faired concavities flagged as
+unmeasured, \pcgs\ offers a practical rapid-modelling complement to late-mission SPG, SPC, and altimetry, while
+continuous multi-phase reflectance and partial-rotation flyby tests remain for future work on missions such as ESA's
+Hera \citep{Michel2022}.
 
 \section*{Data availability}
 The \pcgs\ code and evaluation scripts are publicly available on GitHub
@@ -930,6 +921,7 @@ This work was supported by the National Natural Science Foundation of China (Gra
 and reference models from JAXA DARTS, NASA PDS Small Bodies Node, and NASA NAIF.
 \end{acknowledgements}
 
+\clearpage
 \bibliographystyle{aa}
 \bibliography{refs}
 

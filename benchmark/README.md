@@ -145,3 +145,5 @@ computed on CPU via Open3D/Embree ray casting from the meshes in `results/`):
 | Fig. B.1 &mdash; Local boulder-scale comparisons on Ryugu (18.5&deg;) | `figS4_detail_ryugu19` | Appendix B multi-region composite (split-0 PCGS vs. SfM-MVS reference &amp; lunar-Lambert renders) |
 | Fig. B.2 &mdash; Local boulder-scale comparisons on Ryugu (39.9&deg;) | `fig6_detail_ryugu40` | Appendix B multi-region composite (split-0 PCGS vs. SfM-MVS reference &amp; lunar-Lambert renders) |
 | Project-page lunar-Lambert trend &amp; turntable videos | `lambert.jpg`, `*.mp4` | `figures/aa_figs.py lambert`, `figures/aa_turntable.py` |
+
+Machine-readable CSV exports of all per-split benchmark metrics, enclosed volumes, and phase-sweep/ablation tables (Tables S1&ndash;S3) alongside the five *A&amp;A* 360&deg; turntable movies (Movies S1&ndash;S5) are packaged in [`../supplementary/README.md`](../supplementary/README.md).

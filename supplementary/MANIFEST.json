@@ -1,0 +1,167 @@
+{
+  "package": "PCGS A&A / Zenodo Supplementary Materials",
+  "manuscript": "PCGS: Photometrically constrained Gaussian splatting for sparse-view asteroid shape reconstruction",
+  "movies": [
+    {
+      "path": "movies/movie_S1_itokawa_turntable.mp4",
+      "label": "Movie S1",
+      "title": "(25143) Itokawa 360° Turntable (Reference, PCGS, Signed Distance)",
+      "bytes": 1473381,
+      "size_mb": 1.47,
+      "sha256": "959130a4a46289e59a14f176854d80bd4991e3bb0ef1f8634a004878c4d7a855",
+      "width": 1500,
+      "height": 560,
+      "fps": 24.0,
+      "frames": 120,
+      "duration_s": 5.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p"
+    },
+    {
+      "path": "movies/movie_S2_ryugu_turntable.mp4",
+      "label": "Movie S2",
+      "title": "(162173) Ryugu 360° Turntable at 19° Phase (Reference, PCGS, Signed Distance)",
+      "bytes": 3773219,
+      "size_mb": 3.77,
+      "sha256": "543b0acd682a96373cc67e43e2c2b5f2711df5b127d5661b4c357f7adfb4b8b2",
+      "width": 1500,
+      "height": 560,
+      "fps": 24.0,
+      "frames": 120,
+      "duration_s": 5.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p"
+    },
+    {
+      "path": "movies/movie_S3_bennu_turntable.mp4",
+      "label": "Movie S3",
+      "title": "(101955) Bennu 360° Turntable Against OLA Laser Altimetry (Reference, PCGS, Signed Distance)",
+      "bytes": 4858379,
+      "size_mb": 4.86,
+      "sha256": "8341858c5ee7402848b261e33f75f853e2c11b82ca2506caf60522da22fda080",
+      "width": 1500,
+      "height": 560,
+      "fps": 24.0,
+      "frames": 120,
+      "duration_s": 5.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p"
+    },
+    {
+      "path": "movies/movie_S4_bennu_baselines.mp4",
+      "label": "Movie S4",
+      "title": "(101955) Bennu Global Shape Comparison Against Gaussian-Splatting Baselines",
+      "bytes": 4388917,
+      "size_mb": 4.39,
+      "sha256": "f261f29cbf8b2961546521b3773723f17a710c020dd7dfd9fbe3d9532536977f",
+      "width": 1760,
+      "height": 520,
+      "fps": 24.0,
+      "frames": 120,
+      "duration_s": 5.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p"
+    },
+    {
+      "path": "movies/movie_S5_ryugu_multiphase.mp4",
+      "label": "Movie S5",
+      "title": "(162173) Ryugu Cross-Phase Shape Consistency Across 7°, 19°, and 40° Solar Phase",
+      "bytes": 3246105,
+      "size_mb": 3.25,
+      "sha256": "869b40a45bfafb04a6b1af67381a70012303b3e777386c1a49d509506dcce5b6",
+      "width": 1760,
+      "height": 520,
+      "fps": 24.0,
+      "frames": 120,
+      "duration_s": 5.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p"
+    }
+  ],
+  "tables": [
+    {
+      "path": "tables/table_S1_per_split_benchmark.csv",
+      "label": "Table S1",
+      "description": "Complete per-split (s0, s1, s2) shape and novel-view synthesis metrics across all 8 benchmarked method configurations (6 baselines — COLMAP MVS, 2DGS, GOF, RaDe-GS, PGSR, and Asteroid-GS under both object and camera-ring extents — plus PCGS) on Itokawa (10°), Ryugu (19° and 40°), and Bennu (26–60°).",
+      "bytes": 8727,
+      "sha256": "d80e63de703fb3f2576ad4bfcb189bc2f9ca8235a1d357cdad09835aa93cf6b3",
+      "rows": 72,
+      "columns": [
+        "body",
+        "phase_deg",
+        "reference",
+        "method",
+        "split",
+        "mean_m",
+        "rmse_m",
+        "std_m",
+        "chamfer_m",
+        "acc_1m",
+        "compl_1m",
+        "f_05m",
+        "f_1m",
+        "f_2m",
+        "normal_deg",
+        "vol_err_reg_pct",
+        "area_err_pct",
+        "watertight",
+        "psnr_raw_db",
+        "psnr_matched_db",
+        "ssim",
+        "lpips"
+      ]
+    },
+    {
+      "path": "tables/table_S2_enclosed_volumes.csv",
+      "label": "Table S2",
+      "description": "Per-split enclosed volume errors (registered and nominal SPICE trajectory scale), shared SfM-to-reference similarity scale factors, reference volumes, closure, and edge-manifold diagnostics across all five PCGS campaigns.",
+      "bytes": 1179,
+      "sha256": "842bd9ffae50ed6afc774548da73e7081317be0501726b30e54308b5dd79c448",
+      "rows": 12,
+      "columns": [
+        "body",
+        "phase_deg",
+        "reference",
+        "split",
+        "sfm_to_ref_scale",
+        "ref_volume_km3",
+        "registered_pct",
+        "trajectory_scale_pct",
+        "closed",
+        "watertight",
+        "boundary_edges",
+        "nonmanifold_edges"
+      ]
+    },
+    {
+      "path": "tables/table_S3_phase_and_ablations.csv",
+      "label": "Table S3",
+      "description": "First-split (s0) phase-angle sweep (manuscript Table 6), leave-one-out ablation study (manuscript Table 7), and phase-switch diagnostic without the night-side band (manuscript Table A.4).",
+      "bytes": 7704,
+      "sha256": "9ed2cb228d2b4087a89bea9382298a49b01b41ed5480717020da5e45c008940d",
+      "rows": 74,
+      "columns": [
+        "study",
+        "body",
+        "phase_deg",
+        "split",
+        "variant",
+        "phase_switch_selected",
+        "night_side_band_active",
+        "mean_m",
+        "rmse_m",
+        "f_1m",
+        "normal_deg",
+        "psnr_matched_db",
+        "source_table"
+      ]
+    }
+  ],
+  "documentation": [
+    {
+      "path": "README.md",
+      "bytes": 14422,
+      "sha256": "820599e01cdacf3f9153faeb244edb0782df325ec6f078972c58b5d94b6119a9"
+    }
+  ]
+}

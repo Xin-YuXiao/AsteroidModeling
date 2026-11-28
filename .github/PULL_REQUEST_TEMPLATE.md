@@ -11,7 +11,7 @@
 
 ## Dual-license acknowledgment
 
-Please confirm you have checked [`NOTICE.md`](NOTICE.md) and understand the repository's dual-license boundary:
+Please confirm you have checked [`NOTICE.md`](https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/NOTICE.md) and understand the repository's dual-license boundary:
 
-- [ ] Contributions to PCGS-authored paths (`pcgs/`, `extraction/`, `evaluation/`, `data/`, `configs/`, `scripts/`, `benchmark/`, `tests/`, `docs/`) are submitted under the **MIT License** ([`LICENSE`](LICENSE)).
-- [ ] Any edits to 2DGS / 3DGS-derived files (`train.py`, `render.py`, `arguments/`, `gaussian_renderer/`, `scene/`, `utils/`, `submodules/`) remain subject to the non-commercial **Gaussian-Splatting License** ([`LICENSE.md`](LICENSE.md)) and preserve upstream copyright notices.
+- [ ] Contributions to PCGS-authored paths (`pcgs/`, `extraction/`, `evaluation/`, `data/`, `configs/`, `scripts/`, `benchmark/`, `tests/`, `docs/`, `supplementary/`) are submitted under the **MIT License** ([`LICENSE`](https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/LICENSE)).
+- [ ] Any edits to 2DGS / 3DGS-derived files (`train.py`, `render.py`, `arguments/`, `gaussian_renderer/`, `scene/`, `utils/`, `submodules/`) remain subject to the non-commercial **Gaussian-Splatting License** ([`LICENSE.md`](https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/LICENSE.md)) and preserve upstream copyright notices.

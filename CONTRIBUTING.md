@@ -73,7 +73,7 @@ To benchmark an additional reconstruction method under the shared protocol:
 This repository separates MIT-licensed PCGS code from upstream 2DGS/3DGS files (see [`NOTICE.md`](NOTICE.md)):
 
 - **MIT License ([`LICENSE`](LICENSE)):** `pcgs/`, `extraction/`, `evaluation/`, `data/`, `configs/`, `scripts/`,
-  `benchmark/`, `tests/`, `docs/`.
+  `benchmark/`, `tests/`, `docs/`, `supplementary/`.
 - **Gaussian-Splatting License ([`LICENSE.md`](LICENSE.md)):** `train.py`, `render.py`, `arguments/`,
   `gaussian_renderer/`, `scene/`, `utils/`, `submodules/` (non-commercial research and evaluation).
 
