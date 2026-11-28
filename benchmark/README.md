@@ -1,28 +1,6 @@
 # Benchmark
 
-This directory reproduces the comparison in the paper. PCGS, the five surface-oriented Gaussian-splatting baselines, and
-classical COLMAP dense multi-view stereo (MVS) are run on the exact same training images, bundle-adjusted cameras, lit
-masks, and train/test splits. Every mesh goes through the same reference-free post-processing and is evaluated with the
-same protocol. This directory also produces the tables and figures of the manuscript (`paper/`).
-
-PCGS itself, the evaluation, and the data preparation live at the repository root (`train.py`, `pcgs/`, `extraction/`,
-`evaluation/`, `data/`). This directory adds the baseline wrappers, job-queue orchestration, and publication scripts.
-
-## Contents
-
-```text
-benchmark/
-  run_method.sh        train one method on one split, render the held-out views, extract its mesh
-  run_job.sh           run_method.sh + shared SfM alignment + Taubin smoothing (PCGS) + shape and image metrics
-  gpu_queue.sh         run a job list one run at a time on an idle GPU, with RAM / VRAM watchdog and core pinning
-  usage_monitor.sh     resource use of this project's processes against caps (for long unattended runs)
-  link_datasets.sh     link the prepared image sets (datasets/) to the scene names used here (data/img/)
-  env.example.sh       machine-specific settings; copy to env.local.sh
-  baselines/           environment setup, split and scene-extent patches, TSDF extraction for the baselines
-  jobs/                job list of every experiment reported in the paper (paper.txt)
-  paper_tables.py      LaTeX tables of the manuscript from logs/all_metrics.json
-  figures/             metrics collection and the figures of the manuscript and the project page
-```
+Gaussian-splatting baseline experiments, evaluation and manuscript figures. For PCGS runs, see the [reproduction guide](../docs/REPRODUCIBILITY.md).
 
 ## Methods
 
@@ -37,15 +15,10 @@ benchmark/
 | `ags` | Asteroid-GS (Zhang et al. 2025) | [zhangxiaojie1243fei-crypto/Asteroid-GS](https://github.com/zhangxiaojie1243fei-crypto/Asteroid-GS) | `6ce62c1` | `mesh_ags` |
 | `mip` | Mip-Splatting (Yu et al. 2024) | [autonomousvision/mip-splatting](https://github.com/autonomousvision/mip-splatting) | `dda02ab` | `mesh_tsdf` (Itokawa split 0 image-fidelity reference; Tables A.1&ndash;A.2) |
 
-All six primary baselines (`colmap_mvs`, `2dgs`, `gof`, `rade`, `pgsr`, `ags`) are reported in Table 4 of the
+The six primary baselines (`colmap_mvs`, `2dgs`, `gof`, `rade`, `pgsr`, `ags`) are reported in Table 4 of the
 manuscript, and `mip` is reported on Itokawa split 0 in Appendix Tables A.1&ndash;A.2. `run_method.sh` additionally
 supports 3DGS (`3dgs`, `graphdeco-inria/gaussian-splatting` `54c035f`) and SuGaR (`sugar`, `Anttwo/SuGaR` `7c10c4a`),
-which were set up during development and are not reported in the manuscript. Each Gaussian-splatting baseline uses its
-authors' recommended extraction; methods without one at asteroid scale (or using DTU-scale TSDF bounds, as in RaDe-GS)
-use the shared TSDF wrapper [`baselines/gs_tsdf.py`](baselines/gs_tsdf.py). COLMAP Dense MVS runs PatchMatch stereo
-(`patch_match_stereo`), geometric stereo fusion (`stereo_fusion`), and depth-10 screened Poisson meshing
-(`poisson_mesher`) directly on each split's refined training-only COLMAP model, followed by the shared post-processing
-and evaluation scripts (`evaluation/align_to_sfm.py`, `evaluation/smooth_mesh.py`, `evaluation/eval_mesh.py`).
+which were set up during development and are not reported in the manuscript. Each Gaussian-splatting baseline uses its corresponding extraction implementation. The reported COLMAP MVS pipeline uses PatchMatch stereo, stereo fusion and depth-10 screened Poisson meshing.
 
 ## Setup
 
@@ -67,7 +40,7 @@ and evaluation scripts (`evaluation/align_to_sfm.py`, `evaluation/smooth_mesh.py
 2. Machine settings: `cp benchmark/env.example.sh benchmark/env.local.sh` and set `BENCH_PREFIX`, the prefix of the
    conda installation and baseline venvs, and, if needed, the interpreters `PY_GS`, `PY_AGS`, `PY_PGSR`, and `PY_RADE`.
 
-3. Baselines, cloned into `repos/` at the commits above:
+3. Baseline setup in `repos/` (check out the revisions above before building):
 
    ```bash
    bash benchmark/baselines/img_env_setup.sh            # conda envs gs (2DGS, GOF, PCGS) and gsast (Asteroid-GS)
@@ -94,7 +67,7 @@ Outputs go to `results/img/<scene>/<method>[-<variant>]_s<split>/`: the model, h
 skipped, so an interrupted run can be restarted. Variants named `*camext*` keep the camera-ring scene extent of the
 original code (Asteroid-GS&dagger; in the paper).
 
-A job list runs one run at a time on one idle GPU. Several queues can share a node, one card each:
+The Gaussian-splatting job list runs one run at a time on one idle GPU. Several queues can share a node, one card each:
 
 ```bash
 GPUS="2" CORES=24-29 setsid nohup bash benchmark/gpu_queue.sh benchmark/jobs/paper.txt \
@@ -126,9 +99,7 @@ python benchmark/figures/collect_metrics.py                       # results/img 
 python benchmark/paper_tables.py logs/all_metrics.json paper/tables
 ```
 
-`paper_tables.py` reads metrics from the evaluation JSONs rather than typing numbers by hand. The figures of the
-18-page A&amp;A manuscript (`paper/manuscript.tex`) correspond to the scripts and panels below (render panels are
-computed on CPU via Open3D/Embree ray casting from the meshes in `results/`):
+The table generator reads available evaluation JSON files. The following scripts correspond to manuscript figures:
 
 | Manuscript Figure | File Stem | Script / Inputs |
 |---|---|---|
@@ -146,4 +117,4 @@ computed on CPU via Open3D/Embree ray casting from the meshes in `results/`):
 | Fig. B.2 &mdash; Local boulder-scale comparisons on Ryugu (39.9&deg;) | `fig6_detail_ryugu40` | Appendix B multi-region composite (split-0 PCGS vs. SfM-MVS reference &amp; lunar-Lambert renders) |
 | Project-page lunar-Lambert trend &amp; turntable videos | `lambert.jpg`, `*.mp4` | `figures/aa_figs.py lambert`, `figures/aa_turntable.py` |
 
-Machine-readable CSV exports of all per-split benchmark metrics, enclosed volumes, and phase-sweep/ablation tables (Tables S1&ndash;S3) alongside the five *A&amp;A* 360&deg; turntable movies (Movies S1&ndash;S5) are packaged in [`../supplementary/README.md`](../supplementary/README.md).
+See [supplementary materials](../supplementary/README.md) for the reported metrics.

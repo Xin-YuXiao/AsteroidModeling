@@ -1,11 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: PCGS Project Page
-    url: https://xin-yuxiao.github.io/AsteroidModeling/
-    about: Interactive results, figures, and overview of the PCGS asteroid shape reconstruction method.
-  - name: Reproducibility Guide
+  - name: Reproducibility guide
     url: https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/docs/REPRODUCIBILITY.md
-    about: Step-by-step instructions for reproducing the paper's datasets, training runs, and benchmark tables.
-  - name: Troubleshooting & FAQ
-    url: https://github.com/Xin-YuXiao/AsteroidModeling#troubleshooting
-    about: Common fixes for CUDA, submodule builds, MKL, Open3D/OpenCV libraries, and OBJECT_EXTENT.
+    about: Installation, data preparation, experiments and troubleshooting.

@@ -1,4 +1,4 @@
-# Every run reported in the paper, with the flags it was run with. Format of benchmark/gpu_queue.sh:
+# Gaussian-splatting runs and experiment flags. Format of benchmark/gpu_queue.sh:
 #   <method> <scene> <split> [variant|-] [training flags]
 # Run tags: see benchmark/README.md. The PCGS flags of the final model (pcgs-v18n) equal configs/*.sh.
 

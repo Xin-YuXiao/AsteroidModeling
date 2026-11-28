@@ -32,7 +32,7 @@ case $CAMPAIGN in
     grep -q '"sfm"' "$D/scene/meta.json" || $B refine ;;
   bennu)
     ls "$D"/shape/g_00880mm_alt_obj_0000n00000_v021.obj >/dev/null 2>&1 || [ -f "$D/ref_mesh_km.ply" ] || {
-      echo "place the OLA global shape model v21 (g_00880mm_alt_obj_0000n00000_v021.obj) in $D/shape/ (README)"
+      echo "place the OLA global shape model v21 (g_00880mm_alt_obj_0000n00000_v021.obj) in $D/shape/ (docs/REPRODUCIBILITY.md)"
       exit 1; }
     bash "$REPO/data/fetch_bennu.sh"
     [ -f "$D/spice_geometry.json" ] || $B geometry
@@ -57,4 +57,5 @@ for k in range(3):
     print(f"split {k}: {'same as the paper' if a == b else 'DIFFERS from the paper'}")
     ok &= a == b
 print("SCENE_OK" if ok else "SCENE_DIFFERS (see data/lists/ for the paper's frames and splits)")
+sys.exit(0 if ok else 1)
 EOF
