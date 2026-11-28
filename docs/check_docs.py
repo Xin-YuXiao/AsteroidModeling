@@ -1,4 +1,4 @@
-"""Check documentation links, page markup, and project identity assets.
+"""Check documentation links, page markup, and supplementary checksums.
 
 Run with python docs/check_docs.py (Python 3.10+, standard library only).
 External URLs, browser rendering, and GPU execution are outside this check.
@@ -10,14 +10,17 @@ from pathlib import Path
 import re
 import sys
 from urllib.parse import unquote, urlsplit
-import xml.etree.ElementTree as ET
+import hashlib
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCUMENTS = (
     ROOT / "README.md",
-    ROOT / "docs/TECHNICAL_REFERENCE.md",
     ROOT / "docs/REPRODUCIBILITY.md",
     ROOT / "docs/index.html",
+    ROOT / "benchmark/README.md",
+    ROOT / "supplementary/README.md",
+    ROOT / "CONTRIBUTING.md",
 )
 
 
@@ -99,16 +102,22 @@ def main():
                 if known is not None and unquote(parts.fragment) not in known:
                     errors.append(f"{source.relative_to(ROOT)}: unresolved anchor {link}")
 
-    for name in ("pcgs-banner.svg", "pcgs-mark.svg"):
-        try:
-            ET.parse(ROOT / "docs/static/images" / name)
-        except (OSError, ET.ParseError) as exc:
-            errors.append(f"{name}: {exc}")
+    directory = ROOT / "supplementary"
+    manifest = json.loads((directory / "MANIFEST.json").read_text(encoding="utf-8"))
+    files = manifest["movies"] + manifest["tables"]
+    for entry in files:
+        path = directory / entry["path"]
+        if not path.is_file():
+            errors.append(f"Missing supplementary file: {entry['path']}")
+            continue
+        data = path.read_bytes()
+        if len(data) != entry["bytes"] or hashlib.sha256(data).hexdigest() != entry["sha256"]:
+            errors.append(f"Checksum mismatch: {entry['path']}")
 
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print(f"Documentation checks passed ({count} local references; SVG assets and page markup).")
+    print(f"Documentation checks passed ({count} local references; page markup and supplementary checksums).")
     return 0
 
 
