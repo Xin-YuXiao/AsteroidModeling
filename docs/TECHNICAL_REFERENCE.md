@@ -314,7 +314,7 @@ python scripts/summarize.py itokawa
 ```
 
 Outputs are written to `output/itokawa/pcgs_s0/` (or `$PCGS_OUTPUT`):
-- `point_cloud/iteration_30000/point_cloud.ply` &amp; `phot.pt` &mdash; trained 2D Gaussian surfels and learned lunar-Lambert parameter $L$.
+- `point_cloud/iteration_30000/point_cloud.ply` &amp; `phot.pt` &mdash; trained 2D Gaussian surfels and learned lunar-Lambert parameter $L$ (`phot.pt` is in the run root).
 - `test/ours_30000/` &mdash; held-out test renders and ground-truth frames.
 - `mesh_mvpoisson_fairoff.ply` &mdash; watertight PCGS shape model (body-fixed frame, km).
 - `table_mesh_mvpoisson_fairoff_sfm_t20.json` &amp; `nvs_table.json` &mdash; 3D shape and novel-view metrics.

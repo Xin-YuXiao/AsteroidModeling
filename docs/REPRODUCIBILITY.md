@@ -7,6 +7,9 @@ budgets, non-determinism expectations, and verification steps required to reprod
 > Xin-Yu Xiao, Fei He\*, and Wei Lin (*Astronomy & Astrophysics*, submitted 2026)  
 > \*Corresponding author: `hefei@mail.iggcas.ac.cn`
 
+
+[Project overview and Quick Start](../README.md) · [Technical reference](TECHNICAL_REFERENCE.md) · [Benchmark protocol](../benchmark/README.md) · [Supplementary materials](../supplementary/README.md)
+
 ---
 
 ## 1. Hardware and Software Stack

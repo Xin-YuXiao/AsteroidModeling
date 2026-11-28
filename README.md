@@ -19,7 +19,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=flat-square&logo=python&logoColor=white)](environment.yml)
 [![CUDA](https://img.shields.io/badge/CUDA-11.8-76B900?style=flat-square&logo=nvidia&logoColor=white)](environment.yml)
 
-[Quick Start](#quick-start) · [Method](#pipeline-architecture) · [Results](#benchmark-results) · [Data](#data-preparation) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Citation](#citation)
+[Quick Start](#quick-start) · [Method](#pipeline-architecture) · [Results](#benchmark-results) · [Data](#mission-data) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Citation](#citation)
 
 </div>
 
@@ -111,7 +111,7 @@ Arguments are campaign, split and GPU index. Completed stages are skipped on res
 | Output in `output/itokawa/pcgs_s0/` | Description |
 |---|---|
 | `point_cloud/iteration_30000/point_cloud.ply` | Trained 2D Gaussian surfels |
-| `phot.pt` (see the trained checkpoint directory) | Learned photometric parameter |
+| `phot.pt` | Learned photometric parameter |
 | `test/ours_30000/` | Held-out renders and ground truth |
 | `mesh_mvpoisson_fairoff.ply` | Closed PCGS mesh in body-fixed coordinates (km) |
 | `table_mesh_mvpoisson_fairoff_sfm_t20.json` | Geometry metrics |
@@ -214,7 +214,7 @@ Upstream 2DGS modules, their modifications and their license terms are documente
 
 ## Tests &amp; CI
 
-CPU-only linting, shell syntax, byte-compilation and unit tests are defined in [`.github/workflows/checks.yml`](.github/workflows/checks.yml). GPU training and mission data preparation are not covered by CPU CI. See [local test commands](docs/TECHNICAL_REFERENCE.md#tests--ci).
+CPU-only linting, shell syntax, byte-compilation and unit tests are defined in [`.github/workflows/checks.yml`](.github/workflows/checks.yml). GPU training and mission data preparation are not covered by CPU CI. For documentation changes, run `python docs/check_docs.py` to check local links, anchors, site markup and SVG assets. See [local test commands](docs/TECHNICAL_REFERENCE.md#tests--ci).
 
 ## Troubleshooting
 
