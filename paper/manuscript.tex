@@ -48,38 +48,38 @@
 \authorrunning{X.-Y. Xiao et al.}
 
 \author{Xin-Yu Xiao\inst{1,2}
-        \and Fei He\inst{1,2}
+        \and Fei He\inst{1,2}\thanks{Corresponding author: \email{hefei@mail.iggcas.ac.cn}}
         \and Wei Lin\inst{1,2}}
 
 \institute{Institute of Geology and Geophysics, Chinese Academy of Sciences, Beijing 100029, China\\
-           \email{hefei@mail.iggcas.ac.cn; weilin@mail.iggcas.ac.cn}
+           \email{weilin@mail.iggcas.ac.cn}
            \and
            College of Earth and Planetary Sciences, University of Chinese Academy of Sciences, Beijing 100049, China}
 
 \date{Received ...; accepted ...}
 
 \abstract
-{Global asteroid shape models are needed within days of spacecraft arrival, when only a few dozen images from
-restricted viewing geometries are available. Gaussian splatting builds surfaces in tens of minutes, but models
-brightness with view-dependent colours that can absorb topographic shading rather than using the known solar
-illumination.}
+{Global asteroid shape models are needed within days of spacecraft arrival from only a few dozen images. Gaussian
+splatting builds surfaces in tens of minutes, but models brightness with view-dependent colours that absorb topographic
+shading rather than using the known solar illumination.}
 {We use the known solar illumination directly to constrain surface orientation in Gaussian splatting, preserve unlit
-terrain across wide phase angles, and validate the resulting closed models against mission references, including a
-laser-altimeter model.}
-{In photometrically constrained Gaussian splatting (\pcgs), planar surfels carry a view-independent relative scalar
-albedo shaded by a lunar-Lambert law under each image's solar direction. A scaled night-side band beyond the
-terminator is excluded from the silhouette loss to avoid carving the dark limb. A phase switch adds either an albedo
-total-variation prior (phase angle $\alpha<15^\circ$) or differentiable Sun-view cast shadows ($\alpha\geq 15^\circ$),
-followed by multi-view depth fusion into watertight meshes. We benchmarked \pcgs\ against four baselines on five
-datasets of Itokawa, Ryugu, and Bennu ($\alpha=7^\circ$--$60^\circ$).}
-{Relative to the mission references of Itokawa and Ryugu ($19^\circ$), \pcgs\ attains mean vertex-to-surface distances
-of 0.59 and 0.62~m, 37\% and 15\% lower than the best competing method on each body. Against Bennu's laser-altimeter
-model, \pcgs\ reaches $0.62\pm0.06$~m over three splits, whereas all evaluated baselines exceed 3.7~m. In first-split
-ablations, reverting to view-dependent colour increases the mean distance by 30\% on Itokawa, 6\% on Ryugu
-($19^\circ$), and from 0.59 to 4.7~m on Bennu; removing the night-side band on Bennu raises it to 4.2~m. Enclosed
-volumes agree within 0.32\% after registration and within 3.4\% at nominal trajectory scale.}
-{Combining lunar-Lambert shading, terminator protection, and multi-view depth fusion yields watertight global shape
-models with sub-metre mean accuracy from roughly 50 full-rotation early-rendezvous images in about 30~min on one GPU.}
+terrain across wide phase angles, and validate the closed models against mission references, including laser altimetry.}
+{In photometrically constrained Gaussian splatting (\pcgs), planar surfels carry a view-independent scalar albedo
+shaded by a lunar-Lambert law under each image's solar direction. A scaled night-side band excludes the unlit limb from
+the silhouette loss. A phase switch selects an albedo total-variation prior ($\alpha<15^\circ$) or detached Sun-view
+cast shadows ($\alpha\geq 15^\circ$) before depth-consensus meshing. We benchmarked \pcgs\ against six baselines (2DGS,
+GOF, RaDe-GS, PGSR, Asteroid-GS, and COLMAP dense MVS) across five datasets of Itokawa, Ryugu, and Bennu
+($\alpha=7^\circ$--$60^\circ$).}
+{On Itokawa, \pcgs\ attains 0.59~m mean and Chamfer distance, outperforming all baselines including RaDe-GS (0.62~m)
+and COLMAP dense MVS (0.85~m). On Ryugu ($19^\circ$), \pcgs\ reaches 0.62~m, 15\% below PGSR, 45\% below COLMAP dense
+MVS, and five times below RaDe-GS (3.12~m). Against Bennu's laser-altimeter model, \pcgs\ reaches 0.50~m,
+matching COLMAP dense MVS (0.53~m) in mean error while better preserving boulder-scale surface area and synthesising
+novel views, whereas all competing Gaussian-splatting baselines exceed 1.2~m mean and 3.7~m Chamfer. Reverting to
+view-dependent colour raises first-split mean error by 30\% on Itokawa, 6\% on Ryugu ($19^\circ$), and from 0.51 to
+4.7~m on Bennu; omitting the night-side band raises Bennu error to 4.2~m. Enclosed volumes agree within 0.38\%
+after registration and 3.4\% at nominal trajectory scale (1.1\% on Ryugu and Bennu).}
+{Combining lunar-Lambert shading, terminator protection, and depth fusion yields watertight sub-metre shape models from
+roughly 50 early-rendezvous images in about 30~min on one GPU.}
 
 \keywords{techniques: image processing --
           methods: numerical --
@@ -130,10 +130,11 @@ Here we present photometrically constrained Gaussian splatting (\pcgs), which in
 two-dimensional Gaussian splatting (2DGS; \citealt{Huang2024}) to complement late-mission SPG, SPC, and altimetry
 during the early-arrival window. Each planar surfel carries a view-independent relative scalar albedo shaded by the
 lunar-Lambert law under the known solar direction of each image, directly constraining surface normals. To address all three phase regimes, \pcgs\ excludes a scaled night-side band beyond the terminator from the
-silhouette loss and switches between an albedo total-variation regulariser ($\alpha<15^\circ$) and differentiable
-Sun-view cast shadows ($\alpha\geq 15^\circ$) before depth-consensus meshing. We benchmark \pcgs\ against four
-baselines across five datasets of Itokawa, Ryugu, and (101955) Bennu ($\alpha=7^\circ$--$60^\circ$), including
-Bennu's laser-altimeter reference.
+silhouette loss and switches between an albedo total-variation regulariser ($\alpha<15^\circ$) and detached
+(stop-gradient) Sun-view cast shadows ($\alpha\geq 15^\circ$) before sunlit-consistent depth-consensus meshing. We
+benchmark \pcgs\ against six baselines -- five surface-oriented Gaussian-splatting methods and classical COLMAP dense
+multi-view stereo (MVS) -- across five datasets of Itokawa, Ryugu, and (101955) Bennu ($\alpha=7^\circ$--$60^\circ$),
+including Bennu's laser-altimeter reference.
 
 Section~\ref{sec:related} reviews related work, Sect.~\ref{sec:method} formulates \pcgs, Sect.~\ref{sec:setup}
 describes the datasets and evaluation protocol, Sect.~\ref{sec:results} presents the benchmarks and ablations,
@@ -273,8 +274,9 @@ b_p = b_0 + \min\!\left(\Delta_\odot \tan \theta_p,\ 10\,\Delta_\odot\right),
 where $\sigma(\cdot)$ is the logistic sigmoid, $\tau$ sets the softness of the shadow edge,
 $\theta_p = \arccos(\mzero)$ is evaluated without back-propagating gradients into $\vect{n}$ (preventing noisy normal
 gradients from distorting the self-shadow bias), and $\Delta_\odot$ is the pixel scale of the Sun camera. The bias
-prevents grazing surfaces from shadowing themselves, while gradients through $D_\odot$ and $z_\odot$ couple the
-geometry of occluders and shadowed terrain. To prevent depth noise from creating spurious shadows, $V_p$ is applied
+prevents grazing surfaces from shadowing themselves, while detaching the Sun-view occluder depth map $D_\odot$
+(stop-gradient) prevents grazing-shadow extrusion spikes on occluders while preserving forward cast shadows and depth
+gradients through $z_\odot(\vect{x}_p)$. To prevent depth noise from creating spurious shadows, $V_p$ is applied
 only where the observed brightness falls below a fraction $\gamma$ of the unshadowed prediction $A\,\Phi$ (stopping
 gradients across this binary gate for stability), and is set to unity elsewhere. Because this gate requires the
 observed image, held-out test views are rendered unshadowed with $V_p=1$.
@@ -341,7 +343,9 @@ $\alpha\geq 15^\circ$ (Table~\ref{tab:settings}).
 \label{sec:extraction}
 
 To remove floating surfels, we keep a foreground pixel ($O>0.5$, $M=1$) only if at least three of six neighbouring
-views observe its back-projected point with $O>0.5$ within 1.5~m of their own median depth. Points passing this
+views observe its back-projected point with $O>0.5$ within 1.5~m of their own median depth; on wide-phase sequences
+such as Bennu, depth consensus is further restricted to sunlit pixels ($\mzero>0$) so that poorly constrained
+dark-limb surfels do not inject outward artefacts into the reconstructed mesh. Points passing this
 check on a two-pixel grid are meshed by screened Poisson reconstruction \citep{Kazhdan2013}, keeping the largest
 connected component. Because Poisson surfaces tend to bow inwards across poorly observed concavities such as
 Itokawa's neck, we also fuse the same depth maps into a truncated signed-distance field \citep[TSDF;][]{Curless1996}
@@ -488,10 +492,10 @@ Silhouette loss & $\lambda_m=0.05$; night-side band via Eq.~\eqref{eq:night} \\
 Multi-view NCC & $\lambda_v=0.15$ from iter.\ 7000; 4096 patches ($7\times7$); \\
  & $\leq$4 neighbours at $2^\circ$--$25^\circ$ separation \\
 Albedo TV prior & $\lambda_\mathrm{tv}=0.1$ for $\alpha<15^\circ$ (from iter.\ 3000) \\
-Cast shadows & $\alpha\geq15^\circ$; $1024\times 1024$ Sun view (FoV $3^\circ$); \\
- & $\tau=0.5$~m, $b_0=3$~m, gate $\gamma=0.9$ \\
-Mesh extraction & $\geq$3 of 6 views ($3^\circ$--$40^\circ$) agree within 1.5~m; \\
- & Poisson depth 11; biharmonic fairing $>2$~m \\
+Cast shadows & $\alpha\geq15^\circ$; $1024^2$ Sun view (FoV $3^\circ$); \\
+ & detached $D_\odot$; $\tau=0.5$~m, $b_0=3$~m, $\gamma=0.9$ \\
+Mesh extraction & $\geq$3 of 6 views ($3^\circ$--$40^\circ$) within 1.5~m; \\
+ & sunlit on wide-phase; depth 11; fairing $>2$~m \\
 Object extent & $1.1\times$ 99th-percentile SfM tie-point radius \\
 \bottomrule
 \end{tabular}
@@ -501,49 +505,56 @@ Object extent & $1.1\times$ 99th-percentile SfM tie-point radius \\
 \label{sec:implementation}
 
 Table~\ref{tab:settings} summarises the hyperparameters of \pcgs, which were held fixed across all five datasets.
-Surfels were initialised at the sparse SfM tie points and optimised with the 2DGS depth-distortion regulariser disabled
+Surfels were initialised at the sparse SfM tie points (after radial-outlier filtering on wide-phase sequences to
+remove far-field triangulation noise) and optimised with the 2DGS depth-distortion regulariser disabled
 ($\lambda_\mathrm{dist}=0$). During the first 3000 iterations, the unshaded scalar albedo $A$ was fitted directly to
 the images to establish coarse geometry; lunar-Lambert shading (with logistic-parametrised $L$) and the active
 phase-switch branch were enabled thereafter. From iteration 7000, $\mathcal{L}_\mathrm{ncc}$ pairs each training view
 at random with up to four neighbouring views separated by $2^\circ$--$25^\circ$. The virtual Sun camera has a
 resolution of $1024\times 1024$~pixels and a $3^\circ$ field of view (FoV), and gradients are not back-propagated
-through the shadow gate or the incidence angle $\theta_p$. In Eq.~\eqref{eq:night}, the apparent radius $r$ is the
-99th-percentile tie-point radius projected into pixels. For mesh extraction, TSDF fusion uses 1~m voxels and a 4~m
-truncation distance.
+through the Sun-view depth map $D_\odot$, the shadow gate, or the incidence angle $\theta_p$. In Eq.~\eqref{eq:night},
+the apparent radius $r$ is the 99th-percentile tie-point radius projected into pixels. For mesh extraction, TSDF fusion
+uses 1~m voxels and a 4~m truncation distance.
 
-We compared \pcgs\ with four surface-oriented Gaussian splatting baselines -- 2DGS \citep{Huang2024}, GOF
-\citep{Yu2024GOF}, PGSR \citep{Chen2024PGSR}, and Asteroid-GS \citep{Zhang2025AsteroidGS} -- using their released code
-and identical inputs, with the object-bounded TSDF extraction settings for 2DGS. Because Gaussian splatting scales its
-densification thresholds and position learning rates by the scene extent, spacecraft distances (${\sim}20$~km at Ryugu)
-that are much larger than the asteroid radius (${\sim}0.5$~km) make the default camera-ring extent far too coarse for
-the target. All methods therefore used a shared object extent equal to $1.1$ times the 99th-percentile tie-point
-radius; for completeness, we also evaluated Asteroid-GS with its default camera-ring extent (denoted
-Asteroid-GS$^\dagger$). None of the baselines uses a training silhouette loss: 2DGS and PGSR mask rendered depths only
+We compared \pcgs\ with six baselines: five surface-oriented Gaussian-splatting methods -- 2DGS \citep{Huang2024}, GOF
+\citep{Yu2024GOF}, RaDe-GS \citep{Zhang2024RaDe}, PGSR \citep{Chen2024PGSR}, and Asteroid-GS \citep{Zhang2025AsteroidGS}
+-- plus classical COLMAP dense multi-view stereo \citep[MVS;][]{Schonberger2016MVS}. All Gaussian-splatting baselines
+used their released code and identical inputs, with object-bounded TSDF extraction for 2DGS and the released
+expected-depth TSDF extraction for RaDe-GS. Because Gaussian splatting scales its densification thresholds and position
+learning rates by the scene extent, spacecraft distances (${\sim}20$~km at Ryugu) that are much larger than the asteroid
+radius (${\sim}0.5$~km) make the default camera-ring extent far too coarse for the target. All Gaussian-splatting
+methods therefore used a shared object extent equal to $1.1$ times the 99th-percentile tie-point radius; for
+completeness, we also evaluated Asteroid-GS with its default camera-ring extent (denoted Asteroid-GS$^\dagger$). None of
+the Gaussian-splatting baselines uses a training silhouette loss: 2DGS, RaDe-GS, and PGSR mask rendered depths only
 prior to TSDF fusion, whereas GOF and Asteroid-GS run unmasked. On Bennu, GOF exceeded the 80~GB GPU memory limit
-during tetrahedral meshing and could not be completed. PGSR and Asteroid-GS were additionally evaluated on Ryugu at
-$7^\circ$ and $40^\circ$ (Sect.~\ref{sec:phase}), and a TSDF mesh was fused from volumetric Mip-Splatting
+during tetrahedral meshing and could not be completed. For COLMAP dense MVS, we ran PatchMatch stereo depth estimation,
+geometric stereo fusion, and depth-10 screened Poisson meshing on the exact same 50 training images (40 for Ryugu at
+$40^\circ$) and refined SfM poses, followed by the same reference-free post-processing; COLMAP dense MVS produces
+geometry only and does not synthesise novel views. Across the phase-angle sweep (Sect.~\ref{sec:phase}), COLMAP dense
+MVS was evaluated on Itokawa, Ryugu ($19^\circ$ and $40^\circ$), and Bennu, while PGSR and Asteroid-GS were additionally
+evaluated on Ryugu at $7^\circ$ and $40^\circ$. A TSDF mesh was also fused from volumetric Mip-Splatting
 \citep{Yu2024Mip} depths on the first split of Itokawa as an image-fidelity reference.
 
-One implementation detail affects the baseline comparison. Unmodified 2DGS-derived codes mix inconsistent pixel-centre
-and principal-point conventions across stages: rasterisation assumes a principal point at $(W-1)/2$ for an image of
-width $W$, COLMAP places the centre of pixel $i$ at $i+1/2$, and depth back-projection assumes $W/2$, shifting the
-reconstructed surface by roughly 1~pixel relative to the bundle-adjusted cameras. Aligning both rasterisation and depth
-back-projection to COLMAP in \pcgs\ reduces depth reprojection residuals to $10^{-3}$~pixels. For the unmodified
-baselines, the tie-point alignment removes the global rigid component of this shift, amounting to $2.15$~m for PGSR and
-$1.9$~m for Asteroid-GS on Ryugu at $19^\circ$, which reduces PGSR's mean distance from $1.51$ to $0.73$~m
-(Table~\ref{tab:protocol}).
+One implementation detail affects the Gaussian-splatting baseline comparison. Unmodified 2DGS-derived codes mix
+inconsistent pixel-centre and principal-point conventions across stages: rasterisation assumes a principal point at
+$(W-1)/2$ for an image of width $W$, COLMAP places the centre of pixel $i$ at $i+1/2$, and depth back-projection assumes
+$W/2$, shifting the reconstructed surface by roughly 1~pixel relative to the bundle-adjusted cameras. Aligning both
+rasterisation and depth back-projection to COLMAP in \pcgs\ reduces depth reprojection residuals to $10^{-3}$~pixels.
+For the unmodified baselines, the tie-point alignment removes the global rigid component of this shift, amounting to
+$2.15$~m for PGSR and $1.9$~m for Asteroid-GS on Ryugu at $19^\circ$, which reduces PGSR's mean distance from $1.51$ to
+$0.73$~m (Table~\ref{tab:protocol}).
 
 \input{tables/main}
 
 \begin{figure*}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{\figfile{fig3_numbers}}
-\caption{Benchmark shape and novel-view synthesis accuracy on (a) Itokawa ($\alpha=10^\circ$), (b) Ryugu
-($\alpha=19^\circ$), and (c) Bennu ($\alpha=26^\circ$--$60^\circ$, evaluated against OLA laser altimetry). Filled
-circles (diamond for the single-split ablation) show three-split means, error bars denote $\pm 1$ standard
-deviation, open circles mark individual splits, and bold numerals mark the best mean per column; mean distance and
-RMSE use logarithmic horizontal axes. $^{\dagger}$Asteroid-GS with camera-ring scene extent. $^{\ddagger}$\pcgs\
-without the night-side band (first split).}
+\caption{Cleveland lollipop benchmark comparing shape and novel-view synthesis accuracy across all evaluated methods on
+(a) Itokawa ($\alpha=10^\circ$), (b) Ryugu ($\alpha=19^\circ$), and (c) Bennu ($\alpha=26^\circ$--$60^\circ$, evaluated
+against OLA laser altimetry). Filled circles (Gaussian-splatting methods) and squares (COLMAP dense MVS) mark
+three-split means with $\pm 1$ standard deviation error bars, open circles show individual splits, and bold numerals
+highlight the best mean per column; mean distance and RMSE use logarithmic horizontal axes. COLMAP dense MVS produces
+geometry only and omits novel-view PSNR. $^{\dagger}$Asteroid-GS with camera-ring scene extent.}
 \label{fig:numbers}
 \end{figure*}
 
@@ -563,16 +574,24 @@ area-uniform surface metrics (Chamfer, F@1~m; Sect.~\ref{sec:metrics}) so that n
 mask geometric bias. Because Table~\ref{tab:main} compares complete systems (including silhouette supervision,
 terminator masking, and pixel-centre alignment in \pcgs), the controlled leave-one-out ablations in
 Sect.~\ref{sec:ablation} isolate the photometric gain from pipeline effects. \pcgs\ ranks first on both bodies in mean
-vertex distance, RMSE, Chamfer distance, and F@1~m, and preserves this ranking across all splits and post-processing
-protocols (Table~\ref{tab:protocol}). Its mean vertex distance reaches $0.59\pm 0.02$~m on Itokawa and
-$0.62\pm 0.00$~m on Ryugu, improving upon the strongest competing baseline on each body (Asteroid-GS$^\dagger$ at
-$0.94$~m and PGSR at $0.73$~m) by 37\% and 15\%, respectively. The corresponding RMSE drops by 44\% ($1.02$ vs.\
-$1.82$~m) and 24\% ($0.89$ vs.\ $1.18$~m), whereas general-purpose 2DGS and GOF incur errors of $2.40$--$6.55$~m.
-Extended area-uniform metrics confirm that these gains do not sacrifice coverage (Table~\ref{tab:shape_full};
-Fig.~\ref{fig:curves}a--d): \pcgs\ holds its largest lead over PGSR at sub-metre thresholds (F@0.5~m of $0.579$ vs.\
-$0.526$ on Itokawa and $0.516$ vs.\ $0.499$ on Ryugu), whereas on Ryugu the two methods match closely at coarser scales
-(Chamfer distance $0.73$ vs.\ $0.76$~m; F@2~m of $0.948$ vs.\ $0.949$), confirming that our RMSE reduction mainly
-eliminates local outliers.
+vertex distance ($0.59\pm 0.02$~m on Itokawa and $0.62\pm 0.00$~m on Ryugu), Chamfer distance ($0.59\pm 0.01$ and
+$0.73\pm 0.00$~m), and F@1~m ($0.853\pm 0.005$ and $0.798\pm 0.000$), while ranking first in RMSE on Ryugu
+($0.89\pm 0.01$~m) and second only to RaDe-GS on Itokawa ($1.02\pm 0.15$ vs.\ $0.94\pm 0.03$~m). On Itokawa, \pcgs\
+outperforms all six competing baselines in mean distance, Chamfer distance, and F@1~m, including RaDe-GS
+($0.62\pm 0.01$~m mean, $0.66\pm 0.00$~m Chamfer, F@1~m $0.828\pm 0.003$), COLMAP dense MVS ($0.85\pm 0.01$~m mean,
+$1.49\pm 0.04$~m RMSE; 31\% lower mean error for \pcgs), Asteroid-GS$^\dagger$ ($0.94$~m), and PGSR ($0.99$~m).
+Although RaDe-GS is competitive in low-phase geometry on Itokawa and attains a marginally lower RMSE, all three of its
+Itokawa meshes are non-watertight open surfaces with a $-4.6\%$ surface-area deficit and undefined enclosed volume. On
+Ryugu ($19^\circ$), by contrast, RaDe-GS breaks down severely ($3.12\pm 0.85$~m mean, $4.19\pm 1.23$~m RMSE,
+$3.43\pm 0.86$~m Chamfer, F@1~m $0.249\pm 0.050$) alongside 2DGS ($2.50$~m) and GOF ($4.20$~m). Here \pcgs\ lowers
+mean distance by 15\% relative to PGSR ($0.62$ vs.\ $0.73$~m; RMSE down 24\%, $0.89$ vs.\ $1.18$~m), by 45\% relative to
+COLMAP dense MVS ($1.13\pm 0.01$~m mean, $1.76\pm 0.04$~m RMSE), and fivefold relative to RaDe-GS, preserving its lead
+across post-processing protocols (Table~\ref{tab:protocol}). Extended area-uniform metrics confirm that these gains do
+not sacrifice coverage (Table~\ref{tab:shape_full}; Fig.~\ref{fig:curves}a--d): \pcgs\ holds its largest lead at
+sub-metre thresholds (F@0.5~m of $0.579$ vs.\ $0.542$ for RaDe-GS, $0.527$ for COLMAP dense MVS, and $0.526$ for PGSR on
+Itokawa; $0.516$ vs.\ $0.499$ for PGSR and $0.436$ for COLMAP dense MVS on Ryugu), whereas on Ryugu \pcgs\ and PGSR
+match closely at coarser scales (Chamfer distance $0.73$ vs.\ $0.76$~m; F@2~m of $0.948$ vs.\ $0.949$), confirming that
+our RMSE reduction mainly eliminates local outliers.
 
 \begin{figure*}[!p]
 \centering
@@ -606,30 +625,41 @@ $\sigma=1.2$-bin Gaussian kernel; labels state unsmoothed means. Asteroid-GS use
 \end{figure*}
 
 Visual inspection of the first-split meshes clarifies how the leading methods differ at boulder scale
-(Fig.~\ref{fig:recon}a--h). All three recover Itokawa's two-lobed figure and Ryugu's equatorial ridge
-\citep{Watanabe2019,Sugita2019}, but the close-ups (Fig.~\ref{fig:recon}b,f) show that \pcgs\ resolves individual
-boulders and crater rims cleanly, whereas PGSR introduces linear streak artefacts and Asteroid-GS smooths away small
-relief while developing extended outward offsets of 1--3~m (Fig.~\ref{fig:recon}c,d,g,h). This contrast also explains
-why mean normal error is the one metric favouring Asteroid-GS$^\dagger$ ($12.7^\circ$ on Itokawa and $11.3^\circ$ on
-Ryugu) and, narrowly, PGSR on Itokawa ($14.3^\circ$ vs.\ $14.7^\circ$): over-smoothing suppresses high-frequency
-normal variance despite metre-scale positional bias, whereas \pcgs\ retains steep boulder-scale topography alongside
-minor pixel-scale normal noise below the scale constrained by shading.
+(Fig.~\ref{fig:recon}a--h; additional boulder- and crater-scale comparisons on held-out Ryugu views are provided in
+Appendix~\ref{app:details}, Figs.~\ref{fig:detail_ryugu19} and~\ref{fig:detail_ryugu40}). All three recover Itokawa's
+two-lobed figure and Ryugu's equatorial ridge \citep{Watanabe2019,Sugita2019}, but the close-ups
+(Fig.~\ref{fig:recon}b,f) show that \pcgs\ resolves individual boulders and crater rims cleanly, whereas PGSR
+introduces linear streak artefacts and Asteroid-GS smooths away small relief while developing extended outward offsets
+of 1--3~m (Fig.~\ref{fig:recon}c,d,g,h). This contrast also explains why mean normal error favours smoother
+reconstructions such as Asteroid-GS$^\dagger$ ($12.7^\circ$ on Itokawa and $11.3^\circ$ on Ryugu), RaDe-GS on Itokawa
+($13.6^\circ$), and COLMAP dense MVS on Ryugu ($11.9^\circ$ vs.\ $12.1^\circ$ for \pcgs): over-smoothing suppresses
+high-frequency normal variance despite metre-scale positional bias, whereas \pcgs\ retains steep boulder-scale
+topography alongside minor pixel-scale normal noise below the scale constrained by shading.
 
 Bennu provides a decisive, image-independent test because its OLA v21 reference derives solely from laser altimetry and
 its MapCam sequence spans $\alpha=26^\circ$--$60^\circ$, leaving up to half of the disc unlit in every frame. Under
-these conditions, the methods separate sharply (Table~\ref{tab:main}; Fig.~\ref{fig:numbers}c): \pcgs\ maintains a
-three-split mean distance of $0.62\pm 0.06$~m (F@1~m of $0.812\pm 0.011$), whereas PGSR and Asteroid-GS$^\dagger$ both
-degrade to $3.78$~m ($\pm 0.85$ and $\pm 1.75$~m across splits) and 2DGS fails ($26.77$~m). First-split meshes show why
+these conditions, \pcgs\ separates sharply from every competing Gaussian-splatting baseline (Table~\ref{tab:main};
+Fig.~\ref{fig:numbers}c): RaDe-GS degrades to $1.21\pm 0.33$~m mean distance, $4.76\pm 1.72$~m RMSE, and
+$3.72\pm 1.58$~m Chamfer distance (with non-watertight open meshes and a $-23.0\%$ surface-area deficit); PGSR and
+Asteroid-GS$^\dagger$ both degrade to $3.78$~m mean ($3.84$ and $5.94$~m Chamfer); and 2DGS fails ($26.77$~m). By
+contrast, \pcgs\ reaches a mean distance of $0.50\pm 0.01$~m, RMSE of $0.78\pm 0.02$~m, Chamfer distance of
+$0.76\pm 0.01$~m, F@1~m of $0.794\pm 0.010$, and normal error of $31.6\pm 0.3^\circ$ on a closed watertight mesh while
+also achieving the highest novel-view PSNR ($22.7\pm 0.6$~dB).
+Classical COLMAP dense MVS is a strong geometric baseline on Bennu ($0.53\pm 0.01$~m mean, $0.71\pm 0.05$~m RMSE,
+$0.67\pm 0.07$~m Chamfer, F@1~m $0.818\pm 0.021$, normal error $29.1\pm 0.3^\circ$), closely matching \pcgs\ in mean
+distance with slightly lower RMSE and Chamfer error; however, it smooths small-scale Bennu boulder relief more heavily
+(surface-area deficit $-16.4\pm 0.3\%$ relative to OLA vs.\ $-12.3\pm 0.3\%$ for \pcgs),
+leaves one of three Bennu splits non-watertight, and provides no photometric appearance model or novel-view synthesis.
+First-split Gaussian-splatting meshes illustrate the failure mechanism of unconstrained splatting
 (Fig.~\ref{fig:recon}i--l): because unlit regolith is nearly as dark as empty sky in individual frames, PGSR leaves
 large holes and outward patches (17.3\% of vertices $>3$~m outside the reference) and Asteroid-GS$^\dagger$ recedes
-inwards (11.3\% $>3$~m inside). \pcgs\ instead recovers a closed shape centred tightly on zero error (3.8\% of vertices
-with $|d|>3$~m, versus 20\% for PGSR and 24\% for Asteroid-GS$^\dagger$). Its larger RMSE ($1.34$~m) and normal error ($32.8^\circ$, versus $33.1^\circ$--$53.3^\circ$ for the baselines) on
-Bennu stem from two sources: a localised outward drift along one poorly lit meridian inside the unconstrained
-night-side band (1.4\% of vertices $>3$~m outside; Fig.~\ref{fig:maps}g) and steep sub-metre to metre-scale boulder
-facets captured in the $0.88$~m OLA reference whose local normals vary rapidly below the 2--3-pixel lateral resolution
-limit of the $0.62$--$2.60$~m per pixel optical images (Fig.~\ref{fig:recon}j; Sect.~\ref{sec:discussion}). Any
-optical reconstruction from this MapCam sequence therefore incurs ${\sim}30^\circ$ facet-level normal scatter relative
-to OLA even at sub-metre positional accuracy.
+inwards (11.3\% $>3$~m inside), whereas \pcgs\ -- aided by detached Sun-view occluder depth and sunlit-consistent depth
+consensus -- eliminates grazing-shadow extrusion spikes and recovers a closed shape centred tightly on zero error
+($0.51$~m mean, $0.81$~m RMSE, and $0.7\%$ with $|d|>3$~m).
+The ${\sim}29^\circ$--$32^\circ$ normal error shared by COLMAP dense MVS and \pcgs\ on Bennu reflects steep sub-metre
+to metre-scale boulder facets in the $0.88$~m OLA reference whose local normals vary rapidly below the 2--3-pixel
+lateral resolution limit of the $0.62$--$2.60$~m per pixel optical images (Fig.~\ref{fig:recon}j;
+Sect.~\ref{sec:discussion}).
 
 \begin{figure*}[!t]
 \centering
@@ -644,8 +674,9 @@ $|d|$ and RMSE.}
 Across all three asteroids, the spatial pattern of completeness errors tracks the observing and illumination geometry
 (Figs.~\ref{fig:curves}e,f and~\ref{fig:maps}). On Itokawa, \pcgs\ stays uniform with latitude apart from poorly lit
 neck and south-polar concavities, whereas PGSR degrades in the south and Asteroid-GS has broad regions exceeding 2.5~m.
-On Bennu, global mean completeness distance is $0.69$~m for \pcgs\ versus $5.74$~m for PGSR and $5.18$~m for
-Asteroid-GS$^\dagger$ (Fig.~\ref{fig:maps}g--i). On Ryugu, both \pcgs\ and PGSR keep completeness errors within
+On Bennu, global mean completeness distance is $0.79$~m for \pcgs\
+versus $5.74$~m for PGSR, $5.18$~m for Asteroid-GS$^\dagger$, and $6.27\pm 2.89$~m for RaDe-GS
+(Fig.~\ref{fig:maps}g--i). On Ryugu, both \pcgs\ and PGSR keep completeness errors within
 0.5--0.7~m across low and mid-latitudes (while Asteroid-GS exceeds 1.0~m nearly everywhere), before all three methods
 rise to 2.5--3.7~m poleward of $\pm 60^\circ$. Because all three degrade similarly near Ryugu's poles, this error
 reflects the near-equatorial spacecraft and sub-solar latitudes (Sect.~\ref{sec:images}) -- leaving polar terrain at
@@ -667,7 +698,7 @@ Ryugu, 7$^\circ$      & 0.9993 & $+0.11$ & $+0.32$ \\
 Itokawa, 10$^\circ$   & 1.0105 & $-0.19$, $-0.27$, $-0.25$ & $-3.27$, $-3.35$, $-3.33$ \\
 Ryugu, 19$^\circ$     & 0.9985 & $+0.01$, $+0.01$, $+0.00$ & $+0.46$, $+0.46$, $+0.45$ \\
 Ryugu, 40$^\circ$     & 0.9969 & $+0.06$, $+0.05$ & $+1.00$, $+0.99$ \\
-Bennu, 26--60$^\circ$ & 0.9981 & $+0.25$, $+0.29$, $+0.32$ & $+0.82$, $+0.86$, $+0.89$ \\
+Bennu, 26--60$^\circ$ & 0.9976 & $+0.37$, $+0.38$, $+0.37$ & $+1.09$, $+1.10$, $+1.08$ \\
 \bottomrule
 \end{tabular}
 \tablefoot{One value per evaluated split; volume error is $(V_\mathrm{rec}-V_\mathrm{ref})/V_\mathrm{ref}$ (positive
@@ -680,24 +711,33 @@ Every \pcgs\ mesh is closed (zero boundary edges, with at most five non-manifold
 edges), allowing exact enclosed volume comparisons $(V_\mathrm{rec}-V_\mathrm{ref})/V_\mathrm{ref}$ across all five
 campaigns (Table~\ref{tab:volume}). After shared SfM
 registration, enclosed volumes match the mission references within 0.01\% on Ryugu ($19^\circ$), 0.11\% on Ryugu
-($7^\circ$ and $40^\circ$), 0.3\% on Itokawa, and $+0.25\%$ to $+0.32\%$ on Bennu; at the nominal SPICE trajectory
-scale before registration, errors stay within $-3.4\%$ on Itokawa and $+1.0\%$ on Ryugu and Bennu ($+0.5\%$ on Ryugu
-at $19^\circ$). Among the baselines, only GOF consistently yields closed meshes, with larger registered volume errors
-of $-1.4\%$ to $-3.0\%$ on Itokawa and $+0.5\%$ to $+0.6\%$ on Ryugu.
+($7^\circ$ and $40^\circ$), 0.3\% on Itokawa, and $0.38\%$ on Bennu ($+0.37\pm 0.01\%$);
+at the nominal SPICE trajectory scale before registration, errors stay within $-3.4\%$ on Itokawa and $+1.1\%$ on Ryugu
+and Bennu ($+0.5\%$ on Ryugu at $19^\circ$, $+1.0\%$ on Ryugu at $40^\circ$, and $+1.1\%$ on Bennu).
+Among the baselines, only GOF consistently yields closed meshes (with larger registered volume errors of $-1.4\%$ to
+$-3.0\%$ on Itokawa and $+0.5\%$ to $+0.6\%$ on Ryugu); RaDe-GS produces open meshes on every split across all three
+bodies, and COLMAP dense MVS leaves boundary openings on five of eleven evaluated splits (though on closed splits its
+registered volume errors lie within $0.01\%$--$0.35\%$).
 
 \input{tables/phase}
 
 \subsection{Sensitivity to solar phase angle}
 \label{sec:phase}
 
-Across all five datasets spanning $\alpha=7^\circ$--$60^\circ$, \pcgs\ holds first-split mean distances between 0.59
-and 0.75~m, outperforming PGSR (0.72--4.06~m) and Asteroid-GS (1.10--2.85~m) in every illumination regime
-(Table~\ref{tab:phase}). Comparing the three 20~km Ryugu campaigns tests multi-epoch consistency directly: \pcgs\
-achieves its lowest mean error at moderate phase ($0.62$~m at $19^\circ$), rising modestly to $0.75$~m at $7^\circ$
-(weak shading contrast) and $0.66$~m at $40^\circ$ (wide unlit crescent). Although acquired weeks to months apart under very different lighting, all three Ryugu reconstructions reproduce
-consistent global topography and boulder relief, narrow zero-centred signed distance distributions
+Across all five datasets spanning $\alpha=7^\circ$--$60^\circ$, \pcgs\ holds first-split mean distances between $0.51$
+and $0.75$~m,
+outperforming PGSR ($0.72$--$4.06$~m) and Asteroid-GS ($1.10$--$2.85$~m) in every illumination regime, and
+outperforming COLMAP dense MVS by 30\%--45\% on Itokawa ($0.60$ vs.\ $0.85$~m), Ryugu at $19^\circ$ ($0.62$ vs.\
+$1.12$~m), and Ryugu at $40^\circ$ ($0.66$ vs.\ $1.16$~m first split, $1.17\pm 0.01$~m over two splits) while matching
+it in mean distance on Bennu ($0.51$ vs.\ $0.55$~m; Table~\ref{tab:phase}).
+Comparing the three 20~km Ryugu campaigns tests multi-epoch consistency directly: \pcgs\ achieves its lowest mean error
+at moderate phase ($0.62$~m at $19^\circ$), rising modestly to $0.75$~m at $7^\circ$ (weak shading contrast) and
+$0.66$~m at $40^\circ$ (wide unlit crescent). Although acquired weeks to months apart under very different lighting, all
+three Ryugu reconstructions reproduce consistent global topography and boulder relief (Figs.~\ref{fig:ryuguphase}a,b,
+\ref{fig:detail_ryugu19}, and~\ref{fig:detail_ryugu40}), narrow zero-centred signed distance distributions
 (Fig.~\ref{fig:ryuguphase}c), and registered volumes agreeing within 0.10\% (Table~\ref{tab:volume}). By contrast,
-Asteroid-GS at $40^\circ$ exhibits widespread deviations of several metres ($1.25$~m mean, $1.86$~m RMSE).
+Asteroid-GS at $40^\circ$ exhibits widespread deviations of several metres ($1.25$~m mean, $1.86$~m RMSE) and COLMAP
+dense MVS degrades to $1.17$~m mean ($1.81$~m RMSE).
 
 The learned lunar-Lambert partition parameter $L$ varies systematically with solar phase angle, even though it is
 inferred as an effective global disc-function weight from linearly scaled or archived-DN imagery rather than a
@@ -725,19 +765,24 @@ Foreground residuals ($\text{render}-\text{image}$) with RMS values.}
 \end{figure*}
 
 High novel-view synthesis (NVS) fidelity does not imply accurate 3D geometry (Fig.~\ref{fig:nvs}; full metrics in
-Table~\ref{tab:images_full}). On Ryugu ($\alpha=19^\circ$), PGSR reproduces held-out test appearance most closely,
-\pcgs\ preserves boulder relief and diffuse shading without cast shadows (since test views render with $V_p=1$;
-Sect.~\ref{sec:render}), and Asteroid-GS blurs fine detail because its per-frame appearance codes are unavailable for
-unseen views (Fig.~\ref{fig:nvs}a,b). Across all test views, PGSR attains the highest PSNR among the surface baselines
-($39.3$~dB on Itokawa and $35.2$~dB on Ryugu vs.\ $36.5$ and $31.3$~dB for \pcgs), although \pcgs\ achieves the highest
-SSIM on Ryugu ($0.952$) and ranks second in LPIPS on Itokawa ($0.098$) and tied for second on Ryugu ($0.225$). The
-lower PSNR of \pcgs\ reflects both the deliberate removal of free view-dependent colour and the unshadowed test renders
-($V_p=1$), which leave positive residuals in shadowed terrain (Fig.~\ref{fig:nvs}d) and thus make the reported test
-PSNR a conservative lower bound on shadowed rendering fidelity. More decisively, high image
-fidelity readily coexists with severe geometric error: on Itokawa, GOF attains $38.0$~dB PSNR with a $2.40$~m mean
-distance, and volumetric Mip-Splatting reaches $42.6$~dB despite a $2.48$~m mean distance and $73.26$~m Chamfer
-distance (Tables~\ref{tab:shape_full} and~\ref{tab:images_full}), confirming that NVS scores cannot serve as proxies
-for shape accuracy.
+Table~\ref{tab:images_full}; COLMAP dense MVS produces geometry only and does not synthesise novel views). On Ryugu
+($\alpha=19^\circ$), PGSR reproduces held-out test appearance closely in Fig.~\ref{fig:nvs}a,b, \pcgs\ preserves
+boulder relief and diffuse shading without cast shadows (since test views render with $V_p=1$; Sect.~\ref{sec:render}),
+and Asteroid-GS blurs fine detail because its per-frame appearance codes are unavailable for unseen views. Across all
+test views, RaDe-GS attains the highest PSNR among the surface-oriented Gaussian-splatting baselines ($40.0$~dB on
+Itokawa and $35.8$~dB on Ryugu, ahead of PGSR at $39.3$ and $35.2$~dB and \pcgs\ at $36.5$ and $31.3$~dB), although
+\pcgs\ achieves the highest SSIM on Ryugu ($0.952$), ranks second in LPIPS on Itokawa ($0.098$, behind RaDe-GS and PGSR
+tied at $0.096$) and tied for second on Ryugu ($0.225$), and leads all Gaussian-splatting methods in test PSNR on Bennu
+($22.7$~dB vs.\ $20.7$~dB for RaDe-GS and $20.3$~dB for PGSR).
+The lower PSNR of \pcgs\ on Itokawa and Ryugu reflects both the deliberate removal of free view-dependent colour and
+the unshadowed test renders ($V_p=1$), which leave positive residuals in shadowed terrain (Fig.~\ref{fig:nvs}d) and thus
+make the reported test PSNR a conservative lower bound on shadowed rendering fidelity. Most decisively, high image
+fidelity readily coexists with severe geometric collapse: on Ryugu ($19^\circ$), RaDe-GS reaches the single highest
+test PSNR ($35.8$~dB, SSIM $0.950$) despite failing geometrically at $3.12\pm 0.85$~m mean distance, $3.43\pm 0.86$~m
+Chamfer distance, and F@1~m of $0.249$; similarly, on Itokawa, GOF attains $38.0$~dB PSNR with a $2.40$~m mean distance
+and volumetric Mip-Splatting reaches $42.6$~dB despite a $2.48$~m mean distance and $73.26$~m Chamfer distance
+(Tables~\ref{tab:shape_full} and~\ref{tab:images_full}), proving that NVS scores cannot serve as proxies for shape
+accuracy.
 
 \subsection{Ablation study}
 \label{sec:ablation}
@@ -794,11 +839,11 @@ The night-side band governs convergence at high phase angles (Fig.~\ref{fig:nigh
 Itokawa), the band is only a few pixels wide and slightly relaxes terminator supervision, so omitting it marginally
 lowers the first-split mean ($0.60$ to $0.58$~m) and RMSE ($1.07$ to $0.92$~m). At high phase, by contrast, enabling
 the band lowers the mean distance from $0.71$ to $0.66$~m on Ryugu at $40^\circ$ (raising F@1~m from $0.709$ to
-$0.757$; Fig.~\ref{fig:night}c) and sevenfold on Bennu, from $4.18$ to $0.59$~m (without the band, \pcgs\ falls behind
-PGSR at $4.06$~m and Asteroid-GS$^\dagger$ at $2.85$~m; Table~\ref{tab:phase}). Without terminator protection on Bennu,
-the silhouette loss treats unlit terrain inside the OLA limb as empty space, carving dark hemispheres and bulging lit
-regions outwards so that 16\% of vertices lie $>6$~m from the reference versus 1\% with the band
-(Fig.~\ref{fig:night}a,b,d).
+$0.757$; Fig.~\ref{fig:night}c) and roughly eightfold on Bennu, from $4.18$ to $0.51$~m
+(without the band, \pcgs\ falls behind PGSR at $4.06$~m and Asteroid-GS$^\dagger$ at $2.85$~m; Table~\ref{tab:phase}).
+Without terminator protection on Bennu, the silhouette loss treats unlit terrain inside the OLA limb as empty space,
+carving dark hemispheres and bulging lit regions outwards so that 16\% of vertices lie $>6$~m from the reference versus
+$0.2\%$ with the band (Fig.~\ref{fig:night}a,b,d).
 
 \subsubsection{Phase switch and mesh extraction}
 \label{sec:rule}
@@ -842,12 +887,13 @@ $0.66$~m on Ryugu).
 
 Across all five datasets, \pcgs\ achieves mean surface errors at or below a single image pixel: $0.59$~m on Itokawa
 ($0.78$~pixels at $0.76$~m per pixel), $0.62$--$0.75$~m across the three Ryugu campaigns ($0.28$--$0.34$~pixels at
-$2.15$--$2.36$~m per pixel, with $0.29$~pixels at $19^\circ$), and $0.62$~m on Bennu ($0.24$--$1.0$~pixels across
-$0.62$--$2.60$~m per pixel). Multi-view triangulation and multi-azimuth photometric shading constrain surface elevation below the ground sample
+$2.15$--$2.36$~m per pixel, with $0.29$~pixels at $19^\circ$), and $0.50$~m on Bennu ($0.19$--$0.81$~pixels across
+$0.62$--$2.60$~m per pixel).
+Multi-view triangulation and multi-azimuth photometric shading constrain surface elevation below the ground sample
 distance, whereas the resolved lateral scale remains limited to roughly 2--3~pixels \citep{Palmer2022}. This lateral
 limit smooths steep metre-scale boulders resolved in the $0.88$~m OLA reference (Fig.~\ref{fig:recon}j), explaining why
-every optical reconstruction of Bennu incurs ${\sim}30^\circ$ facet-level normal scatter relative to OLA despite
-sub-metre positional accuracy. On Itokawa, the $0.59$~m mean error is comparable to the $0.60$~m mean facet spacing of
+every optical reconstruction of Bennu -- including both COLMAP dense MVS ($29.1^\circ$) and \pcgs\ ($31.6^\circ$) --
+incurs ${\sim}30^\circ$ facet-level normal scatter relative to OLA despite sub-metre positional accuracy. On Itokawa, the $0.59$~m mean error is comparable to the $0.60$~m mean facet spacing of
 the \citet{Gaskell2008} SPC reference model.
 
 \subsection{Comparison with published models}
@@ -892,13 +938,17 @@ completely held out from tuning and was evaluated on a single split (hence no sp
 where \pcgs\ records its largest mean error ($0.75$~m) and trails PGSR slightly in F@1~m ($0.712$ vs.\ $0.730$) while
 retaining lower mean distance and RMSE than both PGSR ($0.84$~m) and Asteroid-GS ($1.45$~m; Table~\ref{tab:phase}).
 Third, without external registration during early operations, nominal SPICE-scale volume errors range from $-3.35\%$ on
-Itokawa to $+1.00\%$ on Ryugu at $40^\circ$ (Table~\ref{tab:volume}), propagating into preliminary bulk-density
+Itokawa to $+1.10\%$ on Bennu (Table~\ref{tab:volume}), propagating into preliminary bulk-density
 estimates; unviewed polar caps and faired concavities must be flagged as unmeasured (higher-latitude viewing remains
-necessary to map the poles accurately), and relaxing the silhouette loss inside the night-side band permits slight
-outward drift along poorly lit meridians ($1.4\%$ of Bennu vertices with $d > +3$~m; Fig.~\ref{fig:maps}g). Finally,
-the competing baselines were run as released without added silhouette masking or pixel-centre alignment, and classical
-dense MVS \citep{Furukawa2010,Schonberger2016MVS} and multi-hour neural implicit methods were not re-benchmarked on the
-same 50-frame inputs.
+necessary to map the poles accurately), and although detaching the Sun-view occluder depth and enforcing
+sunlit-consistent depth consensus suppress grazing-shadow outward spikes on Bennu, relaxing the silhouette loss inside
+the night-side band still requires complementary rotational coverage to constrain dark-limb terrain. Finally, the
+competing Gaussian-splatting baselines were run as released without added silhouette masking or pixel-centre alignment,
+COLMAP dense MVS was not evaluated on Ryugu at $7^\circ$, and multi-hour neural implicit methods
+\citep{ChenH2024,ChenS2024,ChenH2025} were not re-benchmarked on the same 50-frame inputs. While COLMAP dense MVS
+matches \pcgs\ in mean error on Bennu, it trails \pcgs\ by 31\%--45\% on Itokawa and Ryugu ($19^\circ$ and $40^\circ$),
+smooths fine Bennu boulder surface area more heavily ($-16.4\%$ vs.\ $-12.3\%$),
+does not guarantee watertight closure, and provides no photometric appearance model.
 
 Methodological simplifications point directly to future improvements and operational deployment. Equation~\eqref{eq:ll}
 uses a single campaign scalar $L$ without an explicit solar phase function or per-frame exposure terms, TV
@@ -924,22 +974,28 @@ We have presented \pcgs, a photometrically constrained two-dimensional Gaussian 
 watertight global asteroid shape models from roughly 40--50 full-rotation spacecraft images. By assigning each planar
 surfel a view-independent relative scalar albedo shaded with the lunar-Lambert disc function under SPICE solar
 directions, protecting the unlit limb with a scaled night-side band, switching between an albedo TV prior
-($\alpha<15^\circ$) and differentiable cast shadows ($\alpha\geq 15^\circ$), and fusing multi-view consistent depths,
+($\alpha<15^\circ$) and detached Sun-view cast shadows ($\alpha\geq 15^\circ$), and fusing multi-view consistent depths,
 \pcgs\ turns solar illumination into a direct geometric constraint across wide phase angles.
 
 Across five early-rendezvous hovering and survey campaigns of Itokawa, Ryugu, and Bennu ($\alpha=7^\circ$--$60^\circ$)
 with SPICE-initialised poses, \pcgs\ achieves sub-metre mean vertex-to-surface distances ($0.59\pm 0.02$~m on Itokawa,
-$0.62\pm 0.00$~m on Ryugu at $19^\circ$, and $0.62\pm 0.06$~m against Bennu's OLA laser-altimeter model), outperforming
-the strongest competing baseline by 37\% on Itokawa, 15\% on Ryugu, and more than sixfold on Bennu (where all
-evaluated baselines exceed $3.7$~m). Enclosed volumes agree with the mission references within $0.32\%$ after shared
-registration and within $3.4\%$ at nominal SPICE trajectory scale, while independent Ryugu reconstructions at
-$7^\circ$, $19^\circ$, and $40^\circ$ agree within $0.10\%$ in registered volume and recover a monotonic decrease in
-$L$ ($0.78\to 0.37$) consistent with empirical lunar-Lambert limb darkening.
+$0.62\pm 0.00$~m on Ryugu at $19^\circ$, and $0.50\pm 0.01$~m against Bennu's OLA laser-altimeter model).
+It outperforms all six competing baselines on Itokawa (including RaDe-GS at $0.62$~m and COLMAP dense MVS at $0.85$~m)
+and Ryugu (15\% below PGSR, 45\% below COLMAP dense MVS, and fivefold below RaDe-GS at $3.12$~m). On Bennu, \pcgs\
+matches COLMAP dense MVS ($0.53\pm 0.01$~m) in mean distance while better preserving boulder-scale surface area
+($-12.3\%$ vs.\ $-16.4\%$), guaranteeing watertight closure, and providing joint novel-view synthesis, whereas every
+competing Gaussian-splatting baseline exceeds $1.2$~m mean and $3.7$~m Chamfer distance.
+Enclosed volumes agree with the mission references within $0.38\%$ after shared registration
+and within $3.4\%$ at nominal SPICE trajectory scale ($+1.1\%$ on Ryugu and Bennu), while independent Ryugu reconstructions at $7^\circ$, $19^\circ$,
+and $40^\circ$ agree within $0.10\%$ in registered volume and recover a monotonic decrease in $L$ ($0.78\to 0.37$)
+consistent with empirical lunar-Lambert limb darkening.
 
 Controlled leave-one-out ablations isolate each component: replacing physical shading with unconstrained spherical
-harmonics degrades first-split mean accuracy by 30\% on Itokawa, 6\% on Ryugu ($19^\circ$), and from $0.59$ to
-$4.72$~m on Bennu while inflating test PSNR by more than 4~dB on Itokawa and Ryugu, confirming that free colours
-overfit appearance at the expense of geometry. At high phase angles on Bennu, omitting the night-side band ($4.18$~m)
+harmonics degrades first-split mean accuracy by 30\% on Itokawa, 6\% on Ryugu ($19^\circ$), and from $0.51$ to
+$4.72$~m on Bennu
+while inflating test PSNR by more than 4~dB on Itokawa and Ryugu, confirming -- alongside RaDe-GS attaining top test
+PSNR ($35.8$~dB) despite geometric collapse ($3.12$~m mean) on Ryugu -- that free view-dependent colours overfit
+appearance at the expense of geometry. At high phase angles on Bennu, omitting the night-side band ($4.18$~m)
 or cast shadows ($2.44$~m) likewise causes severe degradation, and with the night-side band active the phase switch
 improves accuracy on four of the five campaigns.
 
@@ -1006,6 +1062,36 @@ within 1~m of the reference.}
 
 \newpage
 \input{tables/priors}
+
+\FloatBarrier
+\section{Local boulder-scale comparisons on Ryugu}
+\label{app:details}
+
+Figures~\ref{fig:detail_ryugu19} and~\ref{fig:detail_ryugu40} provide local boulder- and crater-scale qualitative
+comparisons on held-out Hayabusa2 ONC-T test views of Ryugu at moderate ($\alpha=18.5^\circ$) and high
+($\alpha=39.9^\circ$) solar phase angles. Across three representative surface regions in each epoch, the \pcgs\ shape
+model is compared directly against the mission SfM-MVS reference shape \citep{Watanabe2019}, the real spacecraft image,
+and lunar-Lambert synthetic renders generated from both shapes under identical viewing and illumination geometries.
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{\figfile{figS4_detail_ryugu19}}
+\caption{Local boulder-scale comparisons on Ryugu at moderate solar phase angle ($\alpha=18.5^\circ$) for held-out
+Hayabusa2 ONC-T test image \texttt{hyb2\_onc\_20180710\_113340\_tvf\_l2c} (2018 July 10, 11:33 UTC; ground pixel scale
+$2.11$--$2.12$~m~px$^{-1}$). Regions 1--3 (50~m scale bars) compare the \pcgs\ shape model, the mission SfM-MVS
+reference shape, the real ONC-T image, and lunar-Lambert simulated renders produced from both shape models.}
+\label{fig:detail_ryugu19}
+\end{figure*}
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{\figfile{fig6_detail_ryugu40}}
+\caption{Local boulder-scale comparisons on Ryugu at high solar phase angle ($\alpha=39.9^\circ$) for held-out
+Hayabusa2 ONC-T test image \texttt{hyb2\_onc\_20180831\_070008\_tvf\_l2c} (2018 August 31, 07:00 UTC; ground pixel scale
+$2.29$--$2.30$~m~px$^{-1}$). Regions 1--3 (50~m scale bars) compare the \pcgs\ shape model, the mission SfM-MVS
+reference shape, the real ONC-T image, and lunar-Lambert simulated renders produced from both shape models.}
+\label{fig:detail_ryugu40}
+\end{figure*}
 
 \end{appendix}
 
