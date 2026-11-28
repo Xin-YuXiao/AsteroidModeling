@@ -3,7 +3,7 @@
 [tool.ruff]
 line-length = 120
 target-version = "py310"
-# upstream 2DGS / 3DGS code is kept as released (NOTICE.md)
+# upstream 2DGS / 3DGS code is kept as released (licenses/NOTICE.md)
 extend-exclude = ["arguments", "gaussian_renderer", "scene", "utils", "submodules", "train.py", "render.py"]
 
 [tool.ruff.lint]
