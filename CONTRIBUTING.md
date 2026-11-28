@@ -24,6 +24,8 @@ CUDA 11.8) as documented in the [README](README.md#installation).
 
 ## 2. Running Checks Before Opening a Pull Request
 
+For changes to the README, technical reference or project page, run `python docs/check_docs.py` (Python 3.10+, no additional dependencies).
+
 Every PR touching code runs the CPU verification suite in CI. Run the same four checks locally:
 
 ```bash
