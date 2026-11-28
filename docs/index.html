@@ -10,6 +10,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
   <title>PCGS: Photometrically Constrained Gaussian Splatting</title>
   <meta name="description" content="Submitted to Astronomy &amp; Astrophysics. PCGS reconstructs watertight, sub-metre global asteroid shape models (0.50–0.75 m across 7°–60° phase; ≤0.38% registered volume error) from ~50 spacecraft images in ~30 min on one GPU.">
   <meta name="author" content="Xin-Yu Xiao, Fei He, Wei Lin">
@@ -35,15 +36,30 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1.9.4/css/academicons.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c0392b'/%3E%3Cpath d='M14 38c6-14 22-22 36-18-4 4-6 10-4 16-10-4-22-2-32 2z' fill='%23fff' opacity='.9'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="static/images/pcgs-mark.svg">
 </head>
 <body>
-
-<section class="hero">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Project navigation">
+    <a class="site-brand" href="#main-content"><img src="static/images/pcgs-mark.svg" width="36" height="36" alt=""><span>PCGS</span></a>
+    <div class="site-links">
+      <a href="#reconstructions">Reconstructions</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#data">Reproduce</a>
+      <a href="#BibTeX">Cite</a>
+    </div>
+    <a class="nav-code" href="https://github.com/Xin-YuXiao/AsteroidModeling">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main-content">
+<section class="hero project-hero">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
+          <p class="project-kicker">Planetary science · 3D reconstruction</p>
           <h1 class="title is-2 publication-title">
             <span class="pcgs-name">PCGS</span>: Photometrically Constrained Gaussian Splatting<br>
             for Sparse-View Asteroid Shape Reconstruction
@@ -64,13 +80,8 @@
           <div class="column has-text-centered">
             <div class="publication-links">
               <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" disabled aria-disabled="true" title="Coming soon">
-                  <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" disabled aria-disabled="true" title="Coming soon">
-                  <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
+                <a href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/paper/manuscript.tex" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-alt" aria-hidden="true"></i></span><span>Manuscript source</span>
                 </a>
               </span>
               <span class="link-block">
@@ -104,7 +115,7 @@
             </div>
           </div>
           <div class="publication-venue-line">
-            <b>Submitted to <i>Astronomy &amp; Astrophysics</i></b>
+            <b>Submitted to <i>Astronomy &amp; Astrophysics</i></b><span class="publication-note">Preprint and archival DOI not yet listed in the repository.</span>
           </div>
         </div>
       </div>
@@ -115,7 +126,7 @@
 <section class="hero teaser">
   <div class="container is-max-desktop has-text-justified is-size-5">
     <div class="hero-body">
-      <img class="teaser-img" src="static/images/teaser.jpg" alt="Held-out spacecraft images of Itokawa, Ryugu and Bennu next to the reference shape models and the reconstructions of PCGS, PGSR and Asteroid-GS, rendered from the held-out camera." width="100%">
+      <img fetchpriority="high" decoding="async" class="teaser-img" src="static/images/teaser.jpg" alt="Held-out spacecraft images of Itokawa, Ryugu and Bennu next to the reference shape models and the reconstructions of PCGS, PGSR and Asteroid-GS, rendered from the held-out camera." width="100%">
       <p class="teaser-text">
         <strong>PCGS builds the known Sun into Gaussian splatting.</strong> Each 2D surfel carries a view-independent
         scalar albedo shaded by a lunar-Lambert law under the SPICE solar direction of each spacecraft image, with
@@ -123,22 +134,21 @@
         sunlit-consistent depth-consensus meshing. From roughly 50 images, PCGS reconstructs watertight global shape
         models with three-split mean errors of <strong>0.50&ndash;0.62&nbsp;m</strong> on Itokawa, Ryugu (19&deg;), and
         Bennu (and <strong>0.50&ndash;0.75&nbsp;m</strong> across all five campaigns spanning 7&deg;&ndash;60&deg;
-        phase) in about half an hour on a single GPU&mdash;outperforming every competing Gaussian-splatting baseline and
-        matching or surpassing classical COLMAP dense MVS.
+        phase) in about half an hour on a single GPU&mdash;achieving the lowest mean vertex error among the evaluated methods in the three main benchmarks.
       </p>
 
       <div class="metrics-ribbon" aria-label="Key benchmark highlights">
         <div class="metric-card">
           <div class="metric-value">0.50&ndash;0.75&nbsp;m</div>
-          <div class="metric-label">Sub-pixel mean error across all 5 campaigns, 7&deg;&ndash;60&deg; (0.50&ndash;0.62&nbsp;m on the 3 main benchmarks)</div>
+          <div class="metric-label">Mean vertex distance across all 5 campaigns, 7&deg;&ndash;60&deg; (0.50&ndash;0.62&nbsp;m on the 3 main benchmarks)</div>
         </div>
         <div class="metric-card">
           <div class="metric-value">&le;&nbsp;0.38%</div>
           <div class="metric-label">Registered enclosed volume error across all closed global models (&minus;3.4% to +1.1% nominal)</div>
         </div>
         <div class="metric-card">
-          <div class="metric-value">~30&nbsp;min</div>
-          <div class="metric-label">Training on 1 GPU from 40&ndash;50 spacecraft images (plus 4&ndash;10&nbsp;min watertight meshing)</div>
+          <div class="metric-value">27&nbsp;min</div>
+          <div class="metric-label">Median training on 1 NVIDIA A100 from 40&ndash;50 spacecraft images (plus 4&ndash;10&nbsp;min watertight meshing)</div>
         </div>
         <div class="metric-card">
           <div class="metric-value">6 baselines</div>
@@ -149,7 +159,30 @@
   </div>
 </section>
 
-<section class="section">
+<section class="hero is-light is-small" id="reconstructions">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h2 class="title is-3">Reconstructions</h2>
+      <p class="subtitle is-6 video-note">Split-0 watertight meshes turning about the spin axis: mission reference shape model (left) and PCGS (right).</p>
+      <div class="columns is-centered video-grid">
+        <div class="column">
+          <video controls muted loop playsinline preload="metadata" width="100%" aria-label="Itokawa reconstructed asteroid turntable"><source src="static/videos/itokawa.mp4" type="video/mp4"><a href="static/videos/itokawa.mp4">Download turntable video</a></video>
+          <p class="video-label">Itokawa &middot; Hayabusa AMICA, 10&deg;</p>
+        </div>
+        <div class="column">
+          <video controls muted loop playsinline preload="metadata" width="100%" aria-label="Ryugu reconstructed asteroid turntable"><source src="static/videos/ryugu.mp4" type="video/mp4"><a href="static/videos/ryugu.mp4">Download turntable video</a></video>
+          <p class="video-label">Ryugu &middot; Hayabusa2 ONC-T, 19&deg;</p>
+        </div>
+        <div class="column">
+          <video controls muted loop playsinline preload="metadata" width="100%" aria-label="Bennu reconstructed asteroid turntable"><source src="static/videos/bennu.mp4" type="video/mp4"><a href="static/videos/bennu.mp4">Download turntable video</a></video>
+          <p class="video-label">Bennu &middot; OSIRIS-REx MapCam, 26&ndash;60&deg;</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="abstract">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
@@ -192,13 +225,13 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="method">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column">
         <h2 class="title is-3">Method</h2>
         <div class="content has-text-justified">
-          <center><img class="figure-img" src="static/images/overview.jpg" alt="Overview of PCGS: the Ryugu cameras and Sun direction, the pipeline from spacecraft images to surfels, photometric rendering and a closed mesh, and a held-out image decomposed into rendered image, albedo, shading, normals and residual." width="100%"></center>
+          <center><img loading="lazy" decoding="async" class="figure-img" src="static/images/overview.jpg" alt="Overview of PCGS: the Ryugu cameras and Sun direction, the pipeline from spacecraft images to surfels, photometric rendering and a closed mesh, and a held-out image decomposed into rendered image, albedo, shading, normals and residual." width="100%"></center>
           <p>
             <b>Rendering under the known Sun.</b> The composited scalar albedo <i>A</i> is shaded by the lunar-Lambert
             function &Phi;(&mu;<sub>0</sub>,&nbsp;&mu;) of the rendered surfel normal and the SPICE Sun direction of each
@@ -231,30 +264,9 @@
   </div>
 </section>
 
-<section class="hero is-light is-small">
-  <div class="hero-body">
-    <div class="container is-max-desktop has-text-centered">
-      <h2 class="title is-3">Reconstructions</h2>
-      <p class="subtitle is-6 video-note">Split-0 watertight meshes turning about the spin axis: mission reference shape model (left) and PCGS (right).</p>
-      <div class="columns is-centered video-grid">
-        <div class="column">
-          <video autoplay muted loop playsinline width="100%"><source src="static/videos/itokawa.mp4" type="video/mp4"></video>
-          <p class="video-label">Itokawa &middot; Hayabusa AMICA, 10&deg;</p>
-        </div>
-        <div class="column">
-          <video autoplay muted loop playsinline width="100%"><source src="static/videos/ryugu.mp4" type="video/mp4"></video>
-          <p class="video-label">Ryugu &middot; Hayabusa2 ONC-T, 19&deg;</p>
-        </div>
-        <div class="column">
-          <video autoplay muted loop playsinline width="100%"><source src="static/videos/bennu.mp4" type="video/mp4"></video>
-          <p class="video-label">Bennu &middot; OSIRIS-REx MapCam, 26&ndash;60&deg;</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="section">
+
+<section class="section" id="results">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column">
@@ -494,7 +506,7 @@
             &minus;16.4&nbsp;&plusmn;&nbsp;0.3% deficit) and matches OLA enclosed volume within +0.37, +0.38, and
             +0.37% registered (+1.09, +1.10, and +1.08% at nominal SPICE scale).
           </p>
-          <center><img class="figure-img" src="static/images/numbers.jpg" alt="Horizontal broken-axis bar charts comparing mean distance, RMSE, F-score at 1 m, normal error, and held-out test PSNR for all eight methods across Itokawa, Ryugu, and Bennu." width="100%"></center>
+          <center><img loading="lazy" decoding="async" class="figure-img" src="static/images/numbers.jpg" alt="Horizontal broken-axis bar charts comparing mean distance, RMSE, F-score at 1 m, normal error, and held-out test PSNR for all eight methods across Itokawa, Ryugu, and Bennu." width="100%"></center>
           <p>
             <b>Every metric, every split.</b> Horizontal bars show three-split means with &plusmn;1&nbsp;SD error bars
             and open circles for individual splits; bars exceeding the panel scale are truncated with broken axes
@@ -502,7 +514,7 @@
             bars denote classical COLMAP dense MVS (purely geometric, <i>no NVS</i>). PCGS ranks first in mean distance
             on all three asteroids and outperforms every competing Gaussian-splatting baseline across all three bodies.
           </p>
-          <center><img class="figure-img" src="static/images/reconstruction.jpg" alt="Reconstructions of Itokawa, Ryugu and Bennu from a held-out camera, zoomed windows, distributions of the signed distance to the reference, and maps of the signed distance on the surface." width="100%"></center>
+          <center><img loading="lazy" decoding="async" class="figure-img" src="static/images/reconstruction.jpg" alt="Reconstructions of Itokawa, Ryugu and Bennu from a held-out camera, zoomed windows, distributions of the signed distance to the reference, and maps of the signed distance on the surface." width="100%"></center>
           <p>
             <b>Where the error lies.</b> Reconstructions seen from a held-out camera, a zoomed boulder window placed where
             the reference has the most relief, and the signed distance to the reference (split&nbsp;0). PCGS resolves
@@ -510,7 +522,7 @@
             only 0.7% of vertices at |<i>d</i>|&nbsp;&gt;&nbsp;3&nbsp;m); PGSR leaves large holes on Bennu and
             Asteroid-GS pulls extensive terrain inwards.
           </p>
-          <center><img class="figure-img" src="static/images/maps.jpg" alt="Completeness distance on the whole surface of Itokawa, Ryugu and Bennu for PCGS, PGSR and Asteroid-GS, in Mollweide projections." width="100%"></center>
+          <center><img loading="lazy" decoding="async" class="figure-img" src="static/images/maps.jpg" alt="Completeness distance on the whole surface of Itokawa, Ryugu and Bennu for PCGS, PGSR and Asteroid-GS, in Mollweide projections." width="100%"></center>
           <p>
             <b>The whole surface.</b> Completeness distance from the reference surface to each reconstruction in
             Mollweide projection (split&nbsp;0). On Bennu, PGSR (5.74&nbsp;m) and Asteroid-GS<sup>&dagger;</sup>
@@ -523,13 +535,13 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="night-side">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column">
         <h2 class="title is-3">The Night Side</h2>
         <div class="content has-text-justified">
-          <center><img class="figure-img" src="static/images/night.jpg" alt="A Bennu image with the lit mask, the night-side band and the outline of the reference; PCGS without and with the band, and their errors." width="100%"></center>
+          <center><img loading="lazy" decoding="async" class="figure-img" src="static/images/night.jpg" alt="A Bennu image with the lit mask, the night-side band and the outline of the reference; PCGS without and with the band, and their errors." width="100%"></center>
           <p>
             At high phase angle a large part of the body lies beyond the terminator and is dark in every image, so an
             intensity mask no longer outlines the body (yellow: sunlit mask; dashed white: OLA laser-altimeter limb). A
@@ -544,13 +556,13 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="illumination">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column">
         <h2 class="title is-3">One Body, Three Illumination Geometries</h2>
         <div class="content has-text-justified">
-          <center><img class="figure-img" src="static/images/ryugu_phase.jpg" alt="Ryugu reconstructed by PCGS from campaigns at 7, 19 and 40 degrees phase, and by Asteroid-GS at 40 degrees, from the same camera, with zoomed windows and error maps." width="100%"></center>
+          <center><img loading="lazy" decoding="async" class="figure-img" src="static/images/ryugu_phase.jpg" alt="Ryugu reconstructed by PCGS from campaigns at 7, 19 and 40 degrees phase, and by Asteroid-GS at 40 degrees, from the same camera, with zoomed windows and error maps." width="100%"></center>
           <p>
             Ryugu reconstructed independently from three 20&nbsp;km Box-A campaigns acquired weeks to months apart at
             phase angles of 7&deg;, 19&deg;, and 40&deg;, seen from the same camera. The three PCGS models agree closely
@@ -563,14 +575,14 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="boulder-detail">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column">
         <h2 class="title is-3">Local Boulder-Scale Comparisons on Ryugu (19&deg; &amp; 40&deg;)</h2>
         <div class="content has-text-justified">
           <div class="detail-figure-block">
-            <center><img class="figure-img" src="static/images/detail_ryugu19.jpg" alt="Local boulder-scale comparison on Ryugu at 18.5 degrees phase angle comparing PCGS shape, mission SfM-MVS reference shape, real ONC-T image, and lunar-Lambert simulated renders across three regions." width="100%"></center>
+            <center><img loading="lazy" decoding="async" class="figure-img" src="static/images/detail_ryugu19.jpg" alt="Local boulder-scale comparison on Ryugu at 18.5 degrees phase angle comparing PCGS shape, mission SfM-MVS reference shape, real ONC-T image, and lunar-Lambert simulated renders across three regions." width="100%"></center>
             <p>
               <b>Moderate phase (&alpha;&nbsp;=&nbsp;18.5&deg;, 2.11&ndash;2.12&nbsp;m/px).</b> Local boulder-scale
               comparison on Ryugu (split&nbsp;0) against held-out Hayabusa2 ONC-T image
@@ -580,7 +592,7 @@
             </p>
           </div>
           <div class="detail-figure-block">
-            <center><img class="figure-img" src="static/images/detail_ryugu40.jpg" alt="Local boulder-scale comparison on Ryugu at 39.9 degrees phase angle comparing PCGS shape, mission SfM-MVS reference shape, real ONC-T image, and lunar-Lambert simulated renders across three regions." width="100%"></center>
+            <center><img loading="lazy" decoding="async" class="figure-img" src="static/images/detail_ryugu40.jpg" alt="Local boulder-scale comparison on Ryugu at 39.9 degrees phase angle comparing PCGS shape, mission SfM-MVS reference shape, real ONC-T image, and lunar-Lambert simulated renders across three regions." width="100%"></center>
             <p>
               <b>High phase (&alpha;&nbsp;=&nbsp;39.9&deg;, 2.29&ndash;2.30&nbsp;m/px).</b> Local boulder-scale
               comparison on Ryugu (split&nbsp;0) against held-out ONC-T image
@@ -595,13 +607,13 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="phase-sweep">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column">
         <h2 class="title is-3">From 7&deg; to 60&deg; Phase Angle</h2>
         <div class="content has-text-justified">
-          <center><img class="figure-img" src="static/images/priors.jpg" alt="One held-out image per campaign ordered by phase angle, the effect of the phase-dependent prior on every campaign and split, and signed-distance maps without and with the prior." width="100%"></center>
+          <center><img loading="lazy" decoding="async" class="figure-img" src="static/images/priors.jpg" alt="One held-out image per campaign ordered by phase angle, the effect of the phase-dependent prior on every campaign and split, and signed-distance maps without and with the prior." width="100%"></center>
           <p>
             Ryugu was imaged at 7&deg;, 19&deg;, and 40&deg; phase, showing the same body under three illumination
             geometries; Itokawa (10&deg;) and Bennu (26&ndash;60&deg;) extend the range. An albedo total-variation prior
@@ -613,7 +625,7 @@
           </p>
           <div class="columns is-vcentered">
             <div class="column is-half">
-              <img class="figure-img" src="static/images/lambert.jpg" alt="The learned lunar-Lambert partition parameter against the phase angle." width="100%">
+              <img loading="lazy" decoding="async" class="figure-img" src="static/images/lambert.jpg" alt="The learned lunar-Lambert partition parameter against the phase angle." width="100%">
             </div>
             <div class="column is-half">
               <p>
@@ -632,19 +644,19 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="image-fidelity">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column">
         <h2 class="title is-3">Image Fidelity Is Not Shape Accuracy</h2>
         <div class="content has-text-justified">
-          <center><img class="figure-img" src="static/images/heldout.jpg" alt="A held-out Ryugu image and the renders of PCGS, PGSR and Asteroid-GS, a zoomed window, the PSNR of every held-out image, and residual maps." width="100%"></center>
+          <center><img loading="lazy" decoding="async" class="figure-img" src="static/images/heldout.jpg" alt="A held-out Ryugu image and the renders of PCGS, PGSR and Asteroid-GS, a zoomed window, the PSNR of every held-out image, and residual maps." width="100%"></center>
           <p>
-            High novel-view synthesis fidelity does not imply accurate 3D geometry. Decisively, <b>RaDe-GS</b> attains
+            High novel-view synthesis fidelity does not imply accurate 3D geometry. <b>RaDe-GS</b> attains
             the highest held-out test PSNR among all surface baselines&mdash;<b>35.8&nbsp;dB</b> on Ryugu (19&deg;) and
             <b>40.0&nbsp;dB</b> on Itokawa&mdash;yet suffers severe geometric collapse on Ryugu with a
-            <b>3.12&nbsp;m</b> mean shape error and 3.43&nbsp;m Chamfer distance (five times larger than PCGS), providing
-            direct proof of photometric&ndash;geometric decoupling under unconstrained view-dependent colour. Likewise,
+            <b>3.12&nbsp;m</b> mean shape error and 3.43&nbsp;m Chamfer distance (five times larger than PCGS), illustrating
+            photometric&ndash;geometric decoupling under unconstrained view-dependent colour. Likewise,
             on Itokawa, GOF reaches 38.0&nbsp;dB with a 2.40&nbsp;m mean error and volumetric Mip-Splatting reaches
             42.6&nbsp;dB with a 2.48&nbsp;m mean / 73.26&nbsp;m Chamfer error. PCGS deliberately removes view-dependent
             colour freedom and omits cast shadows in held-out renders (<i>V</i>&nbsp;=&nbsp;1), trailing in PSNR while
@@ -686,9 +698,14 @@
               </tbody>
             </table>
           </div>
-<pre class="code-snippet"><code>git clone --recursive https://github.com/Xin-YuXiao/AsteroidModeling.git &amp;&amp; cd AsteroidModeling
-bash scripts/prepare_data.sh ryugu_19deg       # download, SPICE geometry, bundle adjustment, splits
-bash scripts/run_campaign.sh ryugu_19deg 0 0   # train, extract watertight mesh, evaluate (split 0, GPU 0)</code></pre>
+<p class="repro-links"><a href="https://github.com/Xin-YuXiao/AsteroidModeling#quick-start">Installation and Quick Start</a> · <a href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/benchmark/README.md">Benchmark protocol</a> · <a href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/docs/TECHNICAL_REFERENCE.md">Technical reference</a> · <a href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/supplementary/tables/table_S1_per_split_benchmark.csv">Per-split metrics (CSV)</a></p>
+          <p>After completing both environments in the installation guide, run one of the manuscript splits:</p>
+          <div class="code-toolbar"><span>One-campaign reproduction</span><button type="button" class="copy-btn" data-copy-target="quickstart-code" aria-label="Copy quick-start commands">Copy</button></div>
+          <pre class="code-snippet"><code id="quickstart-code">conda activate pcgs-data
+bash scripts/prepare_data.sh ryugu_19deg
+conda activate pcgs
+bash scripts/run_campaign.sh ryugu_19deg 0 0
+python scripts/summarize.py ryugu_19deg</code></pre>
         </div>
       </div>
     </div>
@@ -714,6 +731,7 @@ bash scripts/run_campaign.sh ryugu_19deg 0 0   # train, extract watertight mesh,
   </div>
 </section>
 
+</main>
 <footer class="footer">
   <div class="container">
     <div class="columns is-centered">
