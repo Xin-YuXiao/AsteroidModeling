@@ -2,7 +2,7 @@
 
 Run commands from the repository root after completing [installation](../README.md#installation). The reported runs use one NVIDIA A100. Dependencies are specified in [environment.yml](../environment.yml) and [data/requirements.txt](../data/requirements.txt).
 
-### Pinned Git Submodules
+## Dependencies
 | Submodule path | Upstream repository | Pinned commit |
 |---|---|---|
 | `submodules/diff-surfel-rasterization` | `https://github.com/hbb1/diff-surfel-rasterization.git` | `e0ed020` (`e0ed0207b3e0669960cfad70852200a4a5847f61`) |
@@ -28,7 +28,7 @@ Before running `prepare_data.sh bennu`, manually download:
 
 `scripts/prepare_data.sh bennu` verifies this file's presence and exits with an informative message if missing.
 
-### Preparing All Five Campaigns
+### Prepare all campaigns
 ```bash
 conda activate pcgs-data
 for c in itokawa ryugu_7deg ryugu_19deg ryugu_40deg bennu; do
@@ -78,7 +78,7 @@ Under `output/itokawa/pcgs_s0/`:
 
 ## Individual stages
 
-### Standalone Training
+### Standalone training
 
 [`scripts/run_campaign.sh`](../scripts/run_campaign.sh) sources campaign-specific settings from [`configs/`](../configs/). To run training directly:
 
@@ -95,7 +95,7 @@ python train.py -s "$S" -m output/itokawa/pcgs_s0 --eval \
 `OBJECT_EXTENT` (km) replaces the camera-ring radius that 2DGS uses to scale densification and position learning rates (spacecraft ranges are ~30&times; larger than the asteroid radius). `train.py` exits if PCGS options are passed without `OBJECT_EXTENT`, and defaults the PCGS-specific flags to `off`.
 
 <details>
-<summary>Full CLI Flag Reference (verified against <code>arguments/__init__.py</code> &amp; <code>configs/*.sh</code>)</summary>
+<summary>Training arguments</summary>
 
 <br>
 
@@ -117,7 +117,7 @@ python train.py -s "$S" -m output/itokawa/pcgs_s0 --eval \
 </details>
 
 <details>
-<summary>Running Variants &amp; Leave-One-Out Ablations (<code>DROP_FLAGS</code> / <code>EXTRA_FLAGS</code> / <code>TAG</code>)</summary>
+<summary>Ablations and custom runs</summary>
 
 <br>
 
@@ -137,7 +137,7 @@ DROP_FLAGS="--sun_shading --cast_shadows" EXTRA_FLAGS="--sh_degree 3 --lambda_al
 
 </details>
 
-### Mesh Extraction &amp; Decomposition
+### Mesh extraction and decomposition
 
 ```bash
 M=output/itokawa/pcgs_s0; S=datasets/itokawa/scene_split0   # with OBJECT_EXTENT exported as above
@@ -153,7 +153,7 @@ python extraction/offset_to_sfm.py "$S" "$M/mesh_mvpoisson_fair.ply" "$M/mesh_mv
 - **`mesh_mvpoisson_fairoff.ply`** is the extracted PCGS shape model.
 - [`pcgs/decompose.py`](../pcgs/decompose.py) exports observed image, rendered prediction, albedo, lunar-Lambert shading $\Phi$, normals, and opacity for diagnostic figures (Fig. 1).
 
-### Shared Evaluation Protocol
+### Evaluation
 
 For the PCGS mesh:
 

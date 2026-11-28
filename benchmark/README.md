@@ -78,7 +78,7 @@ MAX_GPUS=2 bash benchmark/usage_monitor.sh          # one line per interval, imm
 `gpu_queue.sh` waits for a card with less than 500 MiB in use and no load, pins the run to `CORES` at low priority,
 and stops it if its resident memory exceeds `MAX_GB` (32) or its GPU memory exceeds `MAX_VRAM_GB` (24).
 
-### Run tags of the paper
+### Experiment tags
 
 | Tag | In the paper |
 |---|---|
@@ -115,6 +115,6 @@ The table generator reads available evaluation JSON files. The following scripts
 | Fig. 10 &mdash; Effect of the phase switch without terminator masking | `fig5_priors` | `figures/nc_fig_steps.py` |
 | Fig. B.1 &mdash; Local boulder-scale comparisons on Ryugu (18.5&deg;) | `figS4_detail_ryugu19` | Appendix B multi-region composite (split-0 PCGS vs. SfM-MVS reference &amp; lunar-Lambert renders) |
 | Fig. B.2 &mdash; Local boulder-scale comparisons on Ryugu (39.9&deg;) | `fig6_detail_ryugu40` | Appendix B multi-region composite (split-0 PCGS vs. SfM-MVS reference &amp; lunar-Lambert renders) |
-| Project-page lunar-Lambert trend &amp; turntable videos | `lambert.jpg`, `*.mp4` | `figures/aa_figs.py lambert`, `figures/aa_turntable.py` |
+| Lunar-Lambert parameter | `lambert.jpg` | `figures/aa_figs.py lambert` |
 
 See [supplementary materials](../supplementary/README.md) for the reported metrics.
