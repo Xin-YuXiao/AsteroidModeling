@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use PCGS, please cite the accompanying manuscript."
+message: "If you use PCGS, please cite the accompanying arXiv preprint."
 title: "PCGS: Photometrically constrained Gaussian splatting for sparse-view asteroid shape reconstruction"
 type: software
 authors:
@@ -36,4 +36,9 @@ preferred-citation:
     - family-names: Lin
       given-names: Wei
   year: 2026
-  notes: "Manuscript"
+  journal: "arXiv"
+  url: "https://arxiv.org/abs/2611.39885"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.39885"
+  notes: "arXiv preprint"

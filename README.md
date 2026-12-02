@@ -12,7 +12,7 @@
   <a href="https://xin-yuxiao.github.io/AsteroidModeling/"><img src="https://img.shields.io/badge/Project_Page-Live_360°_Gallery-c2410c?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
   <a href="supplementary/README.md"><img src="https://img.shields.io/badge/Supplementary-5_Movies_%2B_3_CSVs-1b365d?style=for-the-badge&logo=youtube&logoColor=white" alt="Supplementary"></a>
   <a href="docs/REPRODUCIBILITY.md"><img src="https://img.shields.io/badge/Reproducibility-FAIR_Guide-0f766e?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Reproducibility"></a>
-  <a href="paper/manuscript.tex"><img src="https://img.shields.io/badge/A%26A-Submitted_2026-334155?style=for-the-badge&logo=latex&logoColor=white" alt="A&A Submitted"></a>
+  <a href="https://arxiv.org/abs/2611.39885"><img src="https://img.shields.io/badge/arXiv-2611.39885-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv:2611.39885"></a>
 </p>
 
 <p>
@@ -45,7 +45,8 @@
 
 ### News
 
-- **[2026-11]** Released the **interactive 360&deg; project page** ([xin-yuxiao.github.io/AsteroidModeling](https://xin-yuxiao.github.io/AsteroidModeling/)) and *A&amp;A* supplementary package ([`supplementary/`](supplementary/README.md): 5 turntable movies + 3 machine-readable CSV tables).
+- **[2026-11-29]** PCGS is available as an [arXiv preprint (arXiv:2611.39885)](https://arxiv.org/abs/2611.39885).
+- **[2026-11]** Released the **interactive 360&deg; project page** ([xin-yuxiao.github.io/AsteroidModeling](https://xin-yuxiao.github.io/AsteroidModeling/)) and supplementary package ([`supplementary/`](supplementary/README.md): 5 turntable movies + 3 machine-readable CSV tables).
 - **[2026-11]** Added detached (`stop-gradient`) Sun-view occluder depth and wide-phase sunlit depth consensus, achieving **`0.50 ± 0.01 m`** mean error against Bennu's OSIRIS-REx OLA laser-altimeter model (watertight on all splits).
 - **[2026-11]** Expanded the benchmark to **6 baselines** with full 3-split evaluations of **RaDe-GS** and **COLMAP Dense MVS**, plus local Ryugu boulder comparisons (Appendix B).
 
@@ -303,7 +304,7 @@ python -m pytest -q
 
 - **Full FAIR Reproducibility Guide:** [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)
 - **Six-Baseline Benchmark &amp; Figure Scripts:** [`benchmark/README.md`](benchmark/README.md)
-- **A&amp;A Supplementary Package (Movies S1&ndash;S5 &amp; CSVs S1&ndash;S3):** [`supplementary/README.md`](supplementary/README.md)
+- **Supplementary Package (Movies S1&ndash;S5 &amp; CSVs S1&ndash;S3):** [`supplementary/README.md`](supplementary/README.md)
 
 ---
 
@@ -327,9 +328,9 @@ AsteroidModeling/
 ├── licenses/          Upstream 2DGS/3DGS license & file-level provenance (NOTICE.md)
 ├── scripts/           prepare_data.sh, run_campaign.sh, reproduce_paper.sh, summarize.py
 ├── benchmark/         6-baseline wrappers, GPU queue, paper tables & publication figure scripts
-├── supplementary/     A&A online 360° movies (Movies S1–S5), CSV tables (Tables S1–S3) & MANIFEST.json
+├── supplementary/     Online 360° movies (Movies S1–S5), CSV tables (Tables S1–S3) & MANIFEST.json
 ├── docs/              Interactive GitHub Pages project site & FAIR Reproducibility Guide
-├── paper/             A&A LaTeX manuscript source (manuscript.tex, refs.bib, tables/, aa.cls)
+├── paper/             LaTeX manuscript source (manuscript.tex, refs.bib, tables/, aa.cls)
 ├── tests/             CPU unit test suite (pytest)
 └── train.py, render.py, arguments/, gaussian_renderer/, scene/, utils/, submodules/   (2DGS core)
 ```
@@ -341,13 +342,15 @@ AsteroidModeling/
 If you find PCGS or this benchmark useful, please cite our work (also via GitHub's **Cite this repository** button powered by [`CITATION.cff`](CITATION.cff)):
 
 ```bibtex
-@article{xiao2026pcgs,
-  title   = {{PCGS}: Photometrically constrained {G}aussian splatting for sparse-view
-             asteroid shape reconstruction},
-  author  = {Xiao, Xin-Yu and He, Fei and Lin, Wei},
-  journal = {Astronomy \& Astrophysics},
-  year    = {2026},
-  note    = {Submitted}
+@misc{xiao2026pcgs,
+  title         = {{PCGS}: Photometrically constrained {G}aussian splatting for sparse-view
+                   asteroid shape reconstruction},
+  author        = {Xiao, Xin-Yu and He, Fei and Lin, Wei},
+  year          = {2026},
+  eprint        = {2611.39885},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2611.39885}
 }
 ```
 
