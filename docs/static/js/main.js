@@ -148,4 +148,57 @@
       }
     });
   });
+
+  // Top bar: a rule once the page scrolls, the wordmark once the title has left the screen,
+  // and the link of the section being read marked as current.
+  var root = document.documentElement;
+  var title = document.querySelector(".title");
+  function onScroll() {
+    root.classList.toggle("is-scrolled", window.scrollY > 4);
+    if (title) root.classList.toggle("past-title", title.getBoundingClientRect().bottom < 0);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  if (tocLinks.length && "IntersectionObserver" in window) {
+    var visible = {};
+    var order = tocLinks.map(function (a) { return a.getAttribute("href").slice(1); });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+      var current = null;
+      for (var i = 0; i < order.length; i++) { if (visible[order[i]]) { current = order[i]; break; } }
+      tocLinks.forEach(function (a) {
+        if (a.getAttribute("href") === "#" + current) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    order.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) spy.observe(el);
+    });
+  }
+
+  // Lightbox for the paper figures. Without <dialog> support the links open the image instead.
+  var box = document.getElementById("lightbox");
+  if (box && typeof box.showModal === "function") {
+    var boxImg = box.querySelector("img");
+    var opener = null;
+    Array.prototype.forEach.call(document.querySelectorAll("a.zoom"), function (link) {
+      link.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        var img = link.querySelector("img");
+        opener = link;
+        boxImg.src = link.getAttribute("href");
+        boxImg.alt = img ? img.alt : "";
+        box.showModal();
+      });
+    });
+    box.addEventListener("click", function () { box.close(); });
+    box.addEventListener("close", function () {
+      boxImg.src = "data:,";
+      if (opener) opener.focus({ preventScroll: true });
+    });
+  }
 })();
