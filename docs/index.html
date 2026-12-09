@@ -25,7 +25,7 @@
   <meta name="twitter:image:alt" content="Held-out spacecraft images of Itokawa, Ryugu, and Bennu compared against mission references and reconstructions from PCGS, PGSR, and Asteroid-GS.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/css/index.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
@@ -46,16 +46,15 @@
         <ellipse cx="32" cy="32" rx="25" ry="8.5" fill="none" stroke="#e2e8f0" stroke-width="2.2" transform="rotate(-22 32 32)"/>
       </svg>
       <span>PCGS</span>
-      <span class="nav-badge">arXiv 2026</span>
     </a>
     <nav class="nav-links" aria-label="Section navigation">
-      <a href="#top" class="active">Overview</a>
-      <a href="#gallery">360&deg; Gallery</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#gallery">Reconstructions</a>
       <a href="#method">Method</a>
-      <a href="#results">Benchmarks</a>
-      <a href="#ablations">Insights</a>
-      <a href="#code">Quick Start</a>
-      <a href="#bibtex">BibTeX</a>
+      <a href="#results">Benchmark</a>
+      <a href="#ablations">Ablations</a>
+      <a href="#code">Code and data</a>
+      <a href="#bibtex">Citation</a>
     </nav>
     <a class="nav-cta" href="https://github.com/Xin-YuXiao/AsteroidModeling" target="_blank" rel="noopener noreferrer">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -68,12 +67,9 @@
 <section class="hero" id="top">
   <div class="container">
     <div class="hero-header">
-      <div class="venue-pill">
-        <span class="venue-dot"></span>
-        <span><a href="https://arxiv.org/abs/2611.39885" target="_blank" rel="noopener noreferrer">arXiv:2611.39885</a> &middot; 2026</span>
-      </div>
+      <p class="venue-pill">Preprint, <a href="https://arxiv.org/abs/2611.39885" target="_blank" rel="noopener noreferrer">arXiv:2611.39885</a>, 2026</p>
       <h1 class="hero-title">
-        <span class="brand-grad">PCGS</span>: Photometrically Constrained Gaussian Splatting for Sparse-View Asteroid Shape Reconstruction
+        PCGS: Photometrically Constrained Gaussian Splatting for Sparse-View Asteroid Shape Reconstruction
       </h1>
       <div class="hero-authors">
         <span>Xin-Yu Xiao<sup>1,2</sup></span>
@@ -89,16 +85,17 @@
       </div>
 
       <div class="hero-actions">
-        <a class="btn btn-accent" href="https://arxiv.org/abs/2611.39885" target="_blank" rel="noopener noreferrer">
-          <span>arXiv Paper</span>
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2611.39885" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+          <span>Paper</span>
         </a>
-        <a class="btn btn-primary" href="https://github.com/Xin-YuXiao/AsteroidModeling" target="_blank" rel="noopener noreferrer">
+        <a class="btn" href="https://github.com/Xin-YuXiao/AsteroidModeling" target="_blank" rel="noopener noreferrer">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           <span>Code</span>
         </a>
         <a class="btn" href="#gallery">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <span>360&deg; Gallery</span>
+          <span>Movies</span>
         </a>
         <a class="btn" href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/supplementary/README.md" target="_blank" rel="noopener noreferrer">
           <span>Supplementary</span>
@@ -110,75 +107,95 @@
           <span>BibTeX</span>
         </a>
       </div>
-      <div class="preprint-note">
-        Preprint available on <a href="https://arxiv.org/abs/2611.39885" target="_blank" rel="noopener noreferrer">arXiv</a> (arXiv:2611.39885). Source code, configurations and supplementary data are in the GitHub repository.
-      </div>
     </div>
+  </div>
 
-    <!-- Framed Teaser Card -->
-    <div class="teaser-card">
+  <!-- Teaser figure -->
+  <div class="teaser-band">
+    <div class="container">
       <div class="zoom-wrap">
         <img src="static/images/teaser.jpg"
              alt="Held-out spacecraft images of Itokawa (10°), Ryugu (19°), and Bennu (26–60°) next to mission reference models and reconstructions from PCGS, PGSR, and Asteroid-GS rendered from identical poses."
              data-caption="Held-out spacecraft images of Itokawa (Hayabusa AMICA, 10°), Ryugu (Hayabusa2 ONC-T, 19°), and Bennu (OSIRIS-REx MapCam, 26–60°) compared against mission references (SPC, SfM-MVS, OLA laser altimetry) and reconstructions from PCGS, PGSR, and Asteroid-GS.">
         <span class="zoom-hint">&#x2922; Click to zoom</span>
       </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="teaser-card">
       <p class="teaser-caption">
-        <strong>PCGS builds the known Sun directly into Gaussian splatting.</strong> Replacing unconstrained view-dependent spherical harmonics with a lunar-Lambert shaded scalar albedo, detached Sun-view cast shadows, a scaled terminator night-side band, and sunlit depth-consensus meshing, PCGS reconstructs watertight global shape models from <strong>40&ndash;50 early-rendezvous images</strong> in <strong>~30&nbsp;min on a single GPU</strong>&mdash;reaching <strong>0.50&ndash;0.62&nbsp;m</strong> mean error on Itokawa, Ryugu (19&deg;), and Bennu (and <strong>0.50&ndash;0.75&nbsp;m</strong> across all five campaigns spanning 7&deg;&ndash;60&deg; phase).
+        Held-out spacecraft images of Itokawa (Hayabusa AMICA, 10&deg;), Ryugu (Hayabusa2 ONC-T, 19&deg;) and Bennu (OSIRIS-REx MapCam, 26&ndash;60&deg;), the mission reference models (SPC, SfM-MVS, OLA), and reconstructions by PCGS, PGSR and Asteroid-GS rendered from the same poses. PCGS replaces view-dependent spherical harmonics with a lunar-Lambert shaded albedo under the known Sun and reconstructs watertight global shape models from 40&ndash;50 images in about 30&nbsp;min on one GPU.
       </p>
 
       <div class="kpi-grid" aria-label="Key quantitative highlights">
         <div class="kpi-card">
           <div class="kpi-val">0.50&ndash;0.75 m</div>
-          <div class="kpi-title">Mean Surface Error</div>
-          <div class="kpi-sub">Across all 5 campaigns (7&deg;&ndash;60&deg;), below the image pixel scale of 0.62&ndash;2.60 m; 0.50&ndash;0.62 m on the 3 three-split benchmarks</div>
+          <div class="kpi-title">Mean surface error</div>
+          <div class="kpi-sub">Five campaigns, 7&deg;&ndash;60&deg; phase; below the image pixel scale of 0.62&ndash;2.60 m</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">&le; 0.38%</div>
-          <div class="kpi-title">Closed Volume Error</div>
-          <div class="kpi-sub">Zero boundary edges on every split (&minus;3.4% to +1.1% at nominal SPICE scale)</div>
+          <div class="kpi-title">Registered volume error</div>
+          <div class="kpi-sub">Watertight on every split; &minus;3.4% to +1.1% at nominal SPICE scale</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">~30 min</div>
-          <div class="kpi-title">Single-GPU Turnaround</div>
-          <div class="kpi-sub">17&ndash;47 min training (median 27 min) + 4&ndash;10 min reference-free meshing</div>
+          <div class="kpi-title">Runtime on one A100</div>
+          <div class="kpi-sub">17&ndash;47 min training and 4&ndash;10 min meshing</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val">6 Baselines</div>
-          <div class="kpi-title">Full Multi-Mission Suite</div>
-          <div class="kpi-sub">Lowest mean error on all 3 bodies; COLMAP MVS leads Bennu RMSE, Chamfer and F@1m</div>
+          <div class="kpi-val">6</div>
+          <div class="kpi-title">Baselines compared</div>
+          <div class="kpi-sub">Lowest mean error on all three bodies; COLMAP MVS leads Bennu RMSE, Chamfer and F@1m</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Dark Observatory 360° Turntable Cinema -->
-<section class="cinema-section" id="gallery">
+<!-- Abstract -->
+<section class="section" id="abstract">
   <div class="container">
-    <div class="section-header centered">
-      <div class="section-eyebrow">Interactive 360&deg; Observatory</div>
-      <h2 class="section-title">Watertight Reconstructions Across Three Asteroids</h2>
+    <div class="section-header">
+      <h2 class="section-title">Abstract</h2>
+    </div>
+    <div class="abstract-box">
+      <p>
+        Global asteroid shape models are needed within days of spacecraft arrival (e.g., ESA's Hera) from only a few dozen images. In PCGS, planar 2D Gaussian surfels carry a view-independent scalar albedo shaded by a learned lunar-Lambert law under each image's SPICE solar vector, paired with a scaled night-side terminator band, a 15&deg; albedo-TV / detached cast-shadow phase switch, and sunlit-consistent depth-consensus meshing.
+      </p>
+      <p>
+        Benchmarked against six baselines (2DGS, GOF, RaDe-GS, PGSR, Asteroid-GS, and COLMAP dense MVS) across five campaigns of Itokawa, Ryugu, and Bennu (&alpha;&nbsp;=&nbsp;7&deg;&ndash;60&deg;), PCGS achieves 0.59&nbsp;m mean error on Itokawa, 0.62&nbsp;m on Ryugu (19&deg;), and 0.50&nbsp;m against Bennu's OLA laser-altimeter reference (matching COLMAP MVS at 0.53&nbsp;m while better preserving boulder surface area, &minus;12.3% vs. &minus;16.4%, with watertight closure on every split, and synthesising novel views, whereas all competing Gaussian-splatting baselines exceed 1.2&nbsp;m mean and 3.7&nbsp;m Chamfer).
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 360° turntable movies -->
+<section class="section section-subtle cinema-section" id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Reconstructions</h2>
       <p class="section-lead">
-        Inspect all five studio-rendered 360&deg; turntable movies accompanying the PCGS preprint&mdash;from opposition (7&deg;) to high-phase laser-altimeter validation on Bennu (26&deg;&ndash;60&deg;).
+        Turntable renderings of the reconstructed shape models next to the mission references, with signed distance to the reference (Movies S1&ndash;S5). The campaigns span solar phase angles from 7&deg; to 60&deg;.
       </p>
     </div>
 
     <div class="cinema-tabs" role="tablist" aria-label="Select 360 degree turntable movie">
       <button type="button" class="cinema-tab active" role="tab" aria-selected="true" data-movie="s1">
-        <span>Itokawa</span><span class="tab-tag">10&deg; · SPC</span>
+        <span>Itokawa</span><span class="tab-tag">10&deg;, SPC</span>
       </button>
       <button type="button" class="cinema-tab" role="tab" aria-selected="false" data-movie="s2">
-        <span>Ryugu</span><span class="tab-tag">19&deg; · SfM-MVS</span>
+        <span>Ryugu</span><span class="tab-tag">19&deg;, SfM-MVS</span>
       </button>
       <button type="button" class="cinema-tab" role="tab" aria-selected="false" data-movie="s3">
-        <span>Bennu</span><span class="tab-tag">26&ndash;60&deg; · OLA</span>
+        <span>Bennu</span><span class="tab-tag">26&ndash;60&deg;, OLA</span>
       </button>
       <button type="button" class="cinema-tab" role="tab" aria-selected="false" data-movie="s4">
-        <span>Bennu Baselines</span><span class="tab-tag">4-Method</span>
+        <span>Bennu baselines</span><span class="tab-tag">4 methods</span>
       </button>
       <button type="button" class="cinema-tab" role="tab" aria-selected="false" data-movie="s5">
-        <span>Ryugu Multi-Phase</span><span class="tab-tag">7&deg; / 19&deg; / 40&deg;</span>
+        <span>Ryugu, three phases</span><span class="tab-tag">7&deg; / 19&deg; / 40&deg;</span>
       </button>
     </div>
 
@@ -214,46 +231,34 @@
 <section class="section" id="method">
   <div class="container">
     <div class="section-header">
-      <div class="section-eyebrow">Methodology</div>
-      <h2 class="section-title">Physics-Informed Surfel Reconstruction</h2>
+      <h2 class="section-title">Method</h2>
       <p class="section-lead">
-        Classical SPG and SPC require hundreds to thousands of images and months of analyst work; unconstrained neural splatting absorbs topographic shading into view-dependent colour. PCGS bridges the gap using known SPICE solar geometry.
+        Stereophotoclinometry needs hundreds to thousands of images and extensive analyst work, and Gaussian splatting with view-dependent colour absorbs topographic shading into appearance. PCGS constrains 2D Gaussian surfels with the known SPICE solar geometry.
       </p>
     </div>
 
-    <div class="abstract-box">
-      <p>
-        <strong>Executive Abstract.</strong> Global asteroid shape models are needed within days of spacecraft arrival (e.g., ESA's Hera) from only a few dozen images. In <strong>PCGS</strong>, planar 2D Gaussian surfels carry a view-independent scalar albedo shaded by a learned lunar-Lambert law under each image's SPICE solar vector, paired with a scaled night-side terminator band, a 15&deg; albedo-TV / detached cast-shadow phase switch, and sunlit-consistent depth-consensus meshing.
-      </p>
-      <p>
-        Benchmarked against <strong>six baselines</strong> (2DGS, GOF, RaDe-GS, PGSR, Asteroid-GS, and COLMAP dense MVS) across five campaigns of Itokawa, Ryugu, and Bennu (&alpha;&nbsp;=&nbsp;7&deg;&ndash;60&deg;), PCGS achieves <strong>0.59&nbsp;m</strong> mean error on Itokawa, <strong>0.62&nbsp;m</strong> on Ryugu (19&deg;), and <strong>0.50&nbsp;m</strong> against Bennu's OLA laser-altimeter reference (matching COLMAP MVS at 0.53&nbsp;m while better preserving boulder surface area, &minus;12.3% vs. &minus;16.4%, with watertight closure on every split, and synthesising novel views, whereas all competing Gaussian-splatting baselines exceed 1.2&nbsp;m mean and 3.7&nbsp;m Chamfer).
-      </p>
-    </div>
 
     <div class="pillars-grid">
       <article class="pillar-card">
-        <span class="pillar-num">01 · PHOTOMETRY</span>
-        <h3>Lunar-Lambert Shading &amp; Detached Cast Shadows</h3>
+        <h3>Lunar-Lambert shading and detached cast shadows</h3>
         <p>
-          Removing spherical harmonics forces multi-azimuth brightness changes to constrain surfel normals directly. At &alpha;&nbsp;&ge;&nbsp;15&deg;, soft cast shadows from a 1024&sup2; virtual Sun camera use a <strong>stop-gradient on occluder depth</strong> to prevent grazing extrusion spikes.
+          Removing spherical harmonics forces multi-azimuth brightness changes to constrain surfel normals directly. At &alpha;&nbsp;&ge;&nbsp;15&deg;, soft cast shadows from a 1024&sup2; virtual Sun camera use a stop-gradient on occluder depth, which prevents extrusion spikes at grazing incidence.
         </p>
         <div class="pillar-eq">\(\hat{I} = A\,\Phi(\mu_0, \mu; L)\,V\big(\operatorname{sg}[D_{\odot}]\big)\)</div>
       </article>
 
       <article class="pillar-card">
-        <span class="pillar-num">02 · TERMINATOR &amp; SWITCH</span>
-        <h3>Night-Side Protection &amp; 15&deg; Phase Switch</h3>
+        <h3>Night-side band and 15&deg; phase switch</h3>
         <p>
-          A directional band beyond the sunlit limb is excluded from silhouette carving so dark unlit hemispheres remain intact. A 15&deg; switch applies an albedo TV prior near opposition (&alpha;&nbsp;&lt;&nbsp;15&deg;) and cast shadows at moderate-to-high phase.
+          A directional band beyond the sunlit limb is excluded from silhouette carving, so the unlit hemisphere is not removed. A 15&deg; switch applies an albedo TV prior near opposition (&alpha;&nbsp;&lt;&nbsp;15&deg;) and cast shadows at moderate-to-high phase.
         </p>
         <div class="pillar-eq">\(w_{\mathrm{night}} = 1.5\,r\,(1 - \cos\alpha) + 5\ \mathrm{px}\)</div>
       </article>
 
       <article class="pillar-card">
-        <span class="pillar-num">03 · MESH EXTRACTION</span>
-        <h3>Reference-Free Depth-Consensus Closure</h3>
+        <h3>Depth-consensus meshing without reference data</h3>
         <p>
-          Median depths confirmed by &ge;3 of 6 neighbouring views within 1.5&nbsp;m (restricted to sunlit pixels &mu;<sub>0</sub>&nbsp;&gt;&nbsp;0 on wide-phase Bennu) feed depth-11 screened Poisson meshing, biharmonic fairing, and SfM tie-point alignment&mdash;zero reference data used.
+          Median depths confirmed by &ge;3 of 6 neighbouring views within 1.5&nbsp;m (restricted to sunlit pixels &mu;<sub>0</sub>&nbsp;&gt;&nbsp;0 on wide-phase Bennu) feed depth-11 screened Poisson meshing, biharmonic fairing, and SfM tie-point alignment. No reference model is used.
         </p>
         <div class="pillar-eq">\(n_{\mathrm{agree}} \ge 3 \text{ of } 6,\ \lvert \Delta d \rvert \le 1.5\ \mathrm{m}\)</div>
       </article>
@@ -267,7 +272,7 @@
         <span class="zoom-hint">&#x2922; Click to zoom</span>
       </div>
       <p class="figure-caption">
-        <strong>Pipeline &amp; Intrinsic Decomposition (Fig. 1).</strong> Given 40&ndash;50 spacecraft images, COLMAP poses, and SPICE solar vectors, PCGS recovers clean albedo, lunar-Lambert shading, and crisp boulder-scale surface normals before extracting a watertight body-fixed mesh.
+        <strong>Fig. 1.</strong> Inputs are 40&ndash;50 spacecraft images, COLMAP poses and SPICE solar vectors. PCGS decomposes each view into albedo, lunar-Lambert shading and surface normals, and extracts a watertight mesh in the body-fixed frame.
       </p>
     </div>
   </div>
@@ -277,20 +282,19 @@
 <section class="section section-subtle" id="results">
   <div class="container">
     <div class="section-header">
-      <div class="section-eyebrow">Quantitative &amp; Qualitative Evaluation</div>
-      <h2 class="section-title">Multi-Mission Benchmark Results</h2>
+      <h2 class="section-title">Benchmark</h2>
       <p class="section-lead">
-        Three random 50/10 splits per asteroid under one shared reference-free post-processing protocol (Table&nbsp;4) plus full phase-angle sweep from 7&deg; to 60&deg; (Table&nbsp;6). Filter by target below.
+        Three random 50/10 train/test splits per asteroid, evaluated with one shared post-processing protocol (Table&nbsp;4), and a phase-angle sweep from 7&deg; to 60&deg; (Table&nbsp;6).
       </p>
     </div>
 
     <!-- Filter Pills -->
     <div class="pill-tabs" role="tablist" aria-label="Filter benchmark results">
-      <button type="button" class="pill-tab active" data-bench-filter="all">All 3 Main Benchmarks</button>
+      <button type="button" class="pill-tab active" data-bench-filter="all">All three bodies</button>
       <button type="button" class="pill-tab" data-bench-filter="itokawa">Itokawa (10&deg;)</button>
       <button type="button" class="pill-tab" data-bench-filter="ryugu">Ryugu (19&deg;)</button>
-      <button type="button" class="pill-tab" data-bench-filter="bennu">Bennu (26&ndash;60&deg; OLA)</button>
-      <button type="button" class="pill-tab" data-bench-filter="phase">Phase Sweep (7&deg;&ndash;60&deg;)</button>
+      <button type="button" class="pill-tab" data-bench-filter="bennu">Bennu (26&ndash;60&deg;)</button>
+      <button type="button" class="pill-tab" data-bench-filter="phase">Phase sweep (7&deg;&ndash;60&deg;)</button>
     </div>
 
     <!-- Main Table 4 -->
@@ -344,9 +348,9 @@
           Mean &plusmn; SD (<code>ddof=1</code>) across three 50/10 splits (Table&nbsp;4). <strong>Bold</strong> = best, <u>underline</u> = second best. <sup>&dagger;</sup>Asteroid-GS with default camera-ring extent. COLMAP MVS produces geometry only (no NVS). On Bennu, PCGS retains more boulder surface area than COLMAP MVS (&minus;12.3&nbsp;&plusmn;&nbsp;0.3% vs. &minus;16.4&nbsp;&plusmn;&nbsp;0.3% deficit) and closes every split with OLA volume error +0.37, +0.38, +0.37% registered (+1.09, +1.10, +1.08% nominal SPICE).
         </div>
         <div class="csv-links">
-          <a class="csv-pill" href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/supplementary/tables/table_S1_per_split_benchmark.csv" target="_blank" rel="noopener noreferrer">&#8681; Table S1 · Per-Split CSV (72 rows)</a>
-          <a class="csv-pill" href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/supplementary/tables/table_S2_enclosed_volumes.csv" target="_blank" rel="noopener noreferrer">&#8681; Table S2 · Volumes CSV (12 rows)</a>
-          <a class="csv-pill" href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/supplementary/tables/table_S3_phase_and_ablations.csv" target="_blank" rel="noopener noreferrer">&#8681; Table S3 · Ablations CSV (74 rows)</a>
+          <a class="csv-pill" href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/supplementary/tables/table_S1_per_split_benchmark.csv" target="_blank" rel="noopener noreferrer">Table S1, per-split metrics (CSV)</a>
+          <a class="csv-pill" href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/supplementary/tables/table_S2_enclosed_volumes.csv" target="_blank" rel="noopener noreferrer">Table S2, enclosed volumes (CSV)</a>
+          <a class="csv-pill" href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/supplementary/tables/table_S3_phase_and_ablations.csv" target="_blank" rel="noopener noreferrer">Table S3, phase sweep and ablations (CSV)</a>
         </div>
       </div>
     </div>
@@ -385,10 +389,10 @@
     <!-- Interactive 4-Tab Visual Figure Explorer -->
     <div data-tab-group="figures">
       <div class="pill-tabs" role="tablist" aria-label="Select benchmark visual comparison">
-        <button type="button" class="pill-tab active" role="tab" aria-selected="true" data-tab-target="fig-numbers">All Metrics &amp; Splits (Fig. 3)</button>
-        <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab-target="fig-recon">Surface &amp; Boulder Errors (Fig. 4)</button>
-        <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab-target="fig-maps">Global Completeness (Fig. 6)</button>
-        <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab-target="fig-details">Ryugu Boulder Close-Ups (App. B)</button>
+        <button type="button" class="pill-tab active" role="tab" aria-selected="true" data-tab-target="fig-numbers">All metrics (Fig. 3)</button>
+        <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab-target="fig-recon">Surface errors (Fig. 4)</button>
+        <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab-target="fig-maps">Global completeness (Fig. 6)</button>
+        <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab-target="fig-details">Ryugu close-ups (App. B)</button>
       </div>
 
       <div class="tab-panel active" id="fig-numbers" data-panel-group="figures">
@@ -398,7 +402,7 @@
             <span class="zoom-hint">&#x2922; Click to zoom</span>
           </div>
           <p class="figure-caption">
-            <strong>All metrics, all splits (Fig. 3).</strong> PCGS gives the lowest mean vertex distance on all three asteroids. RaDe-GS gives lower RMSE on Itokawa, and COLMAP MVS gives lower RMSE, Chamfer distance and F@1m on Bennu. Hatched indigo bars denote purely geometric COLMAP dense MVS (no novel-view synthesis).
+            <strong>Fig. 3.</strong> PCGS gives the lowest mean vertex distance on all three asteroids. RaDe-GS gives lower RMSE on Itokawa, and COLMAP MVS gives lower RMSE, Chamfer distance and F@1m on Bennu. Hatched indigo bars denote purely geometric COLMAP dense MVS (no novel-view synthesis).
           </p>
         </div>
       </div>
@@ -410,7 +414,7 @@
             <span class="zoom-hint">&#x2922; Click to zoom</span>
           </div>
           <p class="figure-caption">
-            <strong>Where the error lies (Fig. 4).</strong> PCGS resolves individual boulders with zero-centred signed errors (0.51&nbsp;m mean, 0.81&nbsp;m RMSE, and only 0.7% of vertices at |<i>d</i>|&nbsp;&gt;&nbsp;3&nbsp;m on Bennu), whereas PGSR leaves large holes/outward patches (17.3% &gt; 3&nbsp;m outside) and Asteroid-GS<sup>&dagger;</sup> collapses inwards (11.3% &gt; 3&nbsp;m inside).
+            <strong>Fig. 4.</strong> PCGS resolves individual boulders with zero-centred signed errors (0.51&nbsp;m mean, 0.81&nbsp;m RMSE, and only 0.7% of vertices at |<i>d</i>|&nbsp;&gt;&nbsp;3&nbsp;m on Bennu), whereas PGSR leaves large holes/outward patches (17.3% &gt; 3&nbsp;m outside) and Asteroid-GS<sup>&dagger;</sup> collapses inwards (11.3% &gt; 3&nbsp;m inside).
           </p>
         </div>
       </div>
@@ -422,7 +426,7 @@
             <span class="zoom-hint">&#x2922; Click to zoom</span>
           </div>
           <p class="figure-caption">
-            <strong>Full-globe completeness (Fig. 6).</strong> Mollweide projections of reference-to-reconstruction completeness distance. On Bennu, PCGS holds a global mean completeness of <strong>0.79&nbsp;m</strong> vs. 5.74&nbsp;m (PGSR) and 5.18&nbsp;m (Asteroid-GS<sup>&dagger;</sup>).
+            <strong>Fig. 6.</strong> Mollweide projections of reference-to-reconstruction completeness distance. On Bennu, PCGS holds a global mean completeness of <strong>0.79&nbsp;m</strong> vs. 5.74&nbsp;m (PGSR) and 5.18&nbsp;m (Asteroid-GS<sup>&dagger;</sup>).
           </p>
         </div>
       </div>
@@ -435,7 +439,7 @@
               <span class="zoom-hint">&#x2922; Zoom</span>
             </div>
             <p class="figure-caption">
-              <strong>Moderate Phase (&alpha; = 18.5&deg;, 2.11&nbsp;m/px).</strong> Regions 1&ndash;3 (50&nbsp;m scale bars) show boulder facets and crater rims consistent with both the SfM-MVS reference and real ONC-T imagery.
+              <strong>Fig. B.1.</strong> Ryugu at &alpha; = 18.5&deg;, 2.11&nbsp;m/px. Regions 1&ndash;3 (50&nbsp;m scale bars) show boulder facets and crater rims consistent with both the SfM-MVS reference and real ONC-T imagery.
             </p>
           </div>
           <div class="figure-card">
@@ -444,7 +448,7 @@
               <span class="zoom-hint">&#x2922; Zoom</span>
             </div>
             <p class="figure-caption">
-              <strong>High Phase (&alpha; = 39.9&deg;, 2.29&nbsp;m/px).</strong> Even with extensive cast shadows and a wide unlit crescent, PCGS preserves local craters and boulder blocks (Appendix&nbsp;B).
+              <strong>Fig. B.2.</strong> Ryugu at &alpha; = 39.9&deg;, 2.29&nbsp;m/px. With extensive cast shadows and a wide unlit crescent, PCGS preserves local craters and boulder blocks (Appendix&nbsp;B).
             </p>
           </div>
         </div>
@@ -457,19 +461,18 @@
 <section class="section" id="ablations">
   <div class="container">
     <div class="section-header">
-      <div class="section-eyebrow">Ablations &amp; Physical Insights</div>
-      <h2 class="section-title">Why Photometric Constraints Matter</h2>
+      <h2 class="section-title">Ablations</h2>
       <p class="section-lead">
-        Controlled leave-one-out experiments isolate each component of PCGS across low, moderate, and high solar phase angles.
+        Leave-one-out experiments isolate each component of PCGS at low, moderate and high solar phase angles.
       </p>
     </div>
 
     <div data-tab-group="ablations">
       <div class="pill-tabs" role="tablist" aria-label="Select physical insight">
-        <button type="button" class="pill-tab active" role="tab" aria-selected="true" data-tab-target="abl-night">Night-Side Band (8&times; Gain)</button>
-        <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab-target="abl-phase">Multi-Phase &amp; Switch (7&deg;&ndash;60&deg;)</button>
-        <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab-target="abl-lambert">Physical Photometry (L vs. &alpha;)</button>
-        <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab-target="abl-nvs">PSNR &ne; 3D Geometry</button>
+        <button type="button" class="pill-tab active" role="tab" aria-selected="true" data-tab-target="abl-night">Night-side band</button>
+        <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab-target="abl-phase">Phase switch (7&deg;&ndash;60&deg;)</button>
+        <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab-target="abl-lambert">Learned photometry (L vs. &alpha;)</button>
+        <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab-target="abl-nvs">PSNR and shape accuracy</button>
       </div>
 
       <div class="tab-panel active" id="abl-night" data-panel-group="ablations">
@@ -479,8 +482,8 @@
             <span class="zoom-hint">&#x2922; Click to zoom</span>
           </div>
           <p class="figure-caption">
-            <span class="insight-stat">Bennu Split 0: 4.18 m &rarr; 0.51 m &middot; |d| &gt; 6 m: 16% &rarr; 0.2%</span><br>
-            <strong>Protecting the unlit hemisphere.</strong> At high phase angles, intensity masks miss unlit terrain beyond the terminator (yellow vs. dashed OLA limb), causing standard silhouette losses to carve away the dark side. Excluding the scaled directional night-side band cuts Bennu mean error more than eightfold (RMSE 10.28&nbsp;m &rarr; 0.81&nbsp;m).
+            <span class="insight-stat">Bennu, split 0: mean error 4.18 m &rarr; 0.51 m; |d| &gt; 6 m: 16% &rarr; 0.2%</span><br>
+            <strong>Fig. 9.</strong> At high phase angles, intensity masks miss unlit terrain beyond the terminator (yellow vs. dashed OLA limb), causing standard silhouette losses to carve away the dark side. Excluding the scaled directional night-side band cuts Bennu mean error more than eightfold (RMSE 10.28&nbsp;m &rarr; 0.81&nbsp;m).
           </p>
         </div>
       </div>
@@ -493,7 +496,7 @@
               <span class="zoom-hint">&#x2922; Zoom</span>
             </div>
             <p class="figure-caption">
-              <strong>Cross-Phase Consistency (Fig. 7).</strong> Three independent Ryugu epochs (7&deg;, 19&deg;, 40&deg;) agree to 0.62&ndash;0.75&nbsp;m mean error with registered volumes within 0.10%.
+              <strong>Fig. 7.</strong> Three independent Ryugu epochs (7&deg;, 19&deg;, 40&deg;) agree to 0.62&ndash;0.75&nbsp;m mean error with registered volumes within 0.10%.
             </p>
           </div>
           <div class="figure-card">
@@ -502,7 +505,7 @@
               <span class="zoom-hint">&#x2922; Zoom</span>
             </div>
             <p class="figure-caption">
-              <strong>15&deg; Phase Switch (Fig. 10).</strong> Albedo TV regularisation separates slope from reflectance where shading is weak (Itokawa 10&deg;), while detached cast shadows sharpen shadow-rich epochs (Ryugu 19&deg;, Bennu).
+              <strong>Fig. 10.</strong> Albedo TV regularisation separates slope from reflectance where shading is weak (Itokawa 10&deg;), while detached cast shadows sharpen shadow-rich epochs (Ryugu 19&deg;, Bennu).
             </p>
           </div>
         </div>
@@ -518,7 +521,7 @@
             <div>
               <div class="insight-stat">L: 0.78 (7&deg;) &rarr; 0.62 (19&deg;) &rarr; 0.37 (40&deg;) &rarr; ~0.1 (Bennu)</div>
               <p class="figure-caption" style="margin-top:0;">
-                <strong>The learned reflectance parameter behaves physically.</strong> Fitted purely for image consistency without photometric calibration, the lunar-Lambert weight <i>L</i> is reproducible across splits (spread &lt; 0.01) and shifts monotonically from near-Lommel&ndash;Seeliger scattering near opposition toward stronger limb darkening at high phase angles&mdash;matching McEwen's (1991) empirical lunar regolith trend.
+                <strong>Learned lunar-Lambert parameter.</strong> Fitted purely for image consistency without photometric calibration, the lunar-Lambert weight <i>L</i> is reproducible across splits (spread &lt; 0.01) and shifts monotonically from near-Lommel&ndash;Seeliger scattering near opposition toward stronger limb darkening at high phase angles&mdash;matching McEwen's (1991) empirical lunar regolith trend.
               </p>
             </div>
           </div>
@@ -533,7 +536,7 @@
           </div>
           <p class="figure-caption">
             <span class="insight-stat">RaDe-GS: 35.8 dB PSNR &middot; 3.12 m shape collapse on Ryugu</span><br>
-            <strong>Image fidelity cannot proxy 3D shape accuracy (Fig. 8).</strong> Reverting PCGS to unconstrained spherical harmonics inflates test PSNR by 3.9&ndash;4.3&nbsp;dB while worsening shape error by +30% on Itokawa and from 0.51 to 4.72&nbsp;m on Bennu. Likewise, RaDe-GS leads Ryugu PSNR (35.8&nbsp;dB) yet collapses geometrically (3.12&nbsp;m mean, 3.43&nbsp;m Chamfer), while PCGS achieves top Ryugu SSIM (0.952), top Bennu PSNR (22.7&nbsp;dB), and the best closed 3D geometry.
+            <strong>Fig. 8.</strong> Reverting PCGS to unconstrained spherical harmonics inflates test PSNR by 3.9&ndash;4.3&nbsp;dB while worsening shape error by +30% on Itokawa and from 0.51 to 4.72&nbsp;m on Bennu. Likewise, RaDe-GS leads Ryugu PSNR (35.8&nbsp;dB) yet collapses geometrically (3.12&nbsp;m mean, 3.43&nbsp;m Chamfer), while PCGS achieves top Ryugu SSIM (0.952), top Bennu PSNR (22.7&nbsp;dB), and the best closed 3D geometry.
           </p>
         </div>
       </div>
@@ -545,10 +548,9 @@
 <section class="section section-subtle" id="code">
   <div class="container">
     <div class="section-header">
-      <div class="section-eyebrow">Open-Source Reproduction</div>
-      <h2 class="section-title">Quick Start &amp; Public Mission Datasets</h2>
+      <h2 class="section-title">Code and data</h2>
       <p class="section-lead">
-        End-to-end automated scripts fetch public JAXA DARTS and NASA PDS imagery, build SPICE-anchored COLMAP scenes, train PCGS, extract watertight meshes, and reproduce every table in the paper.
+        The scripts download the public JAXA DARTS and NASA PDS images, build SPICE-anchored COLMAP scenes, train PCGS, extract the meshes and reproduce the tables of the paper.
       </p>
     </div>
 
@@ -556,12 +558,11 @@
     <div class="terminal-card" data-tab-group="quickstart">
       <div class="terminal-top">
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-          <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="terminal-tabs" role="tablist">
             <button type="button" class="term-tab active" role="tab" aria-selected="true" data-tab-target="qs-install">1. Install</button>
-            <button type="button" class="term-tab" role="tab" aria-selected="false" data-tab-target="qs-data">2. Prepare Data</button>
-            <button type="button" class="term-tab" role="tab" aria-selected="false" data-tab-target="qs-run">3. Train &amp; Mesh</button>
-            <button type="button" class="term-tab" role="tab" aria-selected="false" data-tab-target="qs-paper">4. Full Paper</button>
+            <button type="button" class="term-tab" role="tab" aria-selected="false" data-tab-target="qs-data">2. Prepare data</button>
+            <button type="button" class="term-tab" role="tab" aria-selected="false" data-tab-target="qs-run">3. Train and mesh</button>
+            <button type="button" class="term-tab" role="tab" aria-selected="false" data-tab-target="qs-paper">4. All paper runs</button>
           </div>
         </div>
         <button type="button" class="copy-code-btn" id="term-copy-active">Copy</button>
@@ -625,7 +626,7 @@ python scripts/summarize.py</code></pre>
         <div>
           Full pinned commits, hardware budgets, manual Bennu OLA v21 download step, and the supplementary checksum manifest are documented in our
           <a href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/docs/REPRODUCIBILITY.md" target="_blank" rel="noopener noreferrer">Reproducibility Guide</a>
-          and <a href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/benchmark/README.md" target="_blank" rel="noopener noreferrer">6-Baseline Benchmark Docs</a>.
+          and <a href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/benchmark/README.md" target="_blank" rel="noopener noreferrer">baseline benchmark notes</a>.
         </div>
       </div>
     </div>
@@ -636,12 +637,11 @@ python scripts/summarize.py</code></pre>
 <section class="section" id="bibtex">
   <div class="container">
     <div class="section-header">
-      <div class="section-eyebrow">Citation</div>
-      <h2 class="section-title">Cite PCGS</h2>
+      <h2 class="section-title">Citation</h2>
     </div>
     <div class="bibtex-card">
       <div class="bibtex-bar">
-        <span>BibTeX &middot; CITATION.cff available in repository</span>
+        <span>BibTeX. The repository also provides CITATION.cff.</span>
         <button type="button" class="bibtex-copy" data-copy-target="bibtex-code">Copy BibTeX</button>
       </div>
       <pre class="bibtex-pre"><code id="bibtex-code">@misc{xiao2026pcgs,
@@ -662,7 +662,7 @@ python scripts/summarize.py</code></pre>
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <h3 class="footer-title">Mission Data &amp; Open-Source Credits</h3>
+      <h3 class="footer-title">Data and acknowledgements</h3>
       <p>
         Spacecraft imagery: Hayabusa AMICA (JAXA/ISAS), Hayabusa2 ONC (JAXA / UTokyo / Kochi / Rikkyo / Nagoya / Chiba Inst. Tech. / Meiji / Aizu / AIST), and OSIRIS-REx MapCam (NASA/GSFC/UArizona). Reference shape models: Itokawa (R.&nbsp;W. Gaskell), Ryugu (S.&nbsp;Watanabe et al.), and Bennu OLA v21 (OSIRIS-REx OLA team).
       </p>
@@ -676,7 +676,7 @@ python scripts/summarize.py</code></pre>
       </p>
     </div>
     <div>
-      <h3 class="footer-title">Affiliation &amp; Contact</h3>
+      <h3 class="footer-title">Contact</h3>
       <p>
         Institute of Geology and Geophysics, Chinese Academy of Sciences &amp; University of Chinese Academy of Sciences, Beijing, China. Supported by NSFC Grant No.&nbsp;42388101.
       </p>
