@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCUMENTS = (
     ROOT / "README.md",
     ROOT / "docs/REPRODUCIBILITY.md",
+    ROOT / "docs/RESULTS.md",
     ROOT / "docs/index.html",
     ROOT / "benchmark/README.md",
     ROOT / "supplementary/README.md",

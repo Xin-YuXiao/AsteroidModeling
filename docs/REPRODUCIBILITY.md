@@ -1,6 +1,6 @@
 # Reproducing PCGS
 
-Run commands from the repository root after completing [installation](../README.md#installation). The reported runs use one NVIDIA A100. Dependencies are specified in [configs/environment.yml](../configs/environment.yml) and [configs/data-requirements.txt](../configs/data-requirements.txt).
+Run commands from the repository root after completing [installation](../README.md#1-installation). The reported runs use one NVIDIA A100. Dependencies are specified in [configs/environment.yml](../configs/environment.yml) and [configs/data-requirements.txt](../configs/data-requirements.txt).
 
 ## Dependencies
 | Submodule path | Upstream repository | Pinned commit |

@@ -107,7 +107,7 @@
         </a>
       </div>
       <div class="preprint-note">
-        Preprint available on <a href="https://arxiv.org/abs/2611.39885" target="_blank" rel="noopener noreferrer">arXiv</a> since 29 November 2026; full source, configs, and supplementary data are live now.
+        Preprint available on <a href="https://arxiv.org/abs/2611.39885" target="_blank" rel="noopener noreferrer">arXiv</a> (arXiv:2611.39885). Source code, configurations and supplementary data are in the GitHub repository.
       </div>
     </div>
 
@@ -126,8 +126,8 @@
       <div class="kpi-grid" aria-label="Key quantitative highlights">
         <div class="kpi-card">
           <div class="kpi-val">0.50&ndash;0.75 m</div>
-          <div class="kpi-title">Sub-Pixel Mean Accuracy</div>
-          <div class="kpi-sub">Across all 5 campaigns (7&deg;&ndash;60&deg;); 0.50&ndash;0.62 m on the 3 main three-split benchmarks</div>
+          <div class="kpi-title">Mean Surface Error</div>
+          <div class="kpi-sub">Across all 5 campaigns (7&deg;&ndash;60&deg;), below the image pixel scale of 0.62&ndash;2.60 m; 0.50&ndash;0.62 m on the 3 three-split benchmarks</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">&le; 0.38%</div>
@@ -142,7 +142,7 @@
         <div class="kpi-card">
           <div class="kpi-val">6 Baselines</div>
           <div class="kpi-title">Full Multi-Mission Suite</div>
-          <div class="kpi-sub">Outperforms 2DGS, GOF, RaDe-GS, PGSR &amp; Asteroid-GS; matches/exceeds COLMAP MVS</div>
+          <div class="kpi-sub">Lowest mean error on all 3 bodies; COLMAP MVS leads Bennu RMSE, Chamfer and F@1m</div>
         </div>
       </div>
     </div>
@@ -225,7 +225,7 @@
         <strong>Executive Abstract.</strong> Global asteroid shape models are needed within days of spacecraft arrival (e.g., ESA's Hera) from only a few dozen images. In <strong>PCGS</strong>, planar 2D Gaussian surfels carry a view-independent scalar albedo shaded by a learned lunar-Lambert law under each image's SPICE solar vector, paired with a scaled night-side terminator band, a 15&deg; albedo-TV / detached cast-shadow phase switch, and sunlit-consistent depth-consensus meshing.
       </p>
       <p>
-        Benchmarked against <strong>six baselines</strong> (2DGS, GOF, RaDe-GS, PGSR, Asteroid-GS, and COLMAP dense MVS) across five campaigns of Itokawa, Ryugu, and Bennu (&alpha;&nbsp;=&nbsp;7&deg;&ndash;60&deg;), PCGS achieves <strong>0.59&nbsp;m</strong> mean error on Itokawa, <strong>0.62&nbsp;m</strong> on Ryugu (19&deg;), and <strong>0.50&nbsp;m</strong> against Bennu's OLA laser-altimeter reference (matching COLMAP MVS at 0.53&nbsp;m while better preserving boulder surface area, &minus;12.3% vs. &minus;16.4%, guaranteeing watertight closure on every split, and synthesising novel views, whereas all competing Gaussian-splatting baselines exceed 1.2&nbsp;m mean and 3.7&nbsp;m Chamfer).
+        Benchmarked against <strong>six baselines</strong> (2DGS, GOF, RaDe-GS, PGSR, Asteroid-GS, and COLMAP dense MVS) across five campaigns of Itokawa, Ryugu, and Bennu (&alpha;&nbsp;=&nbsp;7&deg;&ndash;60&deg;), PCGS achieves <strong>0.59&nbsp;m</strong> mean error on Itokawa, <strong>0.62&nbsp;m</strong> on Ryugu (19&deg;), and <strong>0.50&nbsp;m</strong> against Bennu's OLA laser-altimeter reference (matching COLMAP MVS at 0.53&nbsp;m while better preserving boulder surface area, &minus;12.3% vs. &minus;16.4%, with watertight closure on every split, and synthesising novel views, whereas all competing Gaussian-splatting baselines exceed 1.2&nbsp;m mean and 3.7&nbsp;m Chamfer).
       </p>
     </div>
 
@@ -397,7 +397,7 @@
             <span class="zoom-hint">&#x2922; Click to zoom</span>
           </div>
           <p class="figure-caption">
-            <strong>Every metric, every split (Fig. 3).</strong> PCGS leads mean vertex distance on all three asteroids and outperforms every competing Gaussian-splatting baseline across all regimes. Hatched indigo bars denote purely geometric COLMAP dense MVS (no novel-view synthesis).
+            <strong>All metrics, all splits (Fig. 3).</strong> PCGS gives the lowest mean vertex distance on all three asteroids. RaDe-GS gives lower RMSE on Itokawa, and COLMAP MVS gives lower RMSE, Chamfer distance and F@1m on Bennu. Hatched indigo bars denote purely geometric COLMAP dense MVS (no novel-view synthesis).
           </p>
         </div>
       </div>
@@ -409,7 +409,7 @@
             <span class="zoom-hint">&#x2922; Click to zoom</span>
           </div>
           <p class="figure-caption">
-            <strong>Where the error lies (Fig. 4).</strong> PCGS resolves individual boulders cleanly with unbiased, zero-centred errors (0.51&nbsp;m mean, 0.81&nbsp;m RMSE, and only 0.7% of vertices at |<i>d</i>|&nbsp;&gt;&nbsp;3&nbsp;m on Bennu), whereas PGSR leaves large holes/outward patches (17.3% &gt; 3&nbsp;m outside) and Asteroid-GS<sup>&dagger;</sup> collapses inwards (11.3% &gt; 3&nbsp;m inside).
+            <strong>Where the error lies (Fig. 4).</strong> PCGS resolves individual boulders with zero-centred signed errors (0.51&nbsp;m mean, 0.81&nbsp;m RMSE, and only 0.7% of vertices at |<i>d</i>|&nbsp;&gt;&nbsp;3&nbsp;m on Bennu), whereas PGSR leaves large holes/outward patches (17.3% &gt; 3&nbsp;m outside) and Asteroid-GS<sup>&dagger;</sup> collapses inwards (11.3% &gt; 3&nbsp;m inside).
           </p>
         </div>
       </div>
@@ -434,7 +434,7 @@
               <span class="zoom-hint">&#x2922; Zoom</span>
             </div>
             <p class="figure-caption">
-              <strong>Moderate Phase (&alpha; = 18.5&deg;, 2.11&nbsp;m/px).</strong> Regions 1&ndash;3 (50&nbsp;m scale bars) show sharp boulder facets and crater rims matching both the SfM-MVS reference and real ONC-T imagery.
+              <strong>Moderate Phase (&alpha; = 18.5&deg;, 2.11&nbsp;m/px).</strong> Regions 1&ndash;3 (50&nbsp;m scale bars) show boulder facets and crater rims consistent with both the SfM-MVS reference and real ONC-T imagery.
             </p>
           </div>
           <div class="figure-card">
@@ -443,7 +443,7 @@
               <span class="zoom-hint">&#x2922; Zoom</span>
             </div>
             <p class="figure-caption">
-              <strong>High Phase (&alpha; = 39.9&deg;, 2.29&nbsp;m/px).</strong> Even with extensive cast shadows and a wide unlit crescent, PCGS cleanly preserves local craters and boulder blocks (Appendix&nbsp;B).
+              <strong>High Phase (&alpha; = 39.9&deg;, 2.29&nbsp;m/px).</strong> Even with extensive cast shadows and a wide unlit crescent, PCGS preserves local craters and boulder blocks (Appendix&nbsp;B).
             </p>
           </div>
         </div>
@@ -623,7 +623,7 @@ python scripts/summarize.py</code></pre>
       <div class="table-footer">
         <div>
           Full pinned commits, hardware budgets, manual Bennu OLA v21 download step, and Zenodo archival manifest are documented in our
-          <a href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/docs/REPRODUCIBILITY.md" target="_blank" rel="noopener noreferrer">FAIR Reproducibility Guide</a>
+          <a href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/docs/REPRODUCIBILITY.md" target="_blank" rel="noopener noreferrer">Reproducibility Guide</a>
           and <a href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/benchmark/README.md" target="_blank" rel="noopener noreferrer">6-Baseline Benchmark Docs</a>.
         </div>
       </div>
