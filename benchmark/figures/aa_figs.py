@@ -1,4 +1,4 @@
-"""Figures of the A&A manuscript (paper/manuscript.tex): A&A page geometry (column 90 mm, page 184 mm), serif
+"""Figures of the manuscript (arXiv:2611.39885): page geometry (column 90 mm, page 184 mm), serif
 type matching the text, white background, panel letters in parentheses. Inputs are small files fetched
 from the server (aa_render.py panels, held-out renders, one image per campaign) and the metrics JSON.
 

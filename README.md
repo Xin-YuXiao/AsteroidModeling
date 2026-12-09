@@ -284,7 +284,6 @@ AsteroidModeling/
 ├── benchmark/         6-baseline wrappers, GPU queue, paper tables & publication figure scripts
 ├── supplementary/     Online 360° movies (Movies S1–S5), CSV tables (Tables S1–S3) & MANIFEST.json
 ├── docs/              GitHub Pages project site & reproducibility guide
-├── paper/             LaTeX manuscript source (manuscript.tex, refs.bib, tables/, aa.cls)
 ├── tests/             CPU unit test suite (pytest)
 └── train.py, render.py, arguments/, gaussian_renderer/, scene/, utils/, submodules/   (2DGS core)
 ```

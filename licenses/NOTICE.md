@@ -46,7 +46,5 @@ Sciences; University of Chinese Academy of Sciences), released under the MIT Lic
 - `benchmark/`: orchestration of the comparison with the baselines, the patches that make the baselines read
   the fixed splits, the COLMAP model and the object extent (their training and meshing code is not changed;
   the baselines themselves are cloned into `repos/` and keep their own licences), the tables and figures
-- `paper/`: the LaTeX source of the manuscript; `aa.cls` and `aa.bst` are the class and bibliography style of
-  Astronomy & Astrophysics (EDP Sciences)
 
 The mission data (JAXA DARTS, NASA PDS, NAIF) are not redistributed here; their own terms of use apply.

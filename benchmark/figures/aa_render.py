@@ -1,4 +1,4 @@
-"""Render panels for the A&A figures (CPU): per body, the reference and the meshes of
+"""Render panels for the manuscript figures (CPU): per body, the reference and the meshes of
 PCGS (final configuration), PGSR and Asteroid-GS from the camera of one held-out image of split 0,
 as clay shading, a zoom window and the signed distance to the reference (nc_fig_recon.render, with
 the final PCGS run, Bennu added and finished panels skipped). Then 8-bit PNG copies for composing

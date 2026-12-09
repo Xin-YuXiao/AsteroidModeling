@@ -63,4 +63,4 @@ dist/
 Thumbs.db
 
 # local reports kept next to the manuscript
-/paper/*.html
+/paper/
