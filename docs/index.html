@@ -27,6 +27,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"
+          onload="document.querySelectorAll('.pillar-eq').forEach(function (e) { renderMathInElement(e); });"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f172a'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23c2410c'/%3E%3Cpath d='M32 16a16 16 0 0 0 0 32c-5 0-9-7-9-16s4-16 9-16z' fill='%23fb923c' opacity='.85'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='9' fill='none' stroke='%23e2e8f0' stroke-width='2' transform='rotate(-22 32 32)'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -236,7 +240,7 @@
         <p>
           Removing spherical harmonics forces multi-azimuth brightness changes to constrain surfel normals directly. At &alpha;&nbsp;&ge;&nbsp;15&deg;, soft cast shadows from a 1024&sup2; virtual Sun camera use a <strong>stop-gradient on occluder depth</strong> to prevent grazing extrusion spikes.
         </p>
-        <div class="pillar-eq">&Icirc; = A &middot; &Phi;(&mu;<sub>0</sub>, &mu;; L) &middot; V(sg[D<sub>&odot;</sub>])</div>
+        <div class="pillar-eq">\(\hat{I} = A\,\Phi(\mu_0, \mu; L)\,V\big(\operatorname{sg}[D_{\odot}]\big)\)</div>
       </article>
 
       <article class="pillar-card">
@@ -245,7 +249,7 @@
         <p>
           A directional band beyond the sunlit limb is excluded from silhouette carving so dark unlit hemispheres remain intact. A 15&deg; switch applies an albedo TV prior near opposition (&alpha;&nbsp;&lt;&nbsp;15&deg;) and cast shadows at moderate-to-high phase.
         </p>
-        <div class="pillar-eq">w<sub>night</sub> = 1.5&thinsp;r(1 &minus; cos&thinsp;&alpha;) + 5 px</div>
+        <div class="pillar-eq">\(w_{\mathrm{night}} = 1.5\,r\,(1 - \cos\alpha) + 5\ \mathrm{px}\)</div>
       </article>
 
       <article class="pillar-card">
@@ -682,6 +686,9 @@ python scripts/summarize.py</code></pre>
       <p>
         Corresponding author: <a href="mailto:hefei@mail.iggcas.ac.cn">hefei@mail.iggcas.ac.cn</a><br>
         First author: <a href="mailto:xiaoxinyu24@mails.ucas.ac.cn">xiaoxinyu24@mails.ucas.ac.cn</a>
+      </p>
+      <p>
+        Code release <a href="https://github.com/Xin-YuXiao/AsteroidModeling/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">v1.0.0</a> &middot; page updated 2026-12-09.
       </p>
     </div>
   </div>
