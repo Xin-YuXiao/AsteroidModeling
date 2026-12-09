@@ -223,6 +223,7 @@
   var lbImg = document.getElementById("lightbox-img");
   var lbCap = document.getElementById("lightbox-caption");
   var lbClose = document.getElementById("lightbox-close");
+  var lastFocus = null;
 
   function openLightbox(src, alt) {
     if (!lb || !lbImg) return;
@@ -231,18 +232,33 @@
     if (lbCap) lbCap.textContent = alt || "";
     lb.classList.add("open");
     document.body.style.overflow = "hidden";
+    if (lbClose) lbClose.focus();
   }
 
   function closeLightbox() {
     if (!lb) return;
+    if (!lb.classList.contains("open")) return;
     lb.classList.remove("open");
     document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
   }
 
   document.querySelectorAll(".zoom-wrap").forEach(function (wrap) {
-    wrap.addEventListener("click", function () {
-      var img = wrap.querySelector("img");
-      if (img) openLightbox(img.src, img.getAttribute("data-caption") || img.alt);
+    var img = wrap.querySelector("img");
+    if (!img) return;
+    wrap.setAttribute("tabindex", "0");
+    wrap.setAttribute("role", "button");
+    wrap.setAttribute("aria-label", "Enlarge figure: " + img.alt);
+    function open() {
+      lastFocus = wrap;
+      openLightbox(img.src, img.getAttribute("data-caption") || img.alt);
+    }
+    wrap.addEventListener("click", open);
+    wrap.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
     });
   });
 
@@ -256,7 +272,39 @@
     if (e.key === "Escape") closeLightbox();
   });
 
-  // 6. Sticky Navbar Scroll Spy
+  // 6. Pause control for the autoplaying hero loop; respect reduced-motion preferences
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-video-toggle]").forEach(function (btn) {
+    var video = document.getElementById(btn.getAttribute("data-video-toggle"));
+    if (!video) return;
+    function sync() {
+      var paused = video.paused;
+      btn.classList.toggle("is-paused", paused);
+      btn.setAttribute("aria-pressed", paused ? "true" : "false");
+      btn.setAttribute("aria-label", paused ? "Play the rotating models" : "Pause the rotating models");
+    }
+    btn.addEventListener("click", function () {
+      if (video.paused) {
+        var p = video.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      } else {
+        video.pause();
+      }
+    });
+    video.addEventListener("play", sync);
+    video.addEventListener("pause", sync);
+    if (reduceMotion) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    }
+    sync();
+  });
+  if (reduceMotion && videoEl) {
+    videoEl.removeAttribute("autoplay");
+    videoEl.pause();
+  }
+
+  // 7. Sticky Navbar Scroll Spy
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[href^='#']"));
   var sections = navLinks.map(function (a) {
     return document.querySelector(a.getAttribute("href"));
@@ -264,7 +312,7 @@
 
   function updateSpy() {
     var pos = window.scrollY + 120;
-    var activeIdx = 0;
+    var activeIdx = -1;
     for (var i = 0; i < sections.length; i++) {
       if (sections[i].offsetTop <= pos) activeIdx = i;
     }

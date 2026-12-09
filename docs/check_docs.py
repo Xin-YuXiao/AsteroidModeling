@@ -37,6 +37,8 @@ class PageParser(HTMLParser):
         self.ids = []
         self.urls = []
         self.errors = []
+        self.silent_videos = []
+        self.video_toggles = set()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -47,8 +49,14 @@ class PageParser(HTMLParser):
                 self.urls.append(attrs[key])
         if tag == "img" and "alt" not in attrs:
             self.errors.append("image missing alt attribute")
+        if attrs.get("data-video-toggle"):
+            self.video_toggles.add(attrs["data-video-toggle"])
         if tag == "video" and "controls" not in attrs:
-            self.errors.append("video missing playback controls")
+            # A video without native controls must be muted and paired with a pause button.
+            if "muted" not in attrs or not attrs.get("id"):
+                self.errors.append("video missing playback controls")
+            else:
+                self.silent_videos.append(attrs["id"])
 
     handle_startendtag = handle_starttag
 
@@ -56,6 +64,9 @@ class PageParser(HTMLParser):
 def parse_html(text):
     parser = PageParser()
     parser.feed(text)
+    for video in parser.silent_videos:
+        if video not in parser.video_toggles:
+            parser.errors.append(f"video #{video} has no controls and no data-video-toggle pause button")
     return parser
 
 
