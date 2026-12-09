@@ -1,0 +1,38 @@
+name: Bug report
+description: A command fails or produces results that differ from the paper.
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command, including campaign, split and flags.
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or log
+      render: text
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      placeholder: output of git rev-parse --short HEAD
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: OS, GPU, CUDA, Python, PyTorch
+    validations:
+      required: true

@@ -2,6 +2,15 @@ cff-version: 1.2.0
 message: "If you use PCGS, please cite the accompanying arXiv preprint."
 title: "PCGS: Photometrically constrained Gaussian splatting for sparse-view asteroid shape reconstruction"
 type: software
+version: "1.0.0"
+date-released: "2026-12-09"
+abstract: >-
+  PCGS extends 2D Gaussian splatting with lunar-Lambert shading under known
+  SPICE solar vectors, detached cast shadows, a terminator night-side band and
+  depth-consensus meshing to reconstruct watertight global asteroid shape models
+  from 40-50 spacecraft images. The PCGS code is MIT-licensed; the 2DGS/3DGS files
+  and CUDA submodules used for training remain under the non-commercial
+  Gaussian-Splatting License (licenses/NOTICE.md).
 authors:
   - family-names: Xiao
     given-names: Xin-Yu
@@ -36,9 +45,9 @@ preferred-citation:
     - family-names: Lin
       given-names: Wei
   year: 2026
-  journal: "arXiv"
+  journal: "arXiv e-prints"
   url: "https://arxiv.org/abs/2611.39885"
   identifiers:
     - type: other
       value: "arXiv:2611.39885"
-  notes: "arXiv preprint"
+      description: "arXiv identifier"
