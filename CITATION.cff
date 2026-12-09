@@ -2,8 +2,6 @@ cff-version: 1.2.0
 message: "If you use PCGS, please cite the accompanying arXiv preprint."
 title: "PCGS: Photometrically constrained Gaussian splatting for sparse-view asteroid shape reconstruction"
 type: software
-version: "1.0.0"
-date-released: "2026-12-09"
 abstract: >-
   PCGS extends 2D Gaussian splatting with lunar-Lambert shading under known
   SPICE solar vectors, detached cast shadows, a terminator night-side band and

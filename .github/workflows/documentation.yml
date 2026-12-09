@@ -7,7 +7,6 @@ on:
       - licenses/**
       - configs/**
       - CITATION.cff
-      - .zenodo.json
       - docs/**
       - supplementary/**
       - .github/workflows/documentation.yml
@@ -18,7 +17,6 @@ on:
       - licenses/**
       - configs/**
       - CITATION.cff
-      - .zenodo.json
       - docs/**
       - supplementary/**
       - .github/workflows/documentation.yml
@@ -40,5 +38,3 @@ jobs:
         uses: citation-file-format/cffconvert-github-action@2.0.0
         with:
           args: "--validate"
-      - name: Validate .zenodo.json
-        run: python -c "import json; json.load(open('.zenodo.json'))"
