@@ -370,13 +370,20 @@ code, pre {
   font-size: 0.75rem;
   font-weight: 600;
   backdrop-filter: blur(6px);
-  opacity: 0.85;
+  opacity: 0;
   transition: opacity 0.15s ease;
   pointer-events: none;
 }
 
-.zoom-wrap:hover .zoom-hint {
+.zoom-wrap:hover .zoom-hint,
+.zoom-wrap:focus-within .zoom-hint {
   opacity: 1;
+}
+
+@media (hover: none) {
+  .zoom-hint {
+    display: none;
+  }
 }
 
 .teaser-caption {
@@ -1251,4 +1258,23 @@ code, pre {
     padding: 8px 14px;
     font-size: 0.84rem;
   }
+}
+
+/* Dataset table: wrap text columns so all eight columns fit the container */
+.data-card .bench-table th,
+.data-card .bench-table td {
+  white-space: normal;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.data-card .bench-table td:nth-child(2),
+.data-card .bench-table td:nth-child(3),
+.data-card .bench-table th:nth-child(3),
+.data-card .bench-table td:nth-child(7),
+.data-card .bench-table td:nth-child(8),
+.data-card .bench-table th:nth-child(2),
+.data-card .bench-table th:nth-child(7),
+.data-card .bench-table th:nth-child(8) {
+  text-align: left;
 }

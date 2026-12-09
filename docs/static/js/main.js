@@ -80,11 +80,6 @@
   var descEl = document.getElementById("cinema-desc");
   var pillsEl = document.getElementById("cinema-pills");
   var dlBtn = document.getElementById("cinema-download");
-  var playBtn = document.getElementById("cinema-play");
-  var speedBtn = document.getElementById("cinema-speed");
-  var fsBtn = document.getElementById("cinema-fs");
-  var speeds = [1.0, 0.5, 1.5];
-  var speedIdx = 0;
 
   function loadMovie(key) {
     var m = MOVIES[key];
@@ -92,7 +87,6 @@
     if (videoBox) videoBox.classList.toggle("wide-ratio", !!m.wide);
     videoEl.poster = m.poster;
     videoEl.src = m.src;
-    videoEl.playbackRate = speeds[speedIdx];
     videoEl.load();
     var p = videoEl.play();
     if (p && typeof p.catch === "function") p.catch(function () {});
@@ -108,7 +102,6 @@
         pillsEl.appendChild(span);
       });
     }
-    if (playBtn) playBtn.textContent = "❚❚ Pause";
   }
 
   document.querySelectorAll(".cinema-tab").forEach(function (tab) {
@@ -122,33 +115,6 @@
       loadMovie(tab.getAttribute("data-movie"));
     });
   });
-
-  if (playBtn && videoEl) {
-    playBtn.addEventListener("click", function () {
-      if (videoEl.paused) {
-        videoEl.play();
-        playBtn.textContent = "❚❚ Pause";
-      } else {
-        videoEl.pause();
-        playBtn.textContent = "▶ Play";
-      }
-    });
-  }
-
-  if (speedBtn && videoEl) {
-    speedBtn.addEventListener("click", function () {
-      speedIdx = (speedIdx + 1) % speeds.length;
-      videoEl.playbackRate = speeds[speedIdx];
-      speedBtn.textContent = speeds[speedIdx] + "× Speed";
-    });
-  }
-
-  if (fsBtn && videoEl) {
-    fsBtn.addEventListener("click", function () {
-      if (videoEl.requestFullscreen) videoEl.requestFullscreen();
-      else if (videoEl.webkitEnterFullscreen) videoEl.webkitEnterFullscreen();
-    });
-  }
 
   // 2. Benchmark Table Filter Pills
   var mainWrap = document.getElementById("bench-main-wrap");
