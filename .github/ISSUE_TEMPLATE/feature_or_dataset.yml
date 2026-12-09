@@ -1,0 +1,15 @@
+name: Feature or dataset request
+description: Propose a change, or support for another mission or target body.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Mission data
+      description: For a new dataset, the archive links for images, SPICE kernels and a reference shape model.

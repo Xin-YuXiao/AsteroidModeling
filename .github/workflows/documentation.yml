@@ -34,3 +34,7 @@ jobs:
           python-version: "3.10"
       - name: Validate links, page markup and supplementary checksums
         run: python docs/check_docs.py
+      - name: Validate CITATION.cff
+        uses: citation-file-format/cffconvert-github-action@2.0.0
+        with:
+          args: "--validate"

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Evaluate an image-based asteroid reconstruction against a reference shape.
 
-Group A reproduces the A&A protocols exactly:
+Group A reproduces the published protocols exactly:
   Asteroid-GS (Zhang+2025, A&A 704 A247, Eqs. 29-31): mean / RMSE / std of the
     unsigned distance from reconstructed-mesh points to the reference, in metres;
     volume, surface area, average edge length (A.E.L.); PSNR/SSIM/LPIPS on test views.
@@ -169,7 +169,7 @@ def eval_geometry(rec, ref, n_samples=1_000_000, seed=0, concave_depth_km=None, 
     ref_p = ref_p or mesh_props(ref)
     out = {}
 
-    # --- Group A: A&A convention, reconstructed vertices -> reference
+    # --- Group A: published convention (Asteroid-GS, Chen+2025), reconstructed vertices -> reference
     v = np.asarray(rec.vertices, dtype=np.float64)
     d_v, _ = closest(ref_scene, v)
     out["A_vertex"] = stats_m(d_v)

@@ -96,7 +96,7 @@ and stops it if its resident memory exceeds `MAX_GB` (32) or its GPU memory exce
 
 ```bash
 python benchmark/figures/collect_metrics.py                       # results/img -> logs/all_metrics.json
-python benchmark/paper_tables.py logs/all_metrics.json paper/tables
+python benchmark/paper_tables.py logs/all_metrics.json output/tables
 ```
 
 The table generator reads available evaluation JSON files. The following scripts correspond to manuscript figures:

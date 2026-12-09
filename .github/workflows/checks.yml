@@ -3,9 +3,9 @@
 name: checks
 on:
   push:
-    paths-ignore: ["paper/**", "docs/**", "supplementary/**", "**.md"]
+    paths-ignore: ["docs/**", "supplementary/**", "**.md"]
   pull_request:
-    paths-ignore: ["paper/**", "docs/**", "supplementary/**", "**.md"]
+    paths-ignore: ["docs/**", "supplementary/**", "**.md"]
 jobs:
   cpu:
     runs-on: ubuntu-22.04
