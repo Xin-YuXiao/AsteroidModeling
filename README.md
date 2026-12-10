@@ -14,10 +14,6 @@ Xin-Yu Xiao<sup>1,2</sup> &nbsp;&nbsp; Fei He<sup>1,2,\*</sup> &nbsp;&nbsp; Wei 
   <a href="https://arxiv.org/abs/2611.39885"><img src="https://img.shields.io/badge/arXiv-2611.39885-b31b1b?logo=arxiv&logoColor=white" alt="arXiv 2611.39885"></a>
   <a href="https://xin-yuxiao.github.io/AsteroidModeling/"><img src="https://img.shields.io/badge/Project-Page-1c5ea8" alt="Project page"></a>
   <a href="supplementary/README.md"><img src="https://img.shields.io/badge/Supplementary-Movies%20%26%20tables-555" alt="Supplementary movies and tables"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20%2B%20GS-lightgrey" alt="License: MIT and Gaussian-Splatting License"></a>
-  <img src="https://img.shields.io/badge/Python-3.10-3776ab?logo=python&logoColor=white" alt="Python 3.10">
-  <img src="https://img.shields.io/badge/PyTorch-2.1-ee4c2c?logo=pytorch&logoColor=white" alt="PyTorch 2.1">
-  <img src="https://img.shields.io/badge/CUDA-11.8-76b900?logo=nvidia&logoColor=white" alt="CUDA 11.8">
 </p>
 
 <img src="docs/static/images/teaser.jpg" width="100%" alt="Held-out spacecraft images of Itokawa, Ryugu and Bennu next to shaded renders of the mission reference model, PCGS, PGSR and Asteroid-GS from the same camera poses">
